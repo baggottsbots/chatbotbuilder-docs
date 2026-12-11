@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://docs.chatbotbuilder.ai/sms/</loc>
+    <lastmod>2026-12-11T03:07:39.205Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://docs.chatbotbuilder.ai/platform-guides/</loc>
     <lastmod>2026-12-11T03:07:30.455Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -108,11 +113,6 @@
   <url>
     <loc>https://docs.chatbotbuilder.ai/zapier/</loc>
     <lastmod>2026-12-11T03:04:44.408Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/sms/</loc>
-    <lastmod>2026-12-11T03:04:42.603Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
