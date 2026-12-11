@@ -1,8 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://docs.chatbotbuilder.ai/telegram/</loc>
+    <lastmod>2026-12-11T03:21:28.747Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/payments/</loc>
+    <lastmod>2026-12-11T03:21:11.936Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/claude-ai/</loc>
+    <lastmod>2026-12-11T03:21:11.333Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/gemini/</loc>
+    <lastmod>2026-12-11T03:21:10.794Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/pabbly/</loc>
+    <lastmod>2026-12-11T03:21:10.232Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/zapier/</loc>
+    <lastmod>2026-12-11T03:21:09.722Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://docs.chatbotbuilder.ai/</loc>
-    <lastmod>2026-12-11T03:19:16.611Z</lastmod>
+    <lastmod>2026-12-11T03:20:10.524Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -26,33 +56,8 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://docs.chatbotbuilder.ai/payments/</loc>
-    <lastmod>2026-12-11T03:16:31.978Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/claude-ai/</loc>
-    <lastmod>2026-12-11T03:16:21.742Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/gemini/</loc>
-    <lastmod>2026-12-11T03:16:12.110Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/pabbly/</loc>
-    <lastmod>2026-12-11T03:16:01.663Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
     <loc>https://docs.chatbotbuilder.ai/make/</loc>
     <lastmod>2026-12-11T03:15:49.849Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/zapier/</loc>
-    <lastmod>2026-12-11T03:15:39.529Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -118,11 +123,6 @@
   <url>
     <loc>https://docs.chatbotbuilder.ai/chatbot-builder-101/</loc>
     <lastmod>2026-12-11T03:13:08.383Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/telegram/</loc>
-    <lastmod>2026-12-11T03:12:57.325Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
 </urlset>
