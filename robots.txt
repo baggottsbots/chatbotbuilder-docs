@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://baggottsbots.github.io/chatbotbuilder-docs/sitemap.xml
+Sitemap: https://docs.chatbotbuilder.ai/sitemap.xml
