@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://docs.chatbotbuilder.ai/whatsapp/</loc>
+    <lastmod>2026-12-11T03:23:29.287Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://docs.chatbotbuilder.ai/instagram/</loc>
     <lastmod>2026-12-11T03:23:15.583Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -118,11 +123,6 @@
   <url>
     <loc>https://docs.chatbotbuilder.ai/voice-phone/</loc>
     <lastmod>2026-12-11T03:14:36.245Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/whatsapp/</loc>
-    <lastmod>2026-12-11T03:14:27.020Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
 </urlset>
