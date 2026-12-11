@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://baggottsbots.github.io/chatbotbuilder-docs/sms/</loc>
+    <lastmod>2026-12-11T02:35:11.349Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://baggottsbots.github.io/chatbotbuilder-docs/platform-guides/</loc>
     <lastmod>2026-12-11T02:35:01.031Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -98,11 +103,6 @@
   <url>
     <loc>https://baggottsbots.github.io/chatbotbuilder-docs/zapier/</loc>
     <lastmod>2026-12-11T02:32:44.746Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://baggottsbots.github.io/chatbotbuilder-docs/sms/</loc>
-    <lastmod>2026-12-11T02:32:43.550Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
