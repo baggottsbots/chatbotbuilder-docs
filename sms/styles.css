@@ -1,0 +1,22 @@
+:root{--bg:#000;--c:#0e1211;--ink:#f4f7f6;--mut:#b9c6c2;--line:#1f2b28;--b:#6edcc0;--b2:#5ebba2;--soft:rgba(110,220,192,.1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.7 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,.logo b{font-family:Archivo,Inter,sans-serif;font-stretch:125%}a{color:var(--b)}
+.top{position:sticky;top:0;z-index:9;background:rgba(10,12,12,.92);backdrop-filter:blur(10px);border-bottom:2px solid var(--b2)}
+.top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px 20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.logo img{width:38px;height:38px}.logo b{font-size:15px}.logo span{color:var(--b);font-weight:600;font-size:14px}
+.back{margin-left:auto;color:var(--mut);text-decoration:none;font-size:14px}
+.hero{background:radial-gradient(800px 360px at 50% -10%,rgba(110,220,192,.16),transparent 70%);border-bottom:1px solid var(--line)}
+.hero .in{max-width:900px;margin:0 auto;padding:44px 20px 38px}.crumb{font-size:14px;color:var(--mut)}.crumb a{color:var(--mut)}
+.hero h1{margin:8px 0;font-size:clamp(30px,5vw,48px);line-height:1.1;background:linear-gradient(90deg,var(--b2),#9fd9c9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:#eef3f1;font-size:18px}
+main{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+article{background:var(--c);border:1px solid var(--line);border-radius:18px;padding:30px 34px;margin-bottom:22px}
+article h2{margin:0 0 4px;font-size:clamp(21px,2.4vw,26px);line-height:1.25;color:#fff}
+.meta{font-size:12px;color:var(--b2);font-weight:600;margin-bottom:12px}
+article h3{font-size:19px;margin:26px 0 6px;color:#fff}
+article p,article li{color:#eef3f1}article li{margin:6px 0}article strong{color:#fff}
+article code{background:#050807;color:#b9f3e3;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font:14px ui-monospace,Menlo,monospace}
+.video{position:relative;padding-top:56.25%;margin:16px 0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.note{margin:14px 0;padding:10px 16px;border-left:3px solid var(--b);background:var(--soft);border-radius:0 10px 10px 0}
+footer{border-top:1px solid var(--line);color:var(--mut);text-align:center;padding:24px;font-size:14px}
+@media(max-width:700px){.logo b{display:none}article{padding:22px 18px}}
