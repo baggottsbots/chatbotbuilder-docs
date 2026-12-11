@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://docs.chatbotbuilder.ai/chatbot-builder-101/</loc>
+    <lastmod>2026-12-11T03:21:49.290Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://docs.chatbotbuilder.ai/telegram/</loc>
     <lastmod>2026-12-11T03:21:28.747Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -118,11 +123,6 @@
   <url>
     <loc>https://docs.chatbotbuilder.ai/platform-guides/</loc>
     <lastmod>2026-12-11T03:13:18.109Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/chatbot-builder-101/</loc>
-    <lastmod>2026-12-11T03:13:08.383Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
 </urlset>
