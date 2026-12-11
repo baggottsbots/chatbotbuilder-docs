@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://baggottsbots.github.io/chatbotbuilder-docs/instagram/</loc>
+    <lastmod>2026-12-11T02:34:01.631Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://baggottsbots.github.io/chatbotbuilder-docs/google-sheets/</loc>
     <lastmod>2026-12-11T02:33:54.074Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -98,11 +103,6 @@
   <url>
     <loc>https://baggottsbots.github.io/chatbotbuilder-docs/whatsapp/</loc>
     <lastmod>2026-12-11T02:32:42.806Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://baggottsbots.github.io/chatbotbuilder-docs/instagram/</loc>
-    <lastmod>2026-12-11T02:32:42.587Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
