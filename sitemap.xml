@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://baggottsbots.github.io/chatbotbuilder-docs/white-label/</loc>
+    <lastmod>2026-12-11T02:36:07.864Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://baggottsbots.github.io/chatbotbuilder-docs/whatsapp/</loc>
     <lastmod>2026-12-11T02:35:54.481Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -113,11 +118,6 @@
   <url>
     <loc>https://baggottsbots.github.io/chatbotbuilder-docs/white-label-portugues/</loc>
     <lastmod>2026-12-11T02:32:47.313Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://baggottsbots.github.io/chatbotbuilder-docs/white-label/</loc>
-    <lastmod>2026-12-11T02:32:47.084Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
