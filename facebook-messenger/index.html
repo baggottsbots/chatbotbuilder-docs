@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<!-- BASE:START (managed by Coding Agent — do not edit) -->
+<base href="/chatbotbuilder-docs/facebook-messenger/">
+<!-- BASE:END -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="icon" href="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png">
+
+<!-- SEO Meta Tags -->
+<title>Facebook Messenger | Chatbot Builder AI Docs</title>
+<meta name="description" content="Build a Messenger bot with Chatbot Builder AI: greeting, welcome message, ice breakers, persistent menu, comment auto-reply, ads, Messenger List, lead ads and Meta policy." />
+<meta property="og:title" content="Facebook Messenger | Chatbot Builder AI Docs" />
+<meta property="og:description" content="Build a Messenger bot with Chatbot Builder AI: greeting, welcome message, ice breakers, persistent menu, comment auto-reply, ads, Messenger List, lead ads and Meta policy." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Facebook Messenger | Chatbot Builder AI Docs" />
+<meta name="twitter:description" content="Build a Messenger bot with Chatbot Builder AI: greeting, welcome message, ice breakers, persistent menu, comment auto-reply, ads, Messenger List, lead ads and Meta policy." />
+<!-- End SEO Meta Tags -->
+<script data-lp-token-hydrate>
+(function(){try{
+  var slug="lp-mxibpd7n-7bdbn";
+  var SITEK="";
+  var SK='lp_access_'+slug;
+  var map={access_token:'lp_pw_',allowlist_access_token:'lp_al_',pin_access_token:'lp_pin_',paywall_access_token:'lp_paid_'};
+  function siteTok(){try{return SITEK?localStorage.getItem(SITEK):null;}catch(e){return null;}}
+  var u=new URL(location.href);var found=null;var changed=false;
+  var PINP=true;
+  if(!PINP){try{localStorage.removeItem('lp_pin_'+slug);if(SITEK)localStorage.removeItem(SITEK);}catch(e){}}
+  Object.keys(map).forEach(function(p){var v=u.searchParams.get(p);if(v){found=v;try{if(PINP||p!=='pin_access_token'){localStorage.setItem(map[p]+slug,v);if(SITEK&&p==='pin_access_token')localStorage.setItem(SITEK,v);}}catch(e){}if(p==='pin_access_token'){try{sessionStorage.setItem('lp_fresh_'+slug,'1');}catch(e){}}u.searchParams.delete(p);changed=true;}});
+  if(found){try{sessionStorage.setItem(SK,found);}catch(e){}}
+  else{try{if(!sessionStorage.getItem(SK)){var t=localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();if(t)sessionStorage.setItem(SK,t);}}catch(e){}}
+  if(changed){try{history.replaceState(null,'',u.toString());}catch(e){}}
+  function getTok(){try{return sessionStorage.getItem(SK)||localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();}catch(e){return null;}}
+  function needsToken(url,method){if(!url)return false;var s=String(url);var m=(method||'GET').toUpperCase();var isSheetWrite=(m==='POST'||m==='PATCH'||m==='PUT'||m==='DELETE')&&/\/sheet-rows(\/|$|\?)/.test(s);var isSheetRead=/\/sheet-data(\/|$|\?)/.test(s);var isLlm=/\/api\/landing-pages\/public\/[^/]+\/(llm|llm-config)(\/|$|\?)/.test(s);return isSheetWrite||isSheetRead||isLlm;}
+  if(window.fetch){var _f=window.fetch;window.fetch=function(input,init){try{var url=typeof input==='string'?input:(input&&input.url)||'';var method=(init&&init.method)||(input&&input.method)||'GET';if(needsToken(url,method)){var tok=getTok();if(tok){init=init||{};var h=new Headers(init.headers||(typeof input!=='string'?input.headers:undefined)||{});if(!h.has('X-Landing-Page-Token'))h.set('X-Landing-Page-Token',tok);init.headers=h;}}}catch(e){}return _f.call(this,input,init);};}
+  if(window.XMLHttpRequest){var _o=XMLHttpRequest.prototype.open;var _s=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(m,u){this.__lpM=m;this.__lpU=u;return _o.apply(this,arguments);};XMLHttpRequest.prototype.send=function(){try{if(needsToken(this.__lpU,this.__lpM)){var tok=getTok();if(tok)this.setRequestHeader('X-Landing-Page-Token',tok);}}catch(e){}return _s.apply(this,arguments);};}
+}catch(e){}})();
+</script>
+
+<script data-field-replace>
+(function(){
+  var params=new URLSearchParams(window.location.search);
+  var fields={};
+  var paramMap={
+    'first_name':'firstName','last_name':'lastName','full_name':'fullName',
+    'email':'email','phone':'phone','company':'company',
+    'city':'city','state':'state','country':'country'
+  };
+  var skipTags={'SCRIPT':1,'STYLE':1,'NOSCRIPT':1,'TEXTAREA':1,'CODE':1,'PRE':1};
+  var hasUrlFields=false;
+  for(var p in paramMap){
+    var v=params.get(p);
+    if(v){fields[paramMap[p]]=v;hasUrlFields=true;}
+  }
+  var contactId=params.get('contact_id');
+  function esc(s){
+    if(!s)return s;
+    var d=document.createElement('div');
+    d.appendChild(document.createTextNode(s));
+    return d.innerHTML;
+  }
+  function doReplace(data){
+    var r={};
+    r['{{full_name}}']=esc(((data.firstName||'')+' '+(data.lastName||'')).trim()||((data.fullName||data.name)||''));
+    r['{{first_name}}']=esc(data.firstName||(data.name?data.name.split(' ')[0]:'')||'');
+    r['{{last_name}}']=esc(data.lastName||(data.name&&data.name.indexOf(' ')>-1?data.name.substring(data.name.indexOf(' ')+1):'')||'');
+    r['{{email}}']=esc(data.email||'');
+    r['{{phone}}']=esc(data.phone||'');
+    r['{{company}}']=esc(data.company||'');
+    r['{{city}}']=esc(data.city||'');
+    r['{{state}}']=esc(data.state||'');
+    r['{{country}}']=esc(data.country||'');
+    r['{{date}}']=new Date().toLocaleDateString();
+    r['{{time}}']=new Date().toLocaleTimeString();
+    r['{{location}}']=[data.city,data.state,data.country].filter(Boolean).join(', ');
+    r['{{tracking_id}}']=esc(data.trackingId||'');
+    r['{{lastClickedProduct}}']=esc(data.lastClickedProduct||'');
+    r['{{lastProductClickDate}}']=esc(data.lastProductClickDate||'');
+    r['{{lastClickedProductPrice}}']=esc(data.lastClickedProductPrice||'');
+    r['{{lastClickedProductURL}}']=esc(data.lastClickedProductURL||'');
+    r['{{productsClickedCount}}']=esc(data.productsClickedCount||'0');
+    r['{{ip_address}}']=esc(data.ipAddress||'');
+    r['{{ip}}']=esc(data.ipAddress||'');
+    if(data.customFields){
+      for(var k in data.customFields){
+        r['{{'+k+'}}']=esc(String(data.customFields[k]||''));
+      }
+    }
+    params.forEach(function(v,k){
+      if(!paramMap[k]&&k!=='contact_id'&&k!=='page_id'&&k.indexOf('utm_')!==0){
+        r['{{'+k+'}}']=esc(v);
+      }
+    });
+    var hasValues=false;
+    for(var key in r){if(r[key]){hasValues=true;break;}}
+    if(!hasValues)return;
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        var p=n.parentNode;
+        if(p&&skipTags[p.nodeName])return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node;
+    while(node=walker.nextNode()){
+      var txt=node.nodeValue;
+      if(txt&&txt.indexOf('{{')>-1){
+        var changed=txt;
+        for(var ph in r){
+          if(r[ph]&&changed.indexOf(ph)>-1){
+            changed=changed.split(ph).join(r[ph]);
+          }
+        }
+        if(changed!==txt)node.nodeValue=changed;
+      }
+    }
+    var attrs=['value','placeholder','content','alt','title'];
+    attrs.forEach(function(attr){
+      var els=document.querySelectorAll('['+attr+'*="{{"]');
+      for(var i=0;i<els.length;i++){
+        var tag=els[i].tagName;
+        if(skipTags[tag])continue;
+        var val=els[i].getAttribute(attr);
+        if(val){
+          var nv=val;
+          for(var ph in r){
+            if(r[ph]&&nv.indexOf(ph)>-1){
+              nv=nv.split(ph).join(r[ph]);
+            }
+          }
+          if(nv!==val)els[i].setAttribute(attr,nv);
+        }
+      }
+    });
+  }
+  function run(){
+    if(contactId){
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET','https://paymegpt.com/api/landing/context/'+encodeURIComponent(contactId)+'?page_id=10594');
+      xhr.onload=function(){
+        if(xhr.status===200){
+          try{
+            var resp=JSON.parse(xhr.responseText);
+            if(resp.success&&resp.contact){
+              var merged=resp.contact;
+              for(var k in fields){merged[k]=fields[k];}
+              doReplace(merged);
+              return;
+            }
+          }catch(e){}
+        }
+        if(hasUrlFields)doReplace(fields);
+      };
+      xhr.onerror=function(){if(hasUrlFields)doReplace(fields);};
+      xhr.send();
+    }else if(hasUrlFields){
+      doReplace(fields);
+    }
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}
+  else{run();}
+})();
+</script>
+<script data-payment>
+(function(){
+  var slug='m7chJtySY';
+  var apiBase='https://paymegpt.com';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realProcessPayment=function(a,b,c,d,e){
+    var amountCents,email,productName,productDescription,customerName,quantity;
+    if(a&&typeof a==='object'){
+      amountCents=a.amountCents;email=a.email;productName=a.productName;
+      productDescription=a.productDescription||'';customerName=a.name||'';quantity=a.quantity||1;
+    }else{
+      amountCents=typeof a==='number'?a:0;productName=typeof b==='string'?b:'';
+      productDescription=typeof c==='string'?c:'';email='';customerName='';quantity=1;
+    }
+    if(!email)email=findEmail();
+    if(!customerName)customerName=findName();
+    var phone=findPhone();
+    if(!productName){alert('Product name is required.');return Promise.reject('no_product_name');}
+    if(!amountCents||amountCents<100){alert('Amount must be at least $1.00');return Promise.reject('invalid_amount');}
+    if(!email){alert('Please enter your email address.');return Promise.reject('no_email');}
+    var successBase=window.location.href.split('?')[0];
+    var __pLoc=(document.documentElement.lang||navigator.language||'en');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/payment/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,name:customerName,phone:phone||'',amountCents:amountCents,productName:productName,productDescription:productDescription,quantity:quantity,locale:__pLoc,successUrl:successBase+'?payment=success&product='+encodeURIComponent(productName)+'&session_id={CHECKOUT_SESSION_ID}',cancelUrl:successBase+'?payment=cancelled'})
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process payment');throw new Error(d.error);}
+    });
+  };
+  Object.defineProperty(window,'__processPayment',{value:__realProcessPayment,writable:false,configurable:false});
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('payment')==='success'){
+      var sidP=urlParams.get('session_id');
+      if(sidP){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidP})}).catch(function(){});}catch(e){}}
+      var pName=urlParams.get('product')||'your item';
+      var overlay=document.createElement('div');overlay.id='payment-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||('Thank you for purchasing '+pName+'.');
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Payment Successful!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-pay-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var pBtn=document.getElementById('lp-pay-success-btn');
+      if(pBtn){pBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<script data-cart>
+(function(){
+  var slug='m7chJtySY';
+  var apiBase='https://paymegpt.com';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findCartEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realCart=function(arg){
+    var items, email='', customerName='', successUrl, cancelUrl, currency;
+    if(Array.isArray(arg)){items=arg;}
+    else if(arg&&typeof arg==='object'){
+      items=arg.items;email=arg.email||'';customerName=arg.name||arg.customerName||'';
+      successUrl=arg.successUrl;cancelUrl=arg.cancelUrl;currency=arg.currency;
+    }
+    if(!Array.isArray(items)||items.length===0){alert('No items in cart.');return Promise.reject('no_items');}
+    var cleanItems=[];var totalCents=0;
+    for(var i=0;i<items.length;i++){
+      var it=items[i];if(!it||typeof it!=='object'){alert('Invalid item at position '+i);return Promise.reject('bad_item');}
+      var nm=typeof it.name==='string'?it.name.trim():'';
+      if(!nm){alert('Item '+(i+1)+' is missing a name.');return Promise.reject('no_name');}
+      var amt=typeof it.amountCents==='number'?it.amountCents:(typeof it.amount==='number'?Math.round(it.amount*100):NaN);
+      if(!isFinite(amt)||amt<1){alert('Item "'+nm+'" needs a valid amount in cents.');return Promise.reject('bad_amount');}
+      var qty=(typeof it.quantity==='number'&&it.quantity>0)?Math.floor(it.quantity):1;
+      cleanItems.push({name:nm,description:it.description||'',amountCents:amt,quantity:qty});
+      totalCents+=amt*qty;
+    }
+    if(totalCents<50){alert('Cart total must be at least $0.50');return Promise.reject('total_too_low');}
+    if(!email)email=findCartEmail();
+    if(!customerName)customerName=findCartName();
+    var cartPhone=findCartPhone();
+    if(!email){var p=window.prompt('Enter your email for the receipt:','');if(p&&p.indexOf('@')>-1){email=p.trim();}else{alert('An email address is required to complete checkout.');return Promise.reject('no_email');}}
+    var successBase=window.location.href.split('?')[0];
+    var body={email:email,name:customerName,items:cleanItems,locale:(document.documentElement.lang||navigator.language||'en')};
+    if(currency)body.currency=currency;
+    if(cartPhone)body.phone=cartPhone;
+    body.successUrl=successUrl||(successBase+'?cart=success&email='+encodeURIComponent(email)+'&session_id={CHECKOUT_SESSION_ID}');
+    body.cancelUrl=cancelUrl||(successBase+'?cart=cancelled');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/cart/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process checkout');throw new Error(d.error);}
+    });
+  };
+  try{Object.defineProperty(window,'__processCart',{value:__realCart,writable:false,configurable:false});}catch(e){window.__processCart=__realCart;}
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('cart')==='success'){
+      var sidC=urlParams.get('session_id');
+      if(sidC){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidC})}).catch(function(){});}catch(e){}}
+      if(document.getElementById('payment-success-overlay')||document.getElementById('donation-success-overlay')||document.getElementById('cart-success-overlay'))return;
+      var overlay=document.createElement('div');overlay.id='cart-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||'Thank you for your order.';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Order Confirmed!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-cart-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var cBtn=document.getElementById('lp-cart-success-btn');
+      if(cBtn){cBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head><body id="top">
+<header class="top"><div class="in"><a class="logo" href="https://paymegpt.com/p/hrVB7t"><img src="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png" alt="Chatbot Builder AI"><b>Chatbot Builder AI</b><span>Docs</span></a><input id="q" type="search" placeholder="Search these guides" aria-label="Search"></div></header>
+<section class="hero"><div class="in"><div class="crumb"><a href="https://paymegpt.com/p/hrVB7t">Docs</a> / Channels</div><h1>Facebook Messenger</h1><p>Set up your Messenger bot's first impression, grow subscribers from comments and ads, and stay within Meta's rules.</p></div></section>
+<div class="wrap"><aside><details id="nav" open><summary>On this page</summary>
+<h4>Get started</h4><a href="#core">Core Components of a Messenger Bot</a><a href="#greeting">Greeting Message</a><a href="#welcome">Welcome Message</a><a href="#ice-breakers">Conversation Starters (Ice Breakers)</a><a href="#persistent-menu">Persistent Menu</a>
+<h4>Grow and engage</h4><a href="#comments">Comments Auto-Reply</a><a href="#ads-quick">Connect Your Bot to Facebook Ads (No Code)</a><a href="#json-ads">JSON Code for Facebook Ads</a><a href="#lead-ads">Facebook Lead Ads Automation</a><a href="#messenger-list">Messenger List (Marketing Messages)</a><a href="#split-traffic">Split Traffic</a>
+<h4>Rules</h4><a href="#meta-policy">Meta Policy for Automated Bots</a>
+<h4>More</h4><a href="https://paymegpt.com/p/hrVB7t">&larr; All docs</a><a href="https://paymegpt.com/p/hgfkRhmr#handover">Handover Protocol</a><a href="https://paymegpt.com/p/ZSCgDtC#comment-replies">AI Comment Replies with Post Context</a><a href="https://paymegpt.com/p/pHFtdCs">Instagram</a>
+</details></aside><main>
+
+<article id="core"><h2>Core Components of a Messenger Bot</h2><div class="meta">Updated 2023-11-16</div>
+<p>After you connect your Facebook Page, set up the three things people see first. Write them clearly so people know what your Page is about.</p>
+<ol><li><strong><a href="#greeting">Greeting Message</a>:</strong> the short intro shown before anyone starts chatting.</li>
+<li><strong><a href="#welcome">Welcome Message</a>:</strong> the first reply after someone taps Get Started.</li>
+<li><strong><a href="#ice-breakers">Conversation Starters</a>:</strong> FAQ buttons people can tap to start.</li></ol>
+<p>Then add a <a href="#persistent-menu">Persistent Menu</a> (like your website's navigation) and set up AI replies (see <a href="https://paymegpt.com/p/HBbyxmdq">OpenAI</a>). Also make sure the <a href="https://paymegpt.com/p/hgfkRhmr#handover">handover protocol</a> is set to Chatbot Builder.</p>
+</article>
+
+<article id="greeting"><h2>Greeting Message</h2><div class="meta">Updated 2023-11-16</div>
+<p>The greeting is a short description of your business shown to people when they open your Messenger chat for the first time, before they send anything. Use it to say what you do and invite them to start.</p>
+<ol><li>Go to <strong>Settings &gt; Channels &gt; Messenger &gt; Greeting</strong> and click <strong>Edit</strong>.</li>
+<li>Type your greeting and save.</li>
+<li>Optional: use the <strong>+ Language</strong> dropdown to add the greeting in other languages. Facebook shows each person the version for their language. You can add as many languages as Facebook supports.</li></ol>
+</article>
+
+<article id="welcome"><h2>Welcome Message</h2><div class="meta">Updated 2023-11-16</div>
+<p>The welcome message is the first message your bot sends, right after someone taps <strong>Get Started</strong>. It's only available on Messenger.</p>
+<ol><li>Create the flow you want to send as your welcome message (see <a href="https://paymegpt.com/p/hgfkRhmr#welcome-message">Create a Welcome Message</a>).</li>
+<li>Go to <strong>Settings &gt; Channels &gt; Messenger &gt; Welcome Message</strong>.</li>
+<li>Select your flow and save.</li></ol>
+</article>
+
+<article id="ice-breakers"><h2>Conversation Starters (Ice Breakers)</h2><div class="meta">Updated 2023-11-16</div>
+<p>Ice breakers replace the generic Get Started button with a list of your frequently asked questions. People tap one to start the conversation. We recommend using them.</p>
+<ol><li>Go to <strong>Settings &gt; Channels</strong>, open <strong>Messenger</strong> or <strong>Instagram</strong>, find <strong>Conversation starter</strong> and click <strong>Edit</strong>.</li>
+<li>Type a question, choose the flow that answers it, and click <strong>+</strong> to add it.</li>
+<li>Repeat for each question, then click <strong>Save</strong> (top right).</li></ol>
+</article>
+
+<article id="persistent-menu"><h2>Persistent Menu</h2><div class="meta">Updated 2023-11-16</div>
+<p>The persistent menu is always available in the chat, so people can reach your main options at any time, just like a website menu. It works on Messenger, Instagram and Webchat.</p>
+<ol><li>Go to <strong>Settings &gt; Channels &gt; Facebook Messenger</strong> (or <strong>Instagram</strong>) <strong>&gt; Persistent Menu</strong> and click <strong>Edit</strong>.</li>
+<li>Click <strong>+ Add New</strong> for each menu item, and choose what it does (for example open a flow or a website).</li>
+<li>Optional: untick <strong>Allow Keyboard Input</strong> if you only want people to use buttons, not type.</li>
+<li>Click <strong>Save</strong>.</li></ol>
+<div class="note">You need admin rights on the Facebook Page, and Chatbot Builder must be the primary app in the handover protocol, or the menu won't save.</div>
+</article>
+
+<article id="comments"><h2>Comments Auto-Reply</h2><div class="meta">Updated 2025-11-27</div>
+<p>Automatically reply to comments on your Facebook posts, publicly and with a private message in Messenger. Great for giveaways ("comment GUIDE to get it") and engagement.</p>
+<ol><li>Go to <strong>Tools &gt; Facebook Comment Automation</strong> and click <strong>Add</strong>.</li>
+<li>Name the automation and continue.</li>
+<li><strong>Track comments on:</strong> <strong>All Posts</strong> or <strong>Specific Posts</strong>.</li>
+<li><strong>Reply to:</strong> <strong>All Comments</strong>, <strong>Comments equal to</strong> (exact keyword) or <strong>Comments that contain</strong> (keyword anywhere).</li>
+<li>Set the <strong>private reply</strong> (sent to their Messenger inbox) and the <strong>public reply</strong> (posted under their comment; you can add several variations).</li>
+<li>Optional, under <strong>More Options</strong>:
+<ul><li>Exclude comments with certain keywords.</li>
+<li>Reply to people who aren't subscribers yet.</li>
+<li>Like the comment automatically.</li>
+<li>Reply to people who already commented on earlier posts.</li>
+<li>Reply to replies under comments.</li></ul></li>
+<li>Save and turn it on.</li></ol>
+<div class="note">A comment reply can only send one message. Use one text with a button that continues the flow.</div>
+<h3>AI replies that understand the post</h3>
+<p>The field <code>{{last_commented_post_text}}</code> holds the post's caption. Use it in an AI prompt so replies match the post:</p>
+<pre>You are an AI assistant that responds to comments on a social media post. Always use the original post description as context. The description is:
+Post Description: {{last_commented_post_text}}
+Use this description to understand the user's intent and write accurate, relevant public and private replies.</pre>
+<p>For a more advanced version that pulls the post from Facebook's API, see <a href="https://paymegpt.com/p/ZSCgDtC#comment-replies">AI Comment Replies with Post Context</a>.</p>
+</article>
+
+<article id="ads-quick"><h2>Connect Your Bot to Facebook Ads (No Code)</h2><div class="meta">Updated 2023-11-16</div>
+<p>If you're new to ads or bots, <a href="https://www.facebook.com/business/help/287043621933356" target="_blank">message templates</a> are the easiest way to connect a Click to Message ad to your bot.</p>
+<ol><li>In Meta Ads Manager, create a <a href="https://www.facebook.com/business/help/1816962591668838" target="_blank">Click to Message</a> ad.</li>
+<li>At the ad level, scroll to <strong>Message Template</strong>, create a new <strong>Start Conversations</strong> template and click <strong>Edit</strong>.
+<ul><li>Use <strong>FAQs</strong> rather than a form.</li>
+<li>Add a greeting and at least one FAQ. You don't need to set up responses in Meta.</li></ul></li>
+<li>In Chatbot Builder AI, create a <a href="https://paymegpt.com/p/hgfkRhmr#keywords">Keyword</a> for each FAQ, using the exact FAQ text as the keyword.</li>
+<li>Set each keyword to send a specific flow. That flow is what people get after tapping the FAQ in your ad.</li></ol>
+</article>
+
+<article id="json-ads"><h2>JSON Code for Facebook Ads</h2><div class="meta">Updated 2024-04-01</div>
+<p>Use JSON to start one of your flows directly from a Click to Message ad. Everyone who taps the ad gets that flow's first message as an opt-in, then your bot takes over. <a href="https://www.facebook.com/business/help/212519562595207" target="_blank">More about JSON ads</a>.</p>
+<h3>Rules for the flow</h3>
+<ul><li>Don't use fields like <code>{{first_name}}</code>.</li>
+<li>Send only <strong>one</strong> message. It can be an image plus text, but not two linked messages.</li>
+<li>Don't use Get User Data. Use text with buttons or quick replies instead.</li>
+<li>Keep it short: there's a limit of about 300 characters.</li></ul>
+<h3>Get the JSON code</h3>
+<ol><li>Go to <strong>Flows</strong> and open the flow.</li>
+<li>Click the three-dot button at the top right of the flow builder.</li>
+<li>Choose <strong>Get JSON for Messenger Ads</strong> and copy the code.</li></ol>
+<h3>Add it to your ad</h3>
+<ol><li>In Ads Manager, create a Click to Message ad.</li>
+<li>At the ad level, go to <strong>Message Template &gt; Partner app &gt; Enter JSON Code</strong>.</li>
+<li>Delete <strong>all</strong> the placeholder code, paste yours, and save.</li></ol>
+<p>Learn more about <a href="https://www.facebook.com/business/help/1646890868956360" target="_blank">Click to Message ads</a>.</p>
+</article>
+
+<article id="lead-ads"><h2>Facebook Lead Ads Automation</h2><div class="meta">Updated 2024-04-17</div>
+<p>Add every new Facebook Lead Ads lead to your contacts and follow up instantly, for example with a WhatsApp message to qualify them, or an email with a free e-book. Works best with WhatsApp and SMS.</p>
+<ol><li>Create your Lead Ad and form in Facebook.</li>
+<li>Build the flow to send to new leads. For WhatsApp, it must be a <strong>WhatsApp template message</strong>, because you're starting the conversation.</li>
+<li>Go to <strong>Marketing &gt; Facebook Lead Ads Automation</strong>.</li>
+<li>Choose your Facebook Page and the lead form.</li>
+<li>Match each form field to a custom field (for example phone to Phone, email to Email).</li>
+<li>Choose the flow to send to each new lead, and save.</li></ol>
+</article>
+
+<article id="messenger-list"><h2>Messenger List (Marketing Messages)</h2><div class="meta">Updated 2023-11-16</div>
+<p>Messenger List (formerly Recurring Notifications, now Meta's Marketing Messages) lets you message people outside the 24-hour window about topics they opted in to. Contacts can opt out at any time.</p>
+<h3>1. Turn on the feature for your Page</h3>
+<p>In your Facebook Page settings, go to <strong>Advanced Messaging &gt; Requested features</strong> and request the notification feature.</p>
+<h3>2. Ask people to opt in</h3>
+<ol><li>In a flow, set the message type to <strong>Messenger</strong>.</li>
+<li>Add the <strong>Notification Request</strong> content.</li>
+<li>Choose or add a <strong>topic</strong> and describe it. Only admins see the topic name.</li>
+<li>Add an image and a title. People see these, so make clear what they'll receive.</li></ol>
+<h3>3. Send to your list</h3>
+<ol><li>Create the flow to send, and set its message type to your <strong>topic</strong>.</li>
+<li>Go to <strong>Broadcasts</strong> and click <strong>Send</strong>.</li>
+<li>Choose <strong>Messenger</strong>, then <strong>Messenger List</strong>, and pick your topic.</li>
+<li>Select the flow, choose when to send, and click <strong>Send</strong>.</li></ol>
+<p>You can also use Messenger List messages in drip campaigns.</p>
+<h3>Rules</h3>
+<ul><li>Be clear in the opt-in (title and image) about what people will get, such as order updates or offers. If you send more than one opt-in, make each one specific.</li>
+<li>Don't spam, including sending the same opt-in request repeatedly.</li>
+<li>Don't offer rewards for opting in: no coupons, discounts, points, merchandise, cash back or other incentives.</li>
+<li>Generally, you can send up to 10 opt-in requests per person over 7 days, and up to 5 in one day.</li></ul>
+<p>See Meta's <a href="https://developers.facebook.com/docs/messenger-platform/marketing-messages/" target="_blank">Marketing Messages documentation</a> and our <a href="https://paymegpt.com/p/hgfkRhmr#sponsored-messages">Marketing Messages rules summary</a>.</p>
+</article>
+
+<article id="split-traffic"><h2>Split Traffic</h2><div class="meta">Updated 2024-04-14</div>
+<p>Split Traffic randomly sends contacts down different paths, so you can A/B test, for example two welcome messages or two calls to action.</p>
+<ol><li>In a flow, click <strong>+</strong> and choose <strong>Split Traffic</strong>.</li>
+<li>Add up to six paths and set the percentage for each (for example 50% and 50%).</li>
+<li>Connect each path to a different version, and publish.</li></ol>
+<p>Compare results in each flow's analytics to see which version converts better.</p>
+</article>
+
+<article id="meta-policy"><h2>Meta Policy for Automated Bots</h2><div class="meta">Updated 2024-01-30</div>
+<h3>Respond to everything, within 30 seconds</h3>
+<p>Automated bots must respond to every user input (typed text, quick replies, buttons and persistent menu taps) within 30 seconds. The only exception is the Get Started button. Even if typing is turned off, the bot must respond to everything else people can tap.</p>
+<h3>Bot types</h3>
+<ul><li><strong>Automated:</strong> all replies are automatic, for example a news or weather bot.</li>
+<li><strong>Manual:</strong> live people send all replies, for example through a CRM.</li>
+<li><strong>Hybrid:</strong> automatic replies plus live agents, for example an airline bot that hands reservation changes to a person.</li></ul>
+<p>The 30-second rule applies to bots registered as automated.</p>
+<h3>If you get a violation notice</h3>
+<p>Page admins are notified in the Page Support Inbox. Fix the bot so it responds to every input. If your bot is really hybrid or human, update its response setting in your Facebook Page's <strong>Settings &gt; Advanced Messaging</strong>.</p>
+</article>
+
+<p id="empty" class="hidden">No guides match your search.</p></main></div>
+<footer>Chatbot Builder AI Docs &middot; <a href="https://paymegpt.com/p/hrVB7t">All docs</a> &middot; <a href="https://chatbotbuilder.ai">chatbotbuilder.ai</a></footer>
+<script>
+var q=document.getElementById('q'),A=[].slice.call(document.querySelectorAll('main article')),E=document.getElementById('empty');
+q.oninput=function(){var v=q.value.trim().toLowerCase(),n=0;A.forEach(function(a){var h=!v||a.textContent.toLowerCase().indexOf(v)>-1;a.classList.toggle('hidden',!h);if(h)n++});E.classList.toggle('hidden',n>0)};
+if(innerWidth<=900)document.getElementById('nav').removeAttribute('open');
+</script></body></html>
