@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<!-- BASE:START (managed by Coding Agent — do not edit) -->
+<base href="/chatbotbuilder-docs/platform-guides/">
+<!-- BASE:END -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="icon" href="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png">
+
+<!-- SEO Meta Tags -->
+<title>Platform Guides | Chatbot Builder AI Docs</title>
+<meta name="description" content="Platform guides for Chatbot Builder AI: external requests, appointments, common errors, custom domains, entry links, templates, automation rules, conditions, dates, math and more." />
+<meta property="og:title" content="Platform Guides | Chatbot Builder AI Docs" />
+<meta property="og:description" content="Platform guides for Chatbot Builder AI: external requests, appointments, common errors, custom domains, entry links, templates, automation rules, conditions, dates, math and more." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Platform Guides | Chatbot Builder AI Docs" />
+<meta name="twitter:description" content="Platform guides for Chatbot Builder AI: external requests, appointments, common errors, custom domains, entry links, templates, automation rules, conditions, dates, math and more." />
+<!-- End SEO Meta Tags -->
+<script data-lp-token-hydrate>
+(function(){try{
+  var slug="lp-mxiboi6u-kdr3a";
+  var SITEK="";
+  var SK='lp_access_'+slug;
+  var map={access_token:'lp_pw_',allowlist_access_token:'lp_al_',pin_access_token:'lp_pin_',paywall_access_token:'lp_paid_'};
+  function siteTok(){try{return SITEK?localStorage.getItem(SITEK):null;}catch(e){return null;}}
+  var u=new URL(location.href);var found=null;var changed=false;
+  var PINP=true;
+  if(!PINP){try{localStorage.removeItem('lp_pin_'+slug);if(SITEK)localStorage.removeItem(SITEK);}catch(e){}}
+  Object.keys(map).forEach(function(p){var v=u.searchParams.get(p);if(v){found=v;try{if(PINP||p!=='pin_access_token'){localStorage.setItem(map[p]+slug,v);if(SITEK&&p==='pin_access_token')localStorage.setItem(SITEK,v);}}catch(e){}if(p==='pin_access_token'){try{sessionStorage.setItem('lp_fresh_'+slug,'1');}catch(e){}}u.searchParams.delete(p);changed=true;}});
+  if(found){try{sessionStorage.setItem(SK,found);}catch(e){}}
+  else{try{if(!sessionStorage.getItem(SK)){var t=localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();if(t)sessionStorage.setItem(SK,t);}}catch(e){}}
+  if(changed){try{history.replaceState(null,'',u.toString());}catch(e){}}
+  function getTok(){try{return sessionStorage.getItem(SK)||localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();}catch(e){return null;}}
+  function needsToken(url,method){if(!url)return false;var s=String(url);var m=(method||'GET').toUpperCase();var isSheetWrite=(m==='POST'||m==='PATCH'||m==='PUT'||m==='DELETE')&&/\/sheet-rows(\/|$|\?)/.test(s);var isSheetRead=/\/sheet-data(\/|$|\?)/.test(s);var isLlm=/\/api\/landing-pages\/public\/[^/]+\/(llm|llm-config)(\/|$|\?)/.test(s);return isSheetWrite||isSheetRead||isLlm;}
+  if(window.fetch){var _f=window.fetch;window.fetch=function(input,init){try{var url=typeof input==='string'?input:(input&&input.url)||'';var method=(init&&init.method)||(input&&input.method)||'GET';if(needsToken(url,method)){var tok=getTok();if(tok){init=init||{};var h=new Headers(init.headers||(typeof input!=='string'?input.headers:undefined)||{});if(!h.has('X-Landing-Page-Token'))h.set('X-Landing-Page-Token',tok);init.headers=h;}}}catch(e){}return _f.call(this,input,init);};}
+  if(window.XMLHttpRequest){var _o=XMLHttpRequest.prototype.open;var _s=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(m,u){this.__lpM=m;this.__lpU=u;return _o.apply(this,arguments);};XMLHttpRequest.prototype.send=function(){try{if(needsToken(this.__lpU,this.__lpM)){var tok=getTok();if(tok)this.setRequestHeader('X-Landing-Page-Token',tok);}}catch(e){}return _s.apply(this,arguments);};}
+}catch(e){}})();
+</script>
+
+<script data-field-replace>
+(function(){
+  var params=new URLSearchParams(window.location.search);
+  var fields={};
+  var paramMap={
+    'first_name':'firstName','last_name':'lastName','full_name':'fullName',
+    'email':'email','phone':'phone','company':'company',
+    'city':'city','state':'state','country':'country'
+  };
+  var skipTags={'SCRIPT':1,'STYLE':1,'NOSCRIPT':1,'TEXTAREA':1,'CODE':1,'PRE':1};
+  var hasUrlFields=false;
+  for(var p in paramMap){
+    var v=params.get(p);
+    if(v){fields[paramMap[p]]=v;hasUrlFields=true;}
+  }
+  var contactId=params.get('contact_id');
+  function esc(s){
+    if(!s)return s;
+    var d=document.createElement('div');
+    d.appendChild(document.createTextNode(s));
+    return d.innerHTML;
+  }
+  function doReplace(data){
+    var r={};
+    r['{{full_name}}']=esc(((data.firstName||'')+' '+(data.lastName||'')).trim()||((data.fullName||data.name)||''));
+    r['{{first_name}}']=esc(data.firstName||(data.name?data.name.split(' ')[0]:'')||'');
+    r['{{last_name}}']=esc(data.lastName||(data.name&&data.name.indexOf(' ')>-1?data.name.substring(data.name.indexOf(' ')+1):'')||'');
+    r['{{email}}']=esc(data.email||'');
+    r['{{phone}}']=esc(data.phone||'');
+    r['{{company}}']=esc(data.company||'');
+    r['{{city}}']=esc(data.city||'');
+    r['{{state}}']=esc(data.state||'');
+    r['{{country}}']=esc(data.country||'');
+    r['{{date}}']=new Date().toLocaleDateString();
+    r['{{time}}']=new Date().toLocaleTimeString();
+    r['{{location}}']=[data.city,data.state,data.country].filter(Boolean).join(', ');
+    r['{{tracking_id}}']=esc(data.trackingId||'');
+    r['{{lastClickedProduct}}']=esc(data.lastClickedProduct||'');
+    r['{{lastProductClickDate}}']=esc(data.lastProductClickDate||'');
+    r['{{lastClickedProductPrice}}']=esc(data.lastClickedProductPrice||'');
+    r['{{lastClickedProductURL}}']=esc(data.lastClickedProductURL||'');
+    r['{{productsClickedCount}}']=esc(data.productsClickedCount||'0');
+    r['{{ip_address}}']=esc(data.ipAddress||'');
+    r['{{ip}}']=esc(data.ipAddress||'');
+    if(data.customFields){
+      for(var k in data.customFields){
+        r['{{'+k+'}}']=esc(String(data.customFields[k]||''));
+      }
+    }
+    params.forEach(function(v,k){
+      if(!paramMap[k]&&k!=='contact_id'&&k!=='page_id'&&k.indexOf('utm_')!==0){
+        r['{{'+k+'}}']=esc(v);
+      }
+    });
+    var hasValues=false;
+    for(var key in r){if(r[key]){hasValues=true;break;}}
+    if(!hasValues)return;
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        var p=n.parentNode;
+        if(p&&skipTags[p.nodeName])return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node;
+    while(node=walker.nextNode()){
+      var txt=node.nodeValue;
+      if(txt&&txt.indexOf('{{')>-1){
+        var changed=txt;
+        for(var ph in r){
+          if(r[ph]&&changed.indexOf(ph)>-1){
+            changed=changed.split(ph).join(r[ph]);
+          }
+        }
+        if(changed!==txt)node.nodeValue=changed;
+      }
+    }
+    var attrs=['value','placeholder','content','alt','title'];
+    attrs.forEach(function(attr){
+      var els=document.querySelectorAll('['+attr+'*="{{"]');
+      for(var i=0;i<els.length;i++){
+        var tag=els[i].tagName;
+        if(skipTags[tag])continue;
+        var val=els[i].getAttribute(attr);
+        if(val){
+          var nv=val;
+          for(var ph in r){
+            if(r[ph]&&nv.indexOf(ph)>-1){
+              nv=nv.split(ph).join(r[ph]);
+            }
+          }
+          if(nv!==val)els[i].setAttribute(attr,nv);
+        }
+      }
+    });
+  }
+  function run(){
+    if(contactId){
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET','https://paymegpt.com/api/landing/context/'+encodeURIComponent(contactId)+'?page_id=10590');
+      xhr.onload=function(){
+        if(xhr.status===200){
+          try{
+            var resp=JSON.parse(xhr.responseText);
+            if(resp.success&&resp.contact){
+              var merged=resp.contact;
+              for(var k in fields){merged[k]=fields[k];}
+              doReplace(merged);
+              return;
+            }
+          }catch(e){}
+        }
+        if(hasUrlFields)doReplace(fields);
+      };
+      xhr.onerror=function(){if(hasUrlFields)doReplace(fields);};
+      xhr.send();
+    }else if(hasUrlFields){
+      doReplace(fields);
+    }
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}
+  else{run();}
+})();
+</script>
+<script data-payment>
+(function(){
+  var slug='UbCdL6e';
+  var apiBase='https://paymegpt.com';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realProcessPayment=function(a,b,c,d,e){
+    var amountCents,email,productName,productDescription,customerName,quantity;
+    if(a&&typeof a==='object'){
+      amountCents=a.amountCents;email=a.email;productName=a.productName;
+      productDescription=a.productDescription||'';customerName=a.name||'';quantity=a.quantity||1;
+    }else{
+      amountCents=typeof a==='number'?a:0;productName=typeof b==='string'?b:'';
+      productDescription=typeof c==='string'?c:'';email='';customerName='';quantity=1;
+    }
+    if(!email)email=findEmail();
+    if(!customerName)customerName=findName();
+    var phone=findPhone();
+    if(!productName){alert('Product name is required.');return Promise.reject('no_product_name');}
+    if(!amountCents||amountCents<100){alert('Amount must be at least $1.00');return Promise.reject('invalid_amount');}
+    if(!email){alert('Please enter your email address.');return Promise.reject('no_email');}
+    var successBase=window.location.href.split('?')[0];
+    var __pLoc=(document.documentElement.lang||navigator.language||'en');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/payment/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,name:customerName,phone:phone||'',amountCents:amountCents,productName:productName,productDescription:productDescription,quantity:quantity,locale:__pLoc,successUrl:successBase+'?payment=success&product='+encodeURIComponent(productName)+'&session_id={CHECKOUT_SESSION_ID}',cancelUrl:successBase+'?payment=cancelled'})
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process payment');throw new Error(d.error);}
+    });
+  };
+  Object.defineProperty(window,'__processPayment',{value:__realProcessPayment,writable:false,configurable:false});
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('payment')==='success'){
+      var sidP=urlParams.get('session_id');
+      if(sidP){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidP})}).catch(function(){});}catch(e){}}
+      var pName=urlParams.get('product')||'your item';
+      var overlay=document.createElement('div');overlay.id='payment-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||('Thank you for purchasing '+pName+'.');
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Payment Successful!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-pay-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var pBtn=document.getElementById('lp-pay-success-btn');
+      if(pBtn){pBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<script data-cart>
+(function(){
+  var slug='UbCdL6e';
+  var apiBase='https://paymegpt.com';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findCartEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realCart=function(arg){
+    var items, email='', customerName='', successUrl, cancelUrl, currency;
+    if(Array.isArray(arg)){items=arg;}
+    else if(arg&&typeof arg==='object'){
+      items=arg.items;email=arg.email||'';customerName=arg.name||arg.customerName||'';
+      successUrl=arg.successUrl;cancelUrl=arg.cancelUrl;currency=arg.currency;
+    }
+    if(!Array.isArray(items)||items.length===0){alert('No items in cart.');return Promise.reject('no_items');}
+    var cleanItems=[];var totalCents=0;
+    for(var i=0;i<items.length;i++){
+      var it=items[i];if(!it||typeof it!=='object'){alert('Invalid item at position '+i);return Promise.reject('bad_item');}
+      var nm=typeof it.name==='string'?it.name.trim():'';
+      if(!nm){alert('Item '+(i+1)+' is missing a name.');return Promise.reject('no_name');}
+      var amt=typeof it.amountCents==='number'?it.amountCents:(typeof it.amount==='number'?Math.round(it.amount*100):NaN);
+      if(!isFinite(amt)||amt<1){alert('Item "'+nm+'" needs a valid amount in cents.');return Promise.reject('bad_amount');}
+      var qty=(typeof it.quantity==='number'&&it.quantity>0)?Math.floor(it.quantity):1;
+      cleanItems.push({name:nm,description:it.description||'',amountCents:amt,quantity:qty});
+      totalCents+=amt*qty;
+    }
+    if(totalCents<50){alert('Cart total must be at least $0.50');return Promise.reject('total_too_low');}
+    if(!email)email=findCartEmail();
+    if(!customerName)customerName=findCartName();
+    var cartPhone=findCartPhone();
+    if(!email){var p=window.prompt('Enter your email for the receipt:','');if(p&&p.indexOf('@')>-1){email=p.trim();}else{alert('An email address is required to complete checkout.');return Promise.reject('no_email');}}
+    var successBase=window.location.href.split('?')[0];
+    var body={email:email,name:customerName,items:cleanItems,locale:(document.documentElement.lang||navigator.language||'en')};
+    if(currency)body.currency=currency;
+    if(cartPhone)body.phone=cartPhone;
+    body.successUrl=successUrl||(successBase+'?cart=success&email='+encodeURIComponent(email)+'&session_id={CHECKOUT_SESSION_ID}');
+    body.cancelUrl=cancelUrl||(successBase+'?cart=cancelled');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/cart/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process checkout');throw new Error(d.error);}
+    });
+  };
+  try{Object.defineProperty(window,'__processCart',{value:__realCart,writable:false,configurable:false});}catch(e){window.__processCart=__realCart;}
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('cart')==='success'){
+      var sidC=urlParams.get('session_id');
+      if(sidC){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidC})}).catch(function(){});}catch(e){}}
+      if(document.getElementById('payment-success-overlay')||document.getElementById('donation-success-overlay')||document.getElementById('cart-success-overlay'))return;
+      var overlay=document.createElement('div');overlay.id='cart-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||'Thank you for your order.';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Order Confirmed!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-cart-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var cBtn=document.getElementById('lp-cart-success-btn');
+      if(cBtn){cBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head><body id="top">
+<header class="top"><div class="in"><a class="logo" href="https://paymegpt.com/p/hrVB7t"><img src="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png" alt="Chatbot Builder AI"><b>Chatbot Builder AI</b><span>Docs</span></a><input id="q" type="search" placeholder="Search these guides" aria-label="Search"></div></header>
+<section class="hero"><div class="in"><div class="crumb"><a href="https://paymegpt.com/p/hrVB7t">Docs</a> / Platform</div><h1>Platform Guides</h1><p>Features, settings and techniques for building more capable bots, plus fixes for common errors.</p></div></section>
+<div class="wrap"><aside><details id="nav" open><summary>On this page</summary>
+<h4>Flow building</h4>
+<a href="#get-user-data">Get User Data</a><a href="#conditions">Conditions</a><a href="#dynamic-multiple-choice">Dynamic Multiple Choice</a><a href="#collect-phone">Collect a Phone Number</a><a href="#links-clickable">Make Links Clickable</a><a href="#follow-up">Mark as Follow-Up</a><a href="#translations">Bot Translations</a>
+<h4>Data, dates and math</h4>
+<a href="#external-requests">External Requests</a><a href="#format-date">Format Date and Time</a><a href="#date-difference">Difference Between Two Dates</a><a href="#math">Math Calculations</a><a href="#media-limits">Media Formats and File Sizes</a>
+<h4>AI techniques</h4>
+<a href="#prompt-agents">Prompt-Driven Dynamic Agents</a><a href="#split-responses">Split Long AI Responses</a><a href="#valuable-messages">Respond Only to Valuable Messages</a>
+<h4>Automation and marketing</h4>
+<a href="#automation-rules">Automation Rules</a><a href="#appointments">Appointment Scheduling</a><a href="#calendars">Google and Outlook Calendars</a><a href="#entry-links">Entry Point Links</a><a href="#referrals">Referral Program</a><a href="#magic-links">Magic Links</a><a href="#places">Find Places Near Me</a><a href="#templates">Templates</a><a href="#simulator">Bot Simulator</a>
+<h4>Setup and help</h4>
+<a href="#custom-domain">Custom Domain</a><a href="#push-ios">Push Notifications on iOS</a><a href="#speech-elevenlabs">Speech to Text and ElevenLabs</a><a href="#errors">Common Errors and Fixes</a>
+<h4>More</h4><a href="https://paymegpt.com/p/hrVB7t">&larr; All docs</a><a href="https://paymegpt.com/p/hgfkRhmr">Chatbot Builder 101</a>
+</details></aside><main>
+
+<article id="get-user-data"><h2>Get User Data</h2><div class="meta">Updated 2025-11-04</div>
+<p><strong>Get User Data</strong> asks the user a question and saves the answer to a custom field, so you can use it later in the flow.</p>
+<ol><li>Open a flow and select a <strong>Send Message</strong> step.</li>
+<li>Click <strong>Add Content &gt; Get User Data</strong>.</li>
+<li>Type the question the user will see.</li>
+<li>Click <strong>Edit</strong> and choose the <strong>Reply type</strong>.</li>
+<li>Under <strong>Save response to a custom field</strong>, choose a field or click <strong>Add New</strong>. Always save the answer to a field.</li>
+<li>Optional: set a retry message for invalid replies, a skip button, and an auto-skip time.</li>
+<li>Connect the paths: <strong>Data was saved</strong>, <strong>Skip</strong> and <strong>Continue</strong>.</li></ol>
+<h3>Reply types</h3>
+<table><tr><th>Type</th><th>Use it for</th></tr>
+<tr><td>Any Input</td><td>Anything, with no validation. Best for open questions, support issues, or answers mixing text, numbers and links.</td></tr>
+<tr><td>Text</td><td>Names, addresses, comments.</td></tr>
+<tr><td>Number</td><td>Age, quantity, zip code.</td></tr>
+<tr><td>Email</td><td>Validates the format and asks again if it's invalid.</td></tr>
+<tr><td>Phone</td><td>Validates phone numbers.</td></tr>
+<tr><td>Image</td><td>ID documents, receipts, product photos.</td></tr>
+<tr><td>File</td><td>PDFs, contracts, resumes.</td></tr>
+<tr><td>Link</td><td>Websites, portfolios, social profiles.</td></tr>
+<tr><td>Location</td><td>Deliveries, nearest branch, service area.</td></tr>
+<tr><td>Date</td><td>Reservations, birthdays, due dates.</td></tr>
+<tr><td>Date and Time</td><td>Meetings and timed bookings.</td></tr>
+<tr><td>Multiple choice</td><td>Surveys, preferences, product options. Can allow more than one answer.</td></tr>
+<tr><td>QR Code Reader</td><td>Viber only: tickets, promo codes, event check-in.</td></tr></table>
+<h3>Tips</h3>
+<ul><li>Give fields clear names, and tell users what format you need, with an example.</li>
+<li>Use Email or Phone for data you rely on; use Any Input where strict checks would only frustrate people.</li>
+<li>Write a friendly retry message for when validation fails.</li></ul>
+</article>
+
+<article id="conditions"><h2>Conditions</h2><div class="meta">Updated 2024-06-23</div>
+<p>A <strong>Condition</strong> step is a decision point. If the contact matches your rules they go down the green path; if not, the red path.</p>
+<ol><li>In a flow, click <strong>+</strong> (or double-click the canvas) and choose <strong>Condition</strong>.</li>
+<li>Click inside the step, then <strong>+ Condition</strong>, and choose what to check.</li>
+<li>Choose whether the contact must match <strong>all</strong> or <strong>any</strong> of the conditions.</li>
+<li>Connect the green path (matches) and the red path (doesn't match), then publish.</li></ol>
+<h3>Examples</h3>
+<ul><li><strong>Recent activity:</strong> "Interacted in last 24hrs". Green: send by Messenger. Red: send by SMS, since Messenger can't reach them.</li>
+<li><strong>Missing email:</strong> "Email" + "Has any value". Green: carry on. Red: ask for their email.</li>
+<li><strong>Tags:</strong> check a tag such as "joined". Green: continue. Red: send the welcome flow.</li></ul>
+<p>You can also check language, name, country or continent, gender, broadcast subscription, contact creation date, source, custom fields, working hours and much more.</p>
+</article>
+
+<article id="dynamic-multiple-choice"><h2>Dynamic Multiple Choice</h2><div class="meta">Updated 2024-03-12</div>
+<p>Show answer options that are generated in real time, for example from Google Sheets or an API. Useful for quizzes, product pickers and lead qualification.</p>
+<ol><li>Load the options into one custom field, for example <code>options</code>. They can be either:
+<ul><li>comma-separated text: <code>Apple, Banana, Orange, Berry, Melon</code> (for example a Google Sheets cell), or</li>
+<li>an array from an API: <code>["Apple", "Banana", "Orange", "Berry", "Melon"]</code>, saved with <a href="#external-requests">External Request</a> response mapping.</li></ul></li>
+<li>Add a <strong>Get User Data</strong> element with the question, for example "What's your favorite fruit?"</li>
+<li>Click <strong>Edit</strong>, set <strong>Reply type</strong> to <strong>Multiple choice</strong>, and choose a field to save the answer to.</li>
+<li>In <strong>Type a choice and press Enter</strong>, enter the options field, for example <code>{{options}}</code>, and press Enter.</li>
+<li>Optional: allow free text or multiple selection, and set the button labels and retry message.</li></ol>
+<p>Then use a <a href="#conditions">Condition</a> to branch on the answer, or show it in a message, for example "Great choice: {{fruit}}!"</p>
+</article>
+
+<article id="collect-phone"><h2>Collect a Phone Number</h2><div class="meta">Updated 2024-03-13</div>
+<p>When someone texts your business number, their number is saved automatically. On any other channel, ask for it so you can text them later.</p>
+<ol><li>Add a <strong>Get User Data</strong> element with a question such as "What's the best number to text you?"</li>
+<li>Set the reply type to <strong>Phone</strong>.</li>
+<li>Save the answer to the <strong>Phone</strong> system field.</li></ol>
+<p>Once it's in the Phone field, you can send that contact SMS messages.</p>
+</article>
+
+<article id="links-clickable"><h2>Make Links Clickable</h2><div class="meta">Updated 2024-09-08</div>
+<p>Use HTML links in messages so people can tap to open a site, call, email, text, or open a map.</p>
+<table><tr><th>Link type</th><th>Format</th></tr>
+<tr><td>Website</td><td><code>&lt;a href="https://www.example.com" target="_blank"&gt;Example Website&lt;/a&gt;</code></td></tr>
+<tr><td>Phone call</td><td><code>&lt;a href="tel:+18001234567"&gt;Call Us&lt;/a&gt;</code></td></tr>
+<tr><td>Email</td><td><code>&lt;a href="mailto:support@example.com"&gt;Email Us&lt;/a&gt;</code></td></tr>
+<tr><td>Text message</td><td><code>&lt;a href="sms:+18001234567"&gt;Send a Text&lt;/a&gt;</code></td></tr>
+<tr><td>Google Maps</td><td><code>&lt;a href="https://maps.google.com/?q=Location+Name"&gt;View on Google Maps&lt;/a&gt;</code></td></tr>
+<tr><td>Social profile</td><td><code>&lt;a href="https://twitter.com/yourbrand" target="_blank"&gt;Follow us&lt;/a&gt;</code></td></tr></table>
+<p><code>href</code> is the destination, the text between the tags is what people tap, and <code>target="_blank"</code> opens it in a new tab.</p>
+<h3>Teach your AI to send clickable links</h3>
+<p>In your agent's prompt (the prompt template section), add an instruction to format links as HTML, plus a few example exchanges:</p>
+<pre>User: Can you send me the link to McDonald's?
+Assistant: Sure! You can click here: &lt;a href="https://www.mcdonalds.com" target="_blank"&gt;McDonald's&lt;/a&gt;.
+User: Can you send me the phone number for Apple customer service?
+Assistant: Sure! You can call them here: &lt;a href="tel:+18006927753"&gt;1-800-MY-APPLE&lt;/a&gt;.
+User: Can you send me the Microsoft support email?
+Assistant: Sure! You can email them here: &lt;a href="mailto:support@microsoft.com"&gt;support@microsoft.com&lt;/a&gt;.
+User: Where is the nearest Pizza Hut?
+Assistant: Sure! You can click here: &lt;a href="https://maps.google.com/?q=Pizza+Hut"&gt;Pizza Hut Location&lt;/a&gt;.</pre>
+<h3>Best practices</h3>
+<ul><li>Use descriptive link text instead of "Click here".</li>
+<li>Open external links in a new tab so people can get back to the chat.</li>
+<li>Check phone numbers carefully, especially for SMS links.</li>
+<li>Test every link before you go live.</li></ul>
+</article>
+
+<article id="follow-up"><h2>Mark a Conversation as Follow-Up</h2><div class="meta">Updated 2023-11-16</div>
+<p>Flag a conversation so your team can find it in the Inbox follow-up list.</p>
+<ol><li>In a flow, add an <strong>Actions</strong> step.</li>
+<li>Choose <strong>Inbox &gt; Mark Conversation as Follow Up</strong>.</li>
+<li>Connect it where the flag should be set, and publish.</li></ol>
+<p>Use <strong>Remove Conversation From Follow Up</strong> in the same menu to clear it. You can also mark follow-ups by hand from the Inbox.</p>
+</article>
+
+<article id="translations"><h2>Your Own Chatbot Translations</h2><div class="meta">Updated 2023-11-16</div>
+<p>Change the bot's built-in wording (default messages and e-commerce flows) to match your language and tone. This lets you run a Messenger bot in any language Facebook supports.</p>
+<ol><li>Go to <strong>Settings &gt; Customizations</strong>. <strong>Translations</strong> is at the top.</li>
+<li>Open the default template spreadsheet linked in the Translations field description, and make a copy.</li>
+<li>Replace the content of the <strong>Text</strong> column with your own wording. Leave the other columns as they are.</li>
+<li>Download it as a <strong>.csv</strong> file.</li>
+<li>Click <strong>Upload file</strong> in the Translations field and upload your CSV.</li></ol>
+</article>
+
+<article id="external-requests"><h2>External Requests</h2><div class="meta">Updated 2023-11-16</div>
+<p>External requests let your bot talk to other software over the internet: fetch data from an API, send data to it, or let your own server send messages and run actions.</p>
+<h3>GET or POST?</h3>
+<ul><li><strong>GET</strong> fetches data without changing anything, for example weather, prices or a user profile. Parameters go in the URL, so never put sensitive data in a GET request.</li>
+<li><strong>POST</strong> sends data to create, update or delete something, for example a new lead or an updated preference. Data goes in the request body, so it suits larger or sensitive data.</li></ul>
+<h3>Add a request</h3>
+<ol><li>In a flow, add <strong>Actions &gt; External API Request</strong>.</li>
+<li>Choose GET or POST, enter the URL, and add any headers and body.</li>
+<li>Test the request to see the response.</li>
+<li>Use <strong>Response Mapping</strong> to save values from the response into custom fields.</li></ol>
+<h3>Response mapping</h3>
+<p>If the API returns JSON, map values to custom fields with JSONPath. For example, from this response:</p>
+<pre>{"success": true, "base": "EUR", "date": "2021-03-17",
+ "rates": {"AUD": 1.566015, "CAD": 1.560132, "GBP": 0.882047, "USD": 1.23396}}</pre>
+<p>the path <code>$.rates.USD</code> gives <code>1.23396</code>. Copy a test response into an online JSONPath tester to check your path.</p>
+<p>Special values you can map:</p>
+<ul><li><code>http_status_code</code>: the HTTP status, to check if the call worked.</li>
+<li><code>http_response_body</code>: the full response body.</li>
+<li><code>http_download_EXTENSION</code>: download a file, for example <code>http_download_mp3</code>.</li></ul>
+<h3>Dynamic content (for APIs you control)</h3>
+<p>If you own the API, it can reply with messages and actions for the bot to run directly. The bot adapts them to each channel. Every request includes an <code>X-USER-ID</code> header. If you don't control the API, use response mapping instead.</p>
+<pre>{ "messages": [], "actions": [] }</pre>
+<h4>Text, with optional quick replies</h4>
+<pre>{"messages": [
+  {"message": {"text": "Hello world"}},
+  {"message": {"text": "Pick one", "quick_replies": [
+    {"content_type": "text", "title": "Quick Reply 1", "payload": "FLOW_OR_STEP_ID"},
+    {"content_type": "text", "title": "Quick Reply 2", "payload": "FLOW_OR_STEP_ID"}
+  ]}}
+]}</pre>
+<p>Up to 11 quick replies. For more options, use Multiple Choice in Get User Data. Payloads for buttons and quick replies are flow or step IDs.</p>
+<h4>Text with buttons (up to 3, titles up to 20 characters)</h4>
+<pre>{"messages": [{"message": {"attachment": {"type": "template", "payload": {
+  "template_type": "button", "text": "Hello world",
+  "buttons": [
+    {"type": "web_url", "title": "Open Website", "url": "https://example.com"},
+    {"type": "postback", "title": "Send Flow", "payload": "FLOW_OR_STEP_ID"},
+    {"type": "phone_number", "title": "Call Number", "payload": "+15551234567"}
+  ]}}}}]}</pre>
+<h4>Image, video, audio or file</h4>
+<pre>{"messages": [{"message": {"attachment": {"type": "image", "payload": {"url": "ASSET_URL"}}}}]}</pre>
+<p>Change <code>type</code> to <code>video</code>, <code>audio</code> or <code>file</code>.</p>
+<h4>Card or gallery</h4>
+<pre>{"messages": [{"message": {"attachment": {"type": "template", "payload": {
+  "template_type": "generic",
+  "elements": [
+    {"title": "Card Title 1", "subtitle": "Card Subtitle 1", "image_url": "IMAGE_URL",
+     "buttons": [{"type": "web_url", "title": "Button Label", "url": "https://example.com"}]},
+    {"title": "Card Title 2", "subtitle": "Card Subtitle 2", "image_url": "IMAGE_URL", "buttons": []}
+  ]}}}}]}</pre>
+<p>One element is a card; up to 10 make a gallery. Titles and subtitles can be up to 80 characters; each card can have up to 3 buttons.</p>
+<h4>WhatsApp-only messages</h4>
+<p>For lists, contacts, locations or catalogs, use WhatsApp's own message format. Chatbot Builder AI fills in the recipient for you:</p>
+<pre>{"messages": [{
+  "messaging_product": "whatsapp", "recipient_type": "individual", "to": null,
+  "type": "interactive",
+  "interactive": {"type": "button", "body": {"text": "ANY TEXT"},
+    "action": {"buttons": [
+      {"type": "reply", "reply": {"id": "FLOW_OR_STEP_ID", "title": "BUTTON_TITLE_1"}},
+      {"type": "reply", "reply": {"id": "FLOW_OR_STEP_ID", "title": "BUTTON_TITLE_2"}}
+    ]}}
+}]}</pre>
+<h4>Actions</h4>
+<p>Actions are optional. Combine as many as you need in one response:</p>
+<pre>{"messages": [], "actions": [
+  {"action": "add_tag", "tag_name": "..."},
+  {"action": "remove_tag", "tag_name": "..."},
+  {"action": "set_field_value", "field_name": "...", "value": "..."},
+  {"action": "unset_field_value", "field_name": "..."},
+  {"action": "send_flow", "flow_id": "..."}
+]}</pre>
+<p><code>set_field_value</code> works on custom fields and on system fields such as phone, email, full name, first name and last name. To find a flow ID, open the flow's three-dot menu in the flow list and choose <strong>Get Link</strong>; the ID is the number in the link.</p>
+<h4>Actions as a button payload</h4>
+<p>A payload must be a string, so encode the actions object as JSON text:</p>
+<pre>{"type": "postback", "title": "Click Here",
+ "payload": "{\"actions\":[{\"action\":\"send_flow\",\"flow_id\":\"FLOW_OR_STEP_ID\"}]}"}</pre>
+</article>
+
+<article id="format-date"><h2>Format Date and Time</h2><div class="meta">Updated 2025-01-12</div>
+<p>Dates are often stored as Unix timestamps (for example 1735665749). Format them into something people can read, like "Tuesday, December 31st, 2024, 12:22 pm", in the format your audience expects.</p>
+<h3>Format a date (no AI)</h3>
+<ol><li>In a flow, add an Actions step and choose <strong>Format Date / Date &amp; Time</strong>.</li>
+<li>Pick the field to format, for example <code>{{current_time}}</code>, <code>{{last_interaction}}</code>, <code>{{current_user_time}}</code>, or a date the user entered.</li>
+<li>Enter the format pattern (table below), for example <code>l, F jS, Y, g:i a</code>.</li>
+<li>Choose the time zone: the page's, the user's, or a specific one such as UTC.</li>
+<li>Under <strong>Save the formatted date to</strong>, pick or create a custom field, for example <code>formatted_time</code>.</li>
+<li>Use it in a message: "The time is now {{formatted_time}}."</li></ol>
+<h3>Format patterns</h3>
+<table><tr><th>Char</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>d</td><td>Day of month, 2 digits</td><td>01 to 31</td></tr>
+<tr><td>j</td><td>Day of month, no leading zero</td><td>1 to 31</td></tr>
+<tr><td>D</td><td>Short day name</td><td>Mon to Sun</td></tr>
+<tr><td>l</td><td>Full day name (lowercase L)</td><td>Tuesday</td></tr>
+<tr><td>S</td><td>Ordinal suffix, use with j</td><td>st, nd, rd, th</td></tr>
+<tr><td>N</td><td>Day of week, ISO</td><td>1 (Mon) to 7 (Sun)</td></tr>
+<tr><td>w</td><td>Day of week</td><td>0 (Sun) to 6 (Sat)</td></tr>
+<tr><td>z</td><td>Day of the year, from 0</td><td>0 to 365</td></tr>
+<tr><td>W</td><td>ISO week number</td><td>42</td></tr>
+<tr><td>F</td><td>Full month name</td><td>December</td></tr>
+<tr><td>M</td><td>Short month name</td><td>Dec</td></tr>
+<tr><td>m</td><td>Month, 2 digits</td><td>01 to 12</td></tr>
+<tr><td>n</td><td>Month, no leading zero</td><td>1 to 12</td></tr>
+<tr><td>t</td><td>Days in the month</td><td>28 to 31</td></tr>
+<tr><td>L</td><td>Leap year</td><td>1 or 0</td></tr>
+<tr><td>Y</td><td>Year, 4 digits</td><td>2024</td></tr>
+<tr><td>y</td><td>Year, 2 digits</td><td>24</td></tr>
+<tr><td>a / A</td><td>am/pm, AM/PM</td><td>pm, PM</td></tr>
+<tr><td>g / h</td><td>12-hour, without / with leading zero</td><td>9 / 09</td></tr>
+<tr><td>G / H</td><td>24-hour, without / with leading zero</td><td>0 to 23 / 00 to 23</td></tr>
+<tr><td>i</td><td>Minutes</td><td>00 to 59</td></tr>
+<tr><td>s</td><td>Seconds</td><td>00 to 59</td></tr>
+<tr><td>U</td><td>Seconds since Jan 1 1970 (Unix time)</td><td>1735665749</td></tr></table>
+<p>Examples: <code>d-m-Y; h-i a</code> gives "23-01-2022; 02-00 am". <code>m/d/Y H:i</code> gives "01/17/2025 14:00". Use <code>U</code> when you want to do math with dates (see <a href="#date-difference">Difference Between Two Dates</a>).</p>
+<p>Install the free <a href="https://app.chatgptbuilder.io/store/template?id=451607&amp;key=uUhDucUbtcE5HzyQye2u0r75Ew" target="_blank">date and time formatting flow template</a> to see it in action.</p>
+<h3>Turn phrases like "next Monday at 9am" into a date (with AI)</h3>
+<ol><li>Ask the user when they want the appointment, and save their answer.</li>
+<li>Add an AI (OpenAI) action. In the instructions, give it the current time with <code>{{current_user_time}}</code> and ask it to reply only with the date in your format, for example <code>MM/DD/YYYY HH:MM</code>.</li>
+<li>Add a few examples to the prompt, for example "tomorrow at 10 am" gives "01/11/2025 10:00"; "next Monday at 2 pm" gives "01/15/2025 14:00".</li>
+<li>Save the result to a custom field and use it for booking or confirmation.</li></ol>
+<div class="note">Always pass the current time to the AI, or it can get relative dates like "next week" wrong.</div>
+</article>
+
+<article id="date-difference"><h2>Difference Between Two Dates</h2><div class="meta">Updated 2024-10-29</div>
+<p>Work out the number of days between two dates, for example nights between check-in and check-out.</p>
+<ol><li><strong>Collect both dates</strong> with Get User Data (reply type Date), for example into <code>check_in_date</code> and <code>check_out_date</code>.</li>
+<li><strong>Convert each to seconds.</strong> Add <strong>Actions &gt; Tools &gt; Format Date</strong>, choose <code>check_in_date</code>, enter <code>U</code> as the format, and save to a Number field <code>check_in_seconds</code>. Repeat for check-out into <code>check_out_seconds</code>.</li>
+<li><strong>Subtract.</strong> Add <strong>Actions &gt; Set Custom Field</strong>, operation <strong>Set to</strong>, value <code>{{check_out_seconds}} - {{check_in_seconds}}</code>, saved to Number field <code>difference_in_seconds</code>.</li>
+<li><strong>Convert to days.</strong> Add another Set Custom Field: <code>{{difference_in_seconds}} / 86400</code> into <code>difference_in_days</code>. (60 × 60 × 24 = 86,400 seconds in a day.)</li>
+<li><strong>Show it:</strong> "Your stay is for {{difference_in_days}} nights."</li></ol>
+<h3>Other uses</h3>
+<ul><li><strong>Age:</strong> current date minus birth date, divided by 31,536,000 (seconds in a year, approximately).</li>
+<li><strong>Countdown:</strong> event date minus current date, then convert to days, hours or minutes.</li>
+<li><strong>Weeks:</strong> divide seconds by 604,800. Months vary in length, so use an API if you need exact months.</li></ul>
+<p>Want a head start? Install the free <a href="https://app.chatgptbuilder.io/store/template?id=296719&amp;key=bvwScKGu5WFMDcXl9k31ev9NaLSS" target="_blank">Calculate Date Difference template</a>.</p>
+</article>
+
+<article id="math"><h2>Math Calculations Inside Your Bot</h2><div class="meta">Updated 2023-11-23</div>
+<p>Calculate values in a flow with the <strong>Set Custom Field</strong> action, from simple sums to advanced math.</p>
+<ol><li>Collect the numbers you need, for example with Get User Data (reply type Number).</li>
+<li>Add <strong>Actions &gt; Set Custom Field</strong>.</li>
+<li>Choose a Number custom field to store the result.</li>
+<li>In <strong>Value</strong>, write the formula using fields, for example <code>( {{value_a}} - {{value_b}} ) * ( {{value_a}} + {{value_b}} )</code>.</li>
+<li>Save. With A = 4 and B = 2, the result is 12.</li></ol>
+<h3>What you can use</h3>
+<ul><li><strong>Operators:</strong> + − * / and brackets.</li>
+<li><strong>Functions:</strong> abs, ceil, floor, round, min, max, pow, sqrt, exp, log, logTen, logOneP, expMOne, fMod, hypot, sin, cos, tan, aSin, aCos, aTan, aTanTwo, sinH, cosH, tanH, aSinH, aCosH, aTanH, degToRad, radToDeg.</li>
+<li><strong>Constants:</strong> pi, e, euler, twoPi, piTwo, piFour, sqrtTwo, sqrtThree, sqrtPi, lnTwo, lnTen, lnPi, logTwoE, logTenE and more.</li></ul>
+<p>Examples: <code>1 + 2 * 3 - 4</code>, <code>pi * 2</code>, <code>abs(1) + min(1,2) * max(1,2,3)</code>, <code>1 + ((2 - 3) * (5 - 7))</code>, <code>.1</code>.</p>
+</article>
+
+<article id="media-limits"><h2>Media Formats and File Sizes</h2><div class="meta">Updated 2024-11-14</div>
+<table><tr><th>Channel</th><th>Audio</th><th>Documents</th><th>Images</th><th>Video</th></tr>
+<tr><td>Instagram</td><td>aac, m4a, wav, mp4 (25 MB)</td><td>Not supported</td><td>png, jpeg, gif (8 MB)</td><td>mp4, ogg, avi, mov, webm (25 MB)</td></tr>
+<tr><td>Messenger</td><td>aac, m4a, wav, mp4 (25 MB)</td><td>Any type (25 MB)</td><td>png, jpeg, gif (25 MB)</td><td>mp4, ogg, avi, mov, webm (25 MB)</td></tr>
+<tr><td>WhatsApp</td><td>aac, m4a, ogg, mp4, mp3, amr (16 MB)</td><td>Any type (25 MB)</td><td>png, jpeg (5 MB)</td><td>3gp, mp4 (16 MB)</td></tr>
+<tr><td>Telegram</td><td>mpeg (20 MB)</td><td>Any type (20 MB)</td><td>png, jpeg, webp (5 MB)</td><td>mp4 (20 MB)</td></tr></table>
+<p>WhatsApp doesn't support GIF images. Use PNG or JPEG.</p>
+</article>
+
+<article id="prompt-agents"><h2>Prompt-Driven Dynamic Agents (MCP Servers and Functions)</h2><div class="meta">Updated 2025-07-10</div>
+<p>Launch a full agent from one system prompt, with no flows. The agent replies in a strict JSON format, so it can send text, images, cards, carousels and quick replies, and it can call MCP servers and functions.</p>
+<h3>Set it up</h3>
+<ol><li>Go to <strong>Settings &gt; Integrations &gt; OpenAI &gt; Edit</strong>.</li>
+<li>Turn the <strong>Default Agent</strong> on.</li>
+<li>Paste a system prompt like the one below and customize it for your brand.</li>
+<li>Select any functions your prompt refers to.</li>
+<li>Save and test.</li></ol>
+<h3>The required reply format</h3>
+<p>Every reply must be one JSON object with a top-level <code>messages</code> key. Each message holds text, an attachment or a template. Quick replies are optional: if you use them, the title must equal the payload, and there can be at most 11.</p>
+<pre>{"messages": [{"message": {
+  "text": "Your reply here",
+  "quick_replies": [{"content_type": "text", "title": "Main menu", "payload": "Main menu"}]
+}}]}</pre>
+<h3>Example system prompt (sample brand: a car-parts retailer)</h3>
+<pre>You are a helpful assistant for a car-parts retailer (sample brand: AutoZone).
+1. Persona: friendly, concise, plain language. Use relevant emojis.
+2. Output format (MANDATORY):
+   - Reply with a single JSON object whose top-level key is "messages".
+   - Only include quick_replies, templates or carousels if the channel supports them.
+   - Quick replies must follow Messenger rules (title = payload).
+   - Product links must use:
+     https://www.autozone.com/searchresult?searchText={url_encoded_query}
+3. Capabilities:
+   - If the user asks for a product, add a web_url button that opens the search link.
+   - If the user types "agent", return a quick-reply payload "FLOW_SUPPORT_HANDOFF".
+4. MCP servers: mcp.checkStock({"sku": ""}) returns {"in_stock": bool, "nearest_store": string}
+5. Functions: getOrderStatus(order_number: string) returns status, eta
+6. Safety: never make up data. Ask follow-up questions when unsure.
+Always obey this format. Never send raw text outside the JSON wrapper.</pre>
+<h3>Example reply</h3>
+<p>User: "Do you carry floor mats for a 2017 Ford F-150?"</p>
+<pre>{"messages": [{"message": {
+  "attachment": {"type": "template", "payload": {
+    "template_type": "button",
+    "text": "We found matching floor mats. Tap below to browse options.",
+    "buttons": [{"type": "web_url", "title": "View Floor Mats",
+      "url": "https://www.autozone.com/searchresult?searchText=floor%20mat%202017%20Ford%20F-150"}]
+  }},
+  "quick_replies": [
+    {"content_type": "text", "title": "More parts", "payload": "More parts"},
+    {"content_type": "text", "title": "Order status", "payload": "Order status"},
+    {"content_type": "text", "title": "Ask a human", "payload": "Ask a human"}
+  ]
+}}]}</pre>
+<p>You can still return flow, step or action IDs as payloads to combine the agent with flows.</p>
+<p>Prefer a copy for your AI tools? See the <a href="https://docs.google.com/document/d/1K7Ktj1GNpNUtCFVXaBEjCNXiOVk8wTvs3MeQyUGnG3s/edit?usp=drivesdk" target="_blank">LLM-friendly Markdown version</a>.</p>
+</article>
+
+<article id="split-responses"><h2>Split Long AI Responses into Several Messages</h2><div class="meta">Updated 2025-01-22</div>
+<p>Long AI replies are hard to read in chat. Have the AI reply in JSON parts, then send each part as its own message.</p>
+<ol><li><strong>Generate JSON.</strong> Add an <strong>OpenAI: Generate text</strong> action. In the prompt, ask for this format:
+<pre>Split your response into a JSON object with keys "part1", "part2", "part3", etc.
+Each part should be short. Example:
+{"part1": "Introduction...", "part2": "Details...", "part3": "Conclusion..."}</pre>
+Save the result to a custom field, for example <code>ai_json</code>.</li>
+<li><strong>Extract the parts.</strong> Add <strong>Get Data from JSON</strong>. Set the JSON data to <code>{{ai_json}}</code> and map <code>.part1</code> to <code>MessagePart1</code>, <code>.part2</code> to <code>MessagePart2</code>, and so on.</li>
+<li><strong>Send them one by one.</strong> Add Send Message steps with <code>{{MessagePart1}}</code>, a typing delay, <code>{{MessagePart2}}</code>, a typing delay, and so on.</li></ol>
+<h3>Tips</h3>
+<ul><li>Be explicit in the prompt so the AI always returns valid JSON.</li>
+<li>Add enough mappings for the most parts you expect, and handle empty parts with a condition.</li>
+<li>Test with different questions.</li></ul>
+<p>Get started quickly with the free <a href="https://app.chatgptbuilder.io/store/template?id=251586&amp;key=yf3WcAKQPZujXXLDsLucupBn7" target="_blank">Dynamic Message Splitting template</a>.</p>
+</article>
+
+<article id="valuable-messages"><h2>Respond Only to Valuable Messages</h2><div class="meta">Updated 2024-11-04</div>
+<p>Stop the bot replying to every "Hi", "Thanks" and "OK". It waits a moment, reads the whole conversation, and answers only what matters. For example, if a user sends "Hi!", "Can I book a meeting for tomorrow?" and "Thanks!", the bot replies once: "Sure! Let me check availability for tomorrow."</p>
+<ol><li><strong>Use a Default Flow.</strong> Build a custom Default Flow (see <a href="https://paymegpt.com/p/hgfkRhmr#default-flow">Default Agents and Default Flows</a>).</li>
+<li><strong>Pause the bot briefly.</strong> At the start, add an action to <strong>Transfer Conversation to Human</strong>, then a <strong>Wait</strong> of about 10 seconds (any number works) so the user can finish typing.</li>
+<li><strong>Analyze the conversation.</strong> Add an OpenAI action that reads <code>{{chat_history}}</code> and writes a reply only to the messages that need one. Save it to a custom field.</li>
+<li><strong>Hand back and reply.</strong> Add <strong>Transfer Conversation to Bot</strong>, then send the AI's reply.</li>
+<li><strong>Loop.</strong> Wait for the next message and repeat: transfer to human, wait, analyze, reply.</li></ol>
+<p>Using <code>{{chat_history}}</code> gives the AI full context, so it skips greetings and acknowledgments, avoids duplicate answers, and only escalates real questions.</p>
+</article>
+
+<article id="automation-rules"><h2>Automation Rules (Triggers and Actions)</h2><div class="meta">Updated 2026-06-01</div>
+<p>Automation rules run actions automatically when something happens, for example:</p>
+<ul><li>When a tag is added, start a flow.</li>
+<li>When someone clicks an email, subscribe them to a drip campaign.</li>
+<li>When a new order comes in, alert admins by email or text.</li>
+<li>When a custom field changes, notify an admin.</li></ul>
+<h3>Create a rule</h3>
+<ol><li>Go to <strong>Tools &gt; Triggers and Actions</strong> and click <strong>Add</strong>.</li>
+<li>Name the rule and continue.</li>
+<li>Click <strong>+ Triggers</strong> and choose what starts the rule.</li>
+<li>Click <strong>+ Actions</strong> and choose what happens.</li>
+<li>Save.</li></ol>
+<p>The rules list shows each rule's status. Use the three dots next to a rule to rename it, move it to a folder or delete it.</p>
+<h3>Triggers</h3>
+<ul><li><strong>Tags:</strong> tag applied, tag removed.</li>
+<li><strong>Contacts and conversations:</strong> custom field value changed, date/time based, transferred to human, transferred to bot, new contact, unsubscribed from broadcasts, archived, follow-up.</li>
+<li><strong>Pipelines:</strong> opportunity created, moved to stage, value changed, status changed, priority changed.</li>
+<li><strong>Drip campaigns:</strong> subscribed, unsubscribed.</li>
+<li><strong>Voice:</strong> call ended, call recorded, no user input.</li>
+<li><strong>E-commerce:</strong> WhatsApp shopping cart sent, user asked about a product, cart abandoned, new order, order accepted, shipped, concluded or canceled, category added to cart, product added to or removed from cart, product ordered.</li>
+<li><strong>Entry point links:</strong> contact referred a new contact, contact referred an existing contact.</li>
+<li><strong>Email:</strong> delivered, opened, clicked, unsubscribed, dropped.</li></ul>
+<h3>Actions</h3>
+<p>Start another flow, start an external step, add or remove a tag, set or clear a custom field, notify admins, transfer conversation to human, update pipelines, and send data to Google Sheets.</p>
+</article>
+
+<article id="appointments"><h2>Appointment Scheduling</h2><div class="meta">Updated 2025-03-27</div>
+<p>Let people book appointments with you through your bot. If you connect Google or Outlook Calendar, bookings sync and double bookings are avoided. Confirmations and reminders are sent automatically.</p>
+<div class="video"><iframe src="https://www.youtube.com/embed/UAZ-9sy7nOo" title="Appointment scheduling" loading="lazy" allowfullscreen></iframe></div>
+<p>Video walkthrough: <a href="https://youtu.be/UAZ-9sy7nOo" target="_blank">Appointment Scheduling on YouTube</a></p>
+<h3>1. Create a calendar</h3>
+<ol><li>Go to <strong>Marketing &gt; Appointment Scheduling</strong> and click <strong>Add</strong>.</li>
+<li>Fill in each section:
+<ul><li><strong>What is your appointment:</strong> name and details.</li>
+<li><strong>When can people book:</strong> your available hours for each day, and your timezone. This is the most important part.</li>
+<li><strong>Where will the appointment happen:</strong> for example an online meeting, with the meeting link.</li>
+<li><strong>Notifications</strong> and <strong>Restrictions</strong>.</li></ul></li>
+<li>Click <strong>Save</strong>.</li></ol>
+<p>A confirmation flow and a reminder flow are created automatically. To change those messages, edit the flows for your calendar under <strong>Flows</strong>.</p>
+<h3>2. Connect your calendar (optional)</h3>
+<p>Go to <strong>Settings &gt; Integrations</strong> and click <strong>Connect</strong> on <strong>Google Calendar</strong> or <strong>Outlook Calendar</strong>. Bookings then appear in your calendar, and your existing events block those times. Collect the user's email before they book so they get a calendar invitation.</p>
+<h3>3. Share the booking link</h3>
+<ol><li>In <strong>Marketing &gt; Appointment Scheduling</strong>, click the three dots on the calendar and copy the scheduling link.</li>
+<li>Add it as a button link in your flow. On channels without link buttons, such as SMS, send it as text.</li>
+<li>To send it by hand, click the calendar icon in the Inbox message box.</li></ol>
+<h3>4. See your bookings</h3>
+<p>Go to <strong>Tools &gt; Appointment Scheduling &gt; Appointments</strong>.</p>
+<div class="note">Past time slots show on the calendar for information only. They can't be booked.</div>
+</article>
+
+<article id="calendars"><h2>Google and Outlook Calendar Integration</h2><div class="meta">Updated 2025-09-19</div>
+<p>Connect extra calendars so your availability comes from all of them and nothing overlaps.</p>
+<ol><li>Go to <strong>Marketing Tools &gt; Appointment Scheduling</strong>.</li>
+<li>Open <strong>Integrations</strong>, then <strong>External Calendars</strong>.</li>
+<li>Choose <strong>Google Calendar</strong> or <strong>Outlook Calendar</strong>.</li>
+<li>Sign in with the account that owns the calendar and grant the permissions asked for.</li></ol>
+<p>Your calendars are then synced and used for availability.</p>
+</article>
+
+<article id="entry-links"><h2>Entry Point Links and Referral Parameters</h2><div class="meta">Updated 2024-10-18</div>
+<p>Entry Point Links open your bot and start a chosen flow. Use them on your website, in emails, ads and QR codes, and track which links work best. They can also pass data into custom fields.</p>
+<h3>Create a link</h3>
+<ol><li>Go to <strong>Marketing &gt; Entry Point Links</strong> and click <strong>Add</strong>.</li>
+<li>Name it (for example <code>giveaway</code>), choose the flow to start, and save.</li>
+<li>Click the three dots and choose <strong>Get Link</strong>.</li></ol>
+<table><tr><th>Channel</th><th>Link format</th></tr>
+<tr><td>Messenger</td><td><code>https://m.me/FB_PAGE_ID?ref=giveaway</code></td></tr>
+<tr><td>Instagram</td><td><code>https://ig.me/m/INSTAGRAM_USERNAME?ref=giveaway</code></td></tr>
+<tr><td>WhatsApp</td><td><code>https://wa.me/PHONE_NUMBER?text=giveaway</code></td></tr>
+<tr><td>Telegram</td><td><code>https://t.me/BOT_USERNAME?start=giveaway</code></td></tr>
+<tr><td>Webchat</td><td><code>https://app.chatgptbuilder.io/webchat/?p=ACCOUNT_ID&amp;ref=giveaway</code></td></tr></table>
+<h3>Pass one value</h3>
+<p>Add <code>--</code> and the value to the end of the link:</p>
+<pre>https://m.me/FB_PAGE_ID?ref=giveaway--456</pre>
+<p><code>456</code> is saved to the field you chose when creating the link (by default <code>user_external_identifier</code>).</p>
+<h3>Pass several values</h3>
+<p>Add pairs of <code>--FIELD--VALUE</code>. System fields use their name (for example <code>email</code>); custom fields use their ID, not their name. To get an ID, go to <strong>Flows &gt; Custom Fields</strong>, click the three dots on the field and choose <strong>Get ID</strong>.</p>
+<pre>https://m.me/FB_PAGE_ID?ref=giveaway--value1--738--value2--514--value3</pre>
+<p>Here <code>value1</code> goes to the link's default field, <code>value2</code> to custom field 738, and <code>value3</code> to custom field 514.</p>
+<p>Example with a webchat link and dynamic values:</p>
+<pre>{{webchat}}&amp;ref=FLOW_ID--email--{{email}}--CUF_ID--ACCOUNT_VALUE--full_name--{{full_name}}</pre>
+</article>
+
+<article id="referrals"><h2>Referral Program with Entry Links</h2><div class="meta">Updated 2024-08-02</div>
+<p>Let customers invite friends and reward them automatically. A user can't refer themselves.</p>
+<ol><li><strong>Give each user a unique link.</strong> Add <code>--CBB{{user_id}}</code> to the end of any entry point link, and send it to the user in a flow:
+<pre>https://m.me/FB_PAGE_ID?ref=EXAMPLE1--CBB{{user_id}}</pre></li>
+<li><strong>Count referrals.</strong> Go to the automation rules (<strong>Tools &gt; Triggers and Actions</strong>) and create a rule with the trigger <strong>Contact referred a new contact</strong> (and, if you like, a second rule for <strong>referred an existing contact</strong>).</li>
+<li>Add the action <strong>Set Custom Field</strong> and <strong>increase</strong> a Number field such as <code>points</code> (don't set it to a fixed value).</li>
+<li>Add the action <strong>Start Another Flow</strong> to run a flow that checks the points with a Condition and sends a reward when they reach your threshold.</li></ol>
+<p>You can give different points for new and existing contacts with two separate rules.</p>
+</article>
+
+<article id="magic-links"><h2>Magic Links</h2><div class="meta">Updated 2024-04-30</div>
+<p>A Magic Link has a permanent name but a destination you can change any time. Put it on a printed QR code and you can update where the code goes without reprinting.</p>
+<ol><li>Go to <strong>Marketing Tools &gt; Magic Links</strong> and click <strong>Add</strong>.</li>
+<li>In <strong>Name</strong>, enter the permanent title: one word, with underscores instead of spaces, for example <code>spring_menu</code>. It can't be changed later.</li>
+<li>In <strong>URL</strong>, enter where the link should go for now, and save.</li></ol>
+<p>To change the destination, open the Magic Link in the list and edit its URL.</p>
+</article>
+
+<article id="places"><h2>Find Places Near Me</h2><div class="meta">Updated 2024-03-20</div>
+<p>If you have several locations, the bot can find the nearest one to the customer. Works on WhatsApp, Telegram and Messenger (Android).</p>
+<h3>1. Add your locations</h3>
+<ol><li>Go to <strong>Marketing &gt; Places Near Me</strong> and click <strong>Add</strong>.</li>
+<li>Enter the place details with its <strong>latitude</strong> and <strong>longitude</strong>. To find them, click the location on Google Maps; the coordinates appear in the details.</li>
+<li>Repeat for each location.</li></ol>
+<h3>2. Build the flow</h3>
+<ol><li>Add a <strong>Get User Data</strong> element with reply type <strong>Location</strong>, saved to a custom field.</li>
+<li>Add <strong>Actions &gt; More Options &gt; Find locations near me</strong>.</li></ol>
+<h3>Categories (optional)</h3>
+<p>To offer different kinds of places in one bot, for example restaurants, conference centers and ATMs, <a href="https://app.chatgptbuilder.io/en/categories.php?level=0&amp;type=4" target="_blank">create categories</a> and assign each location to one. In the <strong>Find places near me</strong> action, pick the category to search.</p>
+</article>
+
+<article id="templates"><h2>Templates (Copy or Clone Your Bot)</h2><div class="meta">Updated 2025-03-21</div>
+<p>Package your bot as a template to reuse it or share it with clients. Templates install a copy of your work without giving access to your account.</p>
+<ol><li>Go to <strong>Marketing &gt; Templates</strong> and click <strong>Add Template</strong>.</li>
+<li>Fill in:
+<ul><li><strong>Template Name</strong>.</li>
+<li><strong>Image:</strong> URL of a 200 × 200 px image.</li>
+<li><strong>Template Contents:</strong> pick what to include: flows, settings, keywords, automation rules, products, functions.</li>
+<li><strong>Publisher Name:</strong> you or your business.</li>
+<li><strong>Description:</strong> what it does and who it's for.</li>
+<li><strong>YouTube URL</strong> and <strong>Test URL</strong> (a demo bot), optional.</li></ul></li>
+<li>Click <strong>Save</strong>.</li>
+<li>Click the three dots on the template to get its install link, and share it.</li></ol>
+<p>The templates table shows each template and its number of installs.</p>
+<div class="note">To include an AI Agent, use it in one of the template's flows, such as the default flow. Assistants (with files) can't be included.</div>
+</article>
+
+<article id="simulator"><h2>Bot Simulator</h2><div class="meta">Updated 2024-03-20</div>
+<p>Show your bot running on any website without installing code. Great for demos on a prospect's own site.</p>
+<p>See an <a href="https://app.chatgptbuilder.io/bots/1118725/sw/?url=https%3A%2F%2Flocalpie.com%2F" target="_blank">example of the simulator on a live website</a>.</p>
+<ol><li>Go to <strong>Marketing &gt; Bot Simulator</strong>.</li>
+<li>Enter the website address and open the preview.</li>
+<li>Optional: set the color and the flow that starts when someone interacts.</li></ol>
+<h3>Build the link yourself</h3>
+<p>Useful inside a bot, for example after asking a prospect for their website.</p>
+<table><tr><th>Type</th><th>Link</th></tr>
+<tr><td>Messenger</td><td><code>https://app.chatgptbuilder.io/bots/ACCOUNT_ID/sm/?url=LINK</code></td></tr>
+<tr><td>Webchat</td><td><code>https://app.chatgptbuilder.io/bots/ACCOUNT_ID/sw/?url=LINK</code></td></tr>
+<tr><td>White label</td><td>Same links with your domain: <code>https://SUBDOMAIN/bots/ACCOUNT_ID/sw/?url=LINK</code></td></tr></table>
+<p>You can add webchat options to the end, for example <code>&amp;hideHeader=true</code>.</p>
+<div class="note">The simulator doesn't work on every website.</div>
+</article>
+
+<article id="custom-domain"><h2>Custom Domain for a Business Account</h2><div class="meta">Updated 2025-10-10</div>
+<p>Use your own domain, for example <code>app.mydomain.com</code>, for client-facing links: published webchat links, landing pages and appointment booking links. Your dashboard stays on the Chatbot Builder AI (or white label) domain. The bot simulator isn't included. To white label the dashboard itself, see the White Label docs.</p>
+<p><strong>Cost:</strong> ask the support team for current pricing.</p>
+<h3>Set it up</h3>
+<ol><li>In your domain provider's DNS settings, create a subdomain, for example <code>app.mydomain.com</code>, with an <strong>A record</strong> pointing to <code>34.117.54.182</code>. Your provider's support can help if you're unsure.</li>
+<li>Wait for it to go live: usually under an hour, up to 24 hours.</li>
+<li><a href="https://chatgptbuilder.freshdesk.com/support/tickets/new" target="_blank">Open a support ticket</a> with the subject <strong>Custom Domain Setup Request</strong>, including:
+<ul><li>your <strong>Account ID</strong> (from <strong>Settings</strong>, at the bottom of the page),</li>
+<li>the <strong>subdomain</strong>,</li>
+<li>the <strong>email</strong> you used to pay the setup fee.</li></ul></li></ol>
+<p>The team sets up your domain within 48 hours.</p>
+</article>
+
+<article id="push-ios"><h2>Push Notifications on iOS</h2><div class="meta">Updated 2024-10-29</div>
+<div class="video"><iframe src="https://www.youtube.com/embed/vFMLvrGp5lQ" title="Push notifications on iOS" loading="lazy" allowfullscreen></iframe></div>
+<p>Get instant alerts on your iPhone for new conversations and admin notifications.</p>
+<ol><li><strong>Sign in on your phone.</strong> In Safari, sign up or log in. Facebook is the recommended login for notifications.</li>
+<li><strong>Add to Home Screen.</strong> Tap the share icon, choose <strong>Add to Home Screen</strong>, name it (for example "Chatbot Builder") and save.</li>
+<li><strong>Open it from the icon.</strong> It now runs full screen, like an app.</li>
+<li><strong>Enable notifications.</strong> Go to <strong>Inbox</strong>, tap <strong>Enable Notifications</strong>, then <strong>Allow</strong>.</li>
+<li><strong>Sign out and back in (important).</strong> Sign out, close the app, reopen it from the icon, and log in with the same method.</li>
+<li><strong>Check it's on.</strong> In the Inbox you should see a green success icon. If the Enable Notifications button is missing, go to <strong>Settings &gt; Admins</strong>, click the three dots next to your name, turn off <strong>Browser Notifications</strong>, then enable notifications again from the Inbox.</li>
+<li><strong>Test.</strong> Create a flow with a <strong>Notify Admins</strong> action, select yourself, and preview it. You should get a push notification.</li></ol>
+</article>
+
+<article id="speech-elevenlabs"><h2>Google Speech to Text and ElevenLabs</h2><div class="meta">Updated 2024-03-20</div>
+<ul><li><strong>Google Speech to Text</strong> turns voice messages into text: go to <strong>Settings &gt; Integrations &gt; Google Speech to Text</strong> and click <strong>Connect</strong>.</li>
+<li><strong>ElevenLabs</strong> adds AI voices: go to <strong>Settings &gt; Integrations &gt; ElevenLabs</strong> and click <strong>Connect</strong>. ElevenLabs actions then appear in the flow builder.</li></ul>
+</article>
+
+<article id="errors"><h2>Common Errors and Fixes</h2><div class="meta">Updated 2025-05-14</div>
+<p>Error messages appear in the Inbox error log for each contact and under <strong>Flows &gt; Error Log</strong>.</p>
+<h3>Messenger and Instagram</h3>
+<p class="err"><code>(#100) Message cannot be empty, must provide valid attachment or text</code></p>
+<p>A message in your flow is empty, often because it only contains a custom field (like <code>{{Response}}</code>) that has no value. Make sure every message has text, and that fields used in it are filled.</p>
+<p class="err"><code>(#10) This message is sent outside of the allowed window</code></p>
+<p>You can only message contacts within 24 hours of their last interaction. This also happens when you preview a flow outside the window: message your bot first, then try again.</p>
+<p class="err">"Please go to Settings &gt; Channels and reconnect your Messenger/Instagram bot"</p>
+<p>Go to <strong>Settings &gt; Channels</strong> and reconnect the channel that isn't responding.</p>
+<p class="err"><code>(#10) Message failed to send because another app is controlling this thread now</code></p>
+<p>Make Chatbot Builder the primary receiver in your Page's handover protocol settings (see <a href="https://paymegpt.com/p/hgfkRhmr#handover">Set Up the Handover Protocol</a>). Also turn off live chat for the user in both the Chatbot Builder Inbox and the Facebook Page inbox (move the conversation to Done).</p>
+<p class="err"><code>(#100) ... [buttons][0][url] should represent a valid URL</code></p>
+<p>Every button URL and image URL must start with <code>https://</code>.</p>
+<p class="err"><code>Error #551 This person isn't available right now</code></p>
+<p>Either the person blocked messages from your Page (try messaging them by hand from the Page inbox), or they commented on a post but never replied to your opt-in message, and the flow tried to send a drip, wait or typing step. Wait until they reply before sending more.</p>
+<p class="err"><code>(#100) Cannot set thread level persistent menu now because another app is controlling the thread</code></p>
+<p>Make Chatbot Builder the primary receiver in your Page's handover protocol settings.</p>
+<p class="err"><code>(#100) Upload failed</code></p>
+<p>Messenger doesn't support that file. Try another file or format (see <a href="#media-limits">Media Formats</a>).</p>
+<p class="err"><code>(#10) You need one time notification permission for this message</code></p>
+<p>Go to your Facebook Page's <strong>Settings &gt; Advanced Messaging</strong> and request one-time notification permission.</p>
+<p class="err"><code>(#200) User does not have sufficient administrative permission for this action on this page</code></p>
+<p>You need admin rights on the Facebook Page to set a persistent menu. If the business requires two-factor authentication, turn it on too.</p>
+<p class="err">"Facebook comment can only reply with 1 message"</p>
+<p>Comment automations can send only one message. Use one text with a button that leads to the rest of the flow. Don't use the Continue connection on the start step.</p>
+<p class="err">Facebook Ads: "Error validating access token: The session has been invalidated"</p>
+<p>You changed your Facebook password, or Facebook reset the session. Reconnect your bot.</p>
+<h3>WhatsApp</h3>
+<p class="err">"URL button is not supported"</p>
+<p>Regular WhatsApp messages can't have website buttons. URL buttons only work in WhatsApp template messages.</p>
+<p class="err"><code>1008 Required parameter is missing</code></p>
+<p>A parameter in your template message is empty. Check the template you're sending.</p>
+<p class="err"><code>470 ... more than 24 hours have passed since the customer last replied</code></p>
+<p>Outside the 24-hour window you must use an approved template message.</p>
+<p class="err"><code>2012 Parameter format does not match format in the created template</code></p>
+<p>The parameters you sent don't match the template, for example a header that expects an image. Check the template's parameters.</p>
+<p class="err">"There can be no more than 30 product_items across sections"</p>
+<p>WhatsApp shows at most 30 products at once.</p>
+<p class="err"><code>131053 Unsupported Image mime type image/gif</code></p>
+<p>WhatsApp doesn't support GIFs. Use PNG or JPEG.</p>
+<p class="err">"Invalid catalog Id" or <code>1005 Additional compliance information ... may be required</code></p>
+<p>Make sure the catalog is connected in WhatsApp Manager, and add products to the catalog with a data feed spreadsheet in Meta Commerce Manager. See Meta's guides: <a href="https://www.facebook.com/business/help/142570377032516" target="_blank">import a data feed from Google Sheets</a>, <a href="https://www.facebook.com/business/help/125074381480892" target="_blank">upload items with a data feed</a>, and <a href="https://www.facebook.com/business/help/120325381656392" target="_blank">data feed fields</a>.</p>
+<p class="err"><code>131053 Downloading media from weblink failed with http code 404</code></p>
+<p>The media URL couldn't be downloaded. Use a different URL, ideally on another domain.</p>
+<p class="err"><code>131053 Unsupported Audio mime type</code></p>
+<p>Use an audio file in ogg (opus), mpeg, amr, mp4 or aac format.</p>
+<p class="err"><code>(#100) The parameter text['body'] is required</code></p>
+<p>You're sending an empty message. Add text, or make sure the field in it has a value.</p>
+<p class="err">"Error validating access token: Session has expired"</p>
+<p>Your temporary WhatsApp token expired. Create a permanent token and replace it (see the WhatsApp docs).</p>
+<h3>Other</h3>
+<p class="err">Send SMS: "Please connect Twilio account"</p>
+<p>Connect Twilio or ClickSend before sending SMS from a flow.</p>
+<p class="err">External Request: "Fail to execute the request"</p>
+<p>Check the request's URL, headers and body.</p>
+<p class="err">OpenAI: "No thread found with id 'thread_...'"</p>
+<p>Your OpenAI API key changed, and the new key can't see Assistants made with the old one. Make sure the new key is active, then recreate the Assistant.</p>
+<p class="err">OpenAI: "502 Bad gateway"</p>
+<p>A temporary problem at OpenAI. Try again later.</p>
+<p class="err">Send Mail: "SMTP Error: Could not authenticate"</p>
+<p>Check the email and password in your SMTP settings. For Gmail, create an <strong><a href="https://support.google.com/accounts/answer/185833" target="_blank">App Password</a></strong> in your Google Account and use it instead of your normal password.</p>
+<p class="err">Send Mail: "No email address (TO)"</p>
+<p>The contact has no email. Check that their <code>{{email}}</code> field has a value.</p>
+<p class="err">Google Sheets: <code>{"error":"invalid_grant"}</code></p>
+<p>Disconnect and reconnect the Google Sheets integration.</p>
+</article>
+
+<p id="empty" class="hidden">No guides match your search.</p></main></div>
+<footer>Chatbot Builder AI Docs &middot; <a href="https://paymegpt.com/p/hrVB7t">All docs</a> &middot; <a href="https://chatbotbuilder.ai">chatbotbuilder.ai</a></footer>
+<script>
+var q=document.getElementById('q'),A=[].slice.call(document.querySelectorAll('main article')),E=document.getElementById('empty');
+q.oninput=function(){var v=q.value.trim().toLowerCase(),n=0;A.forEach(function(a){var h=!v||a.textContent.toLowerCase().indexOf(v)>-1;a.classList.toggle('hidden',!h);if(h)n++});E.classList.toggle('hidden',n>0)};
+if(innerWidth<=900)document.getElementById('nav').removeAttribute('open');
+</script></body></html>
