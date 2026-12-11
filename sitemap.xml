@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://baggottsbots.github.io/chatbotbuilder-docs/telegram/</loc>
+    <lastmod>2026-12-11T02:21:42.200Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://baggottsbots.github.io/chatbotbuilder-docs/</loc>
-    <lastmod>2026-12-11T02:21:20.581Z</lastmod>
+    <lastmod>2026-12-11T02:21:31.164Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
 </urlset>
