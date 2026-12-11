@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<!-- BASE:START (managed by Coding Agent — do not edit) -->
+<base href="/chatbotbuilder-docs/whatsapp/">
+<!-- BASE:END -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="icon" href="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png">
+
+<!-- SEO Meta Tags -->
+<title>WhatsApp | Chatbot Builder AI Docs</title>
+<meta name="description" content="Connect WhatsApp to Chatbot Builder AI, create templates, send broadcasts, use WhatsApp Commerce, get locations, permanent tokens, voice calls and pricing." />
+<meta property="og:title" content="WhatsApp | Chatbot Builder AI Docs" />
+<meta property="og:description" content="Connect WhatsApp to Chatbot Builder AI, create templates, send broadcasts, use WhatsApp Commerce, get locations, permanent tokens, voice calls and pricing." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="WhatsApp | Chatbot Builder AI Docs" />
+<meta name="twitter:description" content="Connect WhatsApp to Chatbot Builder AI, create templates, send broadcasts, use WhatsApp Commerce, get locations, permanent tokens, voice calls and pricing." />
+<!-- End SEO Meta Tags -->
+<script data-lp-token-hydrate>
+(function(){try{
+  var slug="lp-mxibps9a-dqw9o";
+  var SITEK="";
+  var SK='lp_access_'+slug;
+  var map={access_token:'lp_pw_',allowlist_access_token:'lp_al_',pin_access_token:'lp_pin_',paywall_access_token:'lp_paid_'};
+  function siteTok(){try{return SITEK?localStorage.getItem(SITEK):null;}catch(e){return null;}}
+  var u=new URL(location.href);var found=null;var changed=false;
+  var PINP=true;
+  if(!PINP){try{localStorage.removeItem('lp_pin_'+slug);if(SITEK)localStorage.removeItem(SITEK);}catch(e){}}
+  Object.keys(map).forEach(function(p){var v=u.searchParams.get(p);if(v){found=v;try{if(PINP||p!=='pin_access_token'){localStorage.setItem(map[p]+slug,v);if(SITEK&&p==='pin_access_token')localStorage.setItem(SITEK,v);}}catch(e){}if(p==='pin_access_token'){try{sessionStorage.setItem('lp_fresh_'+slug,'1');}catch(e){}}u.searchParams.delete(p);changed=true;}});
+  if(found){try{sessionStorage.setItem(SK,found);}catch(e){}}
+  else{try{if(!sessionStorage.getItem(SK)){var t=localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();if(t)sessionStorage.setItem(SK,t);}}catch(e){}}
+  if(changed){try{history.replaceState(null,'',u.toString());}catch(e){}}
+  function getTok(){try{return sessionStorage.getItem(SK)||localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();}catch(e){return null;}}
+  function needsToken(url,method){if(!url)return false;var s=String(url);var m=(method||'GET').toUpperCase();var isSheetWrite=(m==='POST'||m==='PATCH'||m==='PUT'||m==='DELETE')&&/\/sheet-rows(\/|$|\?)/.test(s);var isSheetRead=/\/sheet-data(\/|$|\?)/.test(s);var isLlm=/\/api\/landing-pages\/public\/[^/]+\/(llm|llm-config)(\/|$|\?)/.test(s);return isSheetWrite||isSheetRead||isLlm;}
+  if(window.fetch){var _f=window.fetch;window.fetch=function(input,init){try{var url=typeof input==='string'?input:(input&&input.url)||'';var method=(init&&init.method)||(input&&input.method)||'GET';if(needsToken(url,method)){var tok=getTok();if(tok){init=init||{};var h=new Headers(init.headers||(typeof input!=='string'?input.headers:undefined)||{});if(!h.has('X-Landing-Page-Token'))h.set('X-Landing-Page-Token',tok);init.headers=h;}}}catch(e){}return _f.call(this,input,init);};}
+  if(window.XMLHttpRequest){var _o=XMLHttpRequest.prototype.open;var _s=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(m,u){this.__lpM=m;this.__lpU=u;return _o.apply(this,arguments);};XMLHttpRequest.prototype.send=function(){try{if(needsToken(this.__lpU,this.__lpM)){var tok=getTok();if(tok)this.setRequestHeader('X-Landing-Page-Token',tok);}}catch(e){}return _s.apply(this,arguments);};}
+}catch(e){}})();
+</script>
+
+<script data-field-replace>
+(function(){
+  var params=new URLSearchParams(window.location.search);
+  var fields={};
+  var paramMap={
+    'first_name':'firstName','last_name':'lastName','full_name':'fullName',
+    'email':'email','phone':'phone','company':'company',
+    'city':'city','state':'state','country':'country'
+  };
+  var skipTags={'SCRIPT':1,'STYLE':1,'NOSCRIPT':1,'TEXTAREA':1,'CODE':1,'PRE':1};
+  var hasUrlFields=false;
+  for(var p in paramMap){
+    var v=params.get(p);
+    if(v){fields[paramMap[p]]=v;hasUrlFields=true;}
+  }
+  var contactId=params.get('contact_id');
+  function esc(s){
+    if(!s)return s;
+    var d=document.createElement('div');
+    d.appendChild(document.createTextNode(s));
+    return d.innerHTML;
+  }
+  function doReplace(data){
+    var r={};
+    r['{{full_name}}']=esc(((data.firstName||'')+' '+(data.lastName||'')).trim()||((data.fullName||data.name)||''));
+    r['{{first_name}}']=esc(data.firstName||(data.name?data.name.split(' ')[0]:'')||'');
+    r['{{last_name}}']=esc(data.lastName||(data.name&&data.name.indexOf(' ')>-1?data.name.substring(data.name.indexOf(' ')+1):'')||'');
+    r['{{email}}']=esc(data.email||'');
+    r['{{phone}}']=esc(data.phone||'');
+    r['{{company}}']=esc(data.company||'');
+    r['{{city}}']=esc(data.city||'');
+    r['{{state}}']=esc(data.state||'');
+    r['{{country}}']=esc(data.country||'');
+    r['{{date}}']=new Date().toLocaleDateString();
+    r['{{time}}']=new Date().toLocaleTimeString();
+    r['{{location}}']=[data.city,data.state,data.country].filter(Boolean).join(', ');
+    r['{{tracking_id}}']=esc(data.trackingId||'');
+    r['{{lastClickedProduct}}']=esc(data.lastClickedProduct||'');
+    r['{{lastProductClickDate}}']=esc(data.lastProductClickDate||'');
+    r['{{lastClickedProductPrice}}']=esc(data.lastClickedProductPrice||'');
+    r['{{lastClickedProductURL}}']=esc(data.lastClickedProductURL||'');
+    r['{{productsClickedCount}}']=esc(data.productsClickedCount||'0');
+    r['{{ip_address}}']=esc(data.ipAddress||'');
+    r['{{ip}}']=esc(data.ipAddress||'');
+    if(data.customFields){
+      for(var k in data.customFields){
+        r['{{'+k+'}}']=esc(String(data.customFields[k]||''));
+      }
+    }
+    params.forEach(function(v,k){
+      if(!paramMap[k]&&k!=='contact_id'&&k!=='page_id'&&k.indexOf('utm_')!==0){
+        r['{{'+k+'}}']=esc(v);
+      }
+    });
+    var hasValues=false;
+    for(var key in r){if(r[key]){hasValues=true;break;}}
+    if(!hasValues)return;
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        var p=n.parentNode;
+        if(p&&skipTags[p.nodeName])return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node;
+    while(node=walker.nextNode()){
+      var txt=node.nodeValue;
+      if(txt&&txt.indexOf('{{')>-1){
+        var changed=txt;
+        for(var ph in r){
+          if(r[ph]&&changed.indexOf(ph)>-1){
+            changed=changed.split(ph).join(r[ph]);
+          }
+        }
+        if(changed!==txt)node.nodeValue=changed;
+      }
+    }
+    var attrs=['value','placeholder','content','alt','title'];
+    attrs.forEach(function(attr){
+      var els=document.querySelectorAll('['+attr+'*="{{"]');
+      for(var i=0;i<els.length;i++){
+        var tag=els[i].tagName;
+        if(skipTags[tag])continue;
+        var val=els[i].getAttribute(attr);
+        if(val){
+          var nv=val;
+          for(var ph in r){
+            if(r[ph]&&nv.indexOf(ph)>-1){
+              nv=nv.split(ph).join(r[ph]);
+            }
+          }
+          if(nv!==val)els[i].setAttribute(attr,nv);
+        }
+      }
+    });
+  }
+  function run(){
+    if(contactId){
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET','https://paymegpt.com/api/landing/context/'+encodeURIComponent(contactId)+'?page_id=10596');
+      xhr.onload=function(){
+        if(xhr.status===200){
+          try{
+            var resp=JSON.parse(xhr.responseText);
+            if(resp.success&&resp.contact){
+              var merged=resp.contact;
+              for(var k in fields){merged[k]=fields[k];}
+              doReplace(merged);
+              return;
+            }
+          }catch(e){}
+        }
+        if(hasUrlFields)doReplace(fields);
+      };
+      xhr.onerror=function(){if(hasUrlFields)doReplace(fields);};
+      xhr.send();
+    }else if(hasUrlFields){
+      doReplace(fields);
+    }
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}
+  else{run();}
+})();
+</script>
+<script data-payment>
+(function(){
+  var slug='gvccvETD';
+  var apiBase='https://paymegpt.com';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realProcessPayment=function(a,b,c,d,e){
+    var amountCents,email,productName,productDescription,customerName,quantity;
+    if(a&&typeof a==='object'){
+      amountCents=a.amountCents;email=a.email;productName=a.productName;
+      productDescription=a.productDescription||'';customerName=a.name||'';quantity=a.quantity||1;
+    }else{
+      amountCents=typeof a==='number'?a:0;productName=typeof b==='string'?b:'';
+      productDescription=typeof c==='string'?c:'';email='';customerName='';quantity=1;
+    }
+    if(!email)email=findEmail();
+    if(!customerName)customerName=findName();
+    var phone=findPhone();
+    if(!productName){alert('Product name is required.');return Promise.reject('no_product_name');}
+    if(!amountCents||amountCents<100){alert('Amount must be at least $1.00');return Promise.reject('invalid_amount');}
+    if(!email){alert('Please enter your email address.');return Promise.reject('no_email');}
+    var successBase=window.location.href.split('?')[0];
+    var __pLoc=(document.documentElement.lang||navigator.language||'en');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/payment/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,name:customerName,phone:phone||'',amountCents:amountCents,productName:productName,productDescription:productDescription,quantity:quantity,locale:__pLoc,successUrl:successBase+'?payment=success&product='+encodeURIComponent(productName)+'&session_id={CHECKOUT_SESSION_ID}',cancelUrl:successBase+'?payment=cancelled'})
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process payment');throw new Error(d.error);}
+    });
+  };
+  Object.defineProperty(window,'__processPayment',{value:__realProcessPayment,writable:false,configurable:false});
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('payment')==='success'){
+      var sidP=urlParams.get('session_id');
+      if(sidP){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidP})}).catch(function(){});}catch(e){}}
+      var pName=urlParams.get('product')||'your item';
+      var overlay=document.createElement('div');overlay.id='payment-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||('Thank you for purchasing '+pName+'.');
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Payment Successful!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-pay-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var pBtn=document.getElementById('lp-pay-success-btn');
+      if(pBtn){pBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<script data-cart>
+(function(){
+  var slug='gvccvETD';
+  var apiBase='https://paymegpt.com';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findCartEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realCart=function(arg){
+    var items, email='', customerName='', successUrl, cancelUrl, currency;
+    if(Array.isArray(arg)){items=arg;}
+    else if(arg&&typeof arg==='object'){
+      items=arg.items;email=arg.email||'';customerName=arg.name||arg.customerName||'';
+      successUrl=arg.successUrl;cancelUrl=arg.cancelUrl;currency=arg.currency;
+    }
+    if(!Array.isArray(items)||items.length===0){alert('No items in cart.');return Promise.reject('no_items');}
+    var cleanItems=[];var totalCents=0;
+    for(var i=0;i<items.length;i++){
+      var it=items[i];if(!it||typeof it!=='object'){alert('Invalid item at position '+i);return Promise.reject('bad_item');}
+      var nm=typeof it.name==='string'?it.name.trim():'';
+      if(!nm){alert('Item '+(i+1)+' is missing a name.');return Promise.reject('no_name');}
+      var amt=typeof it.amountCents==='number'?it.amountCents:(typeof it.amount==='number'?Math.round(it.amount*100):NaN);
+      if(!isFinite(amt)||amt<1){alert('Item "'+nm+'" needs a valid amount in cents.');return Promise.reject('bad_amount');}
+      var qty=(typeof it.quantity==='number'&&it.quantity>0)?Math.floor(it.quantity):1;
+      cleanItems.push({name:nm,description:it.description||'',amountCents:amt,quantity:qty});
+      totalCents+=amt*qty;
+    }
+    if(totalCents<50){alert('Cart total must be at least $0.50');return Promise.reject('total_too_low');}
+    if(!email)email=findCartEmail();
+    if(!customerName)customerName=findCartName();
+    var cartPhone=findCartPhone();
+    if(!email){var p=window.prompt('Enter your email for the receipt:','');if(p&&p.indexOf('@')>-1){email=p.trim();}else{alert('An email address is required to complete checkout.');return Promise.reject('no_email');}}
+    var successBase=window.location.href.split('?')[0];
+    var body={email:email,name:customerName,items:cleanItems,locale:(document.documentElement.lang||navigator.language||'en')};
+    if(currency)body.currency=currency;
+    if(cartPhone)body.phone=cartPhone;
+    body.successUrl=successUrl||(successBase+'?cart=success&email='+encodeURIComponent(email)+'&session_id={CHECKOUT_SESSION_ID}');
+    body.cancelUrl=cancelUrl||(successBase+'?cart=cancelled');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/cart/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process checkout');throw new Error(d.error);}
+    });
+  };
+  try{Object.defineProperty(window,'__processCart',{value:__realCart,writable:false,configurable:false});}catch(e){window.__processCart=__realCart;}
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('cart')==='success'){
+      var sidC=urlParams.get('session_id');
+      if(sidC){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidC})}).catch(function(){});}catch(e){}}
+      if(document.getElementById('payment-success-overlay')||document.getElementById('donation-success-overlay')||document.getElementById('cart-success-overlay'))return;
+      var overlay=document.createElement('div');overlay.id='cart-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||'Thank you for your order.';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Order Confirmed!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-cart-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var cBtn=document.getElementById('lp-cart-success-btn');
+      if(cBtn){cBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head><body id="top">
+<header class="top"><div class="in"><a class="logo" href="https://paymegpt.com/p/hrVB7t"><img src="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png" alt="Chatbot Builder AI"><b>Chatbot Builder AI</b><span>Docs</span></a><input id="q" type="search" placeholder="Search these guides" aria-label="Search"></div></header>
+<section class="hero"><div class="in"><div class="crumb"><a href="https://paymegpt.com/p/hrVB7t">Docs</a> / Channels</div><h1>WhatsApp</h1><p>Automate WhatsApp with the official WhatsApp Cloud API: connect your number, send templates and broadcasts, sell products, and handle calls.</p></div></section>
+<div class="wrap"><aside><details id="nav" open><summary>On this page</summary>
+<h4>Connect</h4><a href="#connect-business-app">Connect WhatsApp Business (Keep Your Chats)</a><a href="#getting-started">Get Started with WhatsApp Automation</a><a href="#permanent-token">Create a Permanent Token</a><a href="#pricing">Pricing and Limits</a><a href="#pt-br">Comece a usar (Português)</a>
+<h4>Messaging</h4><a href="#templates">Create WhatsApp Templates</a><a href="#template-inbox">Send a Template from the Inbox</a><a href="#broadcast">Broadcast to WhatsApp Contacts</a><a href="#location">Get a User's Location</a><a href="#commerce">WhatsApp Commerce</a><a href="#voice-calls">Voice Calls on WhatsApp</a>
+<h4>More</h4><a href="https://paymegpt.com/p/hrVB7t">&larr; All docs</a><a href="https://paymegpt.com/p/WTgciC">E-Commerce</a><a href="https://paymegpt.com/p/UbCdL6e#errors">WhatsApp error fixes</a>
+</details></aside><main>
+
+<article id="connect-business-app"><h2>Connect WhatsApp Business (Keep Your Chats)</h2><div class="meta">Updated 2025-10-03</div>
+<p>The quickest way to connect. You keep using the WhatsApp Business app on your phone, with all your contacts and past chats, and also get automation and bulk messaging through Chatbot Builder AI.</p>
+<h3>You need</h3>
+<ul><li>The <strong>WhatsApp Business app</strong> installed and working on your phone.</li>
+<li>A <strong>Meta Business Manager</strong> (also called a business portfolio).</li></ul>
+<h3>1. Link your number to Business Manager</h3>
+<ol><li>In <a href="https://business.facebook.com/" target="_blank">Business Manager</a>, open <strong>Business Settings &gt; WhatsApp Accounts</strong>.</li>
+<li>Click <strong>Add</strong> and enter your WhatsApp Business number with the country code.</li>
+<li>Enter the verification code Meta sends to your WhatsApp.</li></ol>
+<h3>2. Connect in Chatbot Builder AI</h3>
+<ol><li>Go to <strong>Settings &gt; Channels &gt; WhatsApp</strong>, click <strong>Connect</strong>, then <strong>Continue</strong>. Meta's sign-up window opens.</li>
+<li>Select the business portfolio your number is linked to.</li>
+<li>Choose <strong>Connect your existing WhatsApp Business app</strong>.</li>
+<li>Confirm the account details and time zone.</li>
+<li>Scan the QR code with the WhatsApp Business app on your phone. In the app, tap <strong>Connect</strong> on the notification to share your contacts and chats.</li></ol>
+<h3>3. Add a payment method</h3>
+<p>In Meta, add a payment method to your WhatsApp account and set it as the default. It's required for the Cloud API (automations, template messages and bulk messages). Using the phone app on its own stays free.</p>
+</article>
+
+<article id="getting-started"><h2>Get Started with WhatsApp Automation</h2><div class="meta">Updated 2023-11-15</div><div class="video"><iframe src="https://www.youtube.com/embed/PLtxYiq3Wsw" title="WhatsApp automation" loading="lazy" allowfullscreen></iframe></div>
+<p>Chatbot Builder AI uses the official WhatsApp Cloud API. It's GDPR compliant, SOC 2 certified, and hosted in North America. This guide covers the original setup using your own Meta app; most businesses can use the quicker method <a href="#connect-business-app">above</a>.</p>
+<h3>Business verification</h3>
+<p>You don't need Facebook business verification to start. Without it you can reply to unlimited customer-initiated conversations and start conversations (with template messages) with up to 50 people per rolling 24 hours. Verify your business when you need more, or to apply for an Official Business Account.</p>
+<h3>Choosing a phone number</h3>
+<ul><li>A number used for automation can't also be used in the regular WhatsApp or WhatsApp Business app, unless you connect it with the <a href="#connect-business-app">Business app method</a>. To move a number that's already in the app, delete the account in the app first.</li>
+<li>You can still use the number for normal calls and texts.</li>
+<li>For testing, Meta gives you a free test number. You'll need to verify your personal WhatsApp number to message it.</li></ul>
+<h3>Set up the Cloud API with your own Meta app</h3>
+<ol><li><a href="https://developers.facebook.com/apps" target="_blank">Register as a Meta developer</a> and turn on <a href="https://www.facebook.com/help/148233965247823" target="_blank">two-factor authentication</a>.</li>
+<li>Click <strong>Create App</strong>, choose the <strong>Business</strong> type, name it, and select the business account that owns the number (or leave it empty and Meta creates one).</li>
+<li>In the app dashboard, find <strong>WhatsApp</strong> and click <strong>Set up</strong>, then select the business account.</li>
+<li>Go to <strong>Configuration &gt; Configure a webhook</strong> and set the callback URL to:<pre>https://app.chatgptbuilder.io/webhooks/whatsapp.php</pre></li>
+<li>Click <strong>Manage</strong> next to <strong>Webhook fields</strong> and subscribe to all fields.</li>
+<li>In Chatbot Builder AI, create a new bot with WhatsApp, then select the Facebook business account, the WhatsApp business account and the phone number.</li></ol>
+<h3>Switch to your real business number</h3>
+<p>When you're done testing, add your own number in Meta's WhatsApp setup and fill in your WhatsApp business profile. Then connect it: create a new bot, or go to <strong>Settings &gt; Channels &gt; WhatsApp</strong>, disconnect the test number and connect the real one.</p>
+<h3>Display name</h3>
+<p>Your display name is your business name in WhatsApp. On a standard account it shows next to the number in the contact view only; chat lists show the number. On an <strong>Official Business Account</strong>, the name shows everywhere instead of the number. Official accounts are for notable businesses with substantial press coverage.</p>
+</article>
+
+<article id="permanent-token"><h2>Create a Permanent Token</h2><div class="meta">Updated 2025-06-05</div>
+<p>Temporary access tokens expire and break your connection. If you connected with your own Meta app, create a token that never expires.</p>
+<ol><li>In <a href="https://business.facebook.com/" target="_blank">Meta Business Manager</a>, go to <strong>Settings &gt; Users &gt; System Users</strong>.</li>
+<li>If you don't have a system user, create one with the <strong>Admin</strong> role.</li>
+<li>Select the system user and click <strong>Assign Assets</strong>.</li>
+<li>Under <strong>Apps</strong>, choose the app you created for WhatsApp and give it <strong>Full Control</strong>.</li>
+<li>Click <strong>Generate New Token</strong> and select the same app.</li>
+<li>Set the expiration to <strong>Never</strong>.</li>
+<li>Under permissions, tick <strong>every</strong> checkbox.</li>
+<li>Generate the token and copy it somewhere safe. You can't view it again.</li>
+<li>In Chatbot Builder AI, go to <strong>Settings &gt; Channels &gt; WhatsApp</strong> and click <strong>Disconnect</strong>.</li>
+<li>Click <strong>Connect</strong> and tick the two checkboxes below the Continue button.</li>
+<li>Paste your <strong>WABA ID</strong> and the <strong>access token</strong>. The WABA ID ("WhatsApp Business Account ID") is in your Meta app's WhatsApp API setup, next to your phone number.</li></ol>
+</article>
+
+<article id="pricing"><h2>Pricing and Limits</h2><div class="meta">Updated 2023-11-15</div>
+<p>Meta charges for the WhatsApp Business Platform. Prices and rules change, so always check <a href="https://developers.facebook.com/docs/whatsapp/pricing" target="_blank">Meta's current WhatsApp pricing</a>.</p>
+<ul><li><strong>Charges are per conversation:</strong> a 24-hour session that starts when the first business message is delivered. Any number of messages within it costs the same.</li>
+<li><strong>User-initiated:</strong> you reply within 24 hours of the customer's message. Free-form messages are allowed.</li>
+<li><strong>Business-initiated:</strong> you message someone outside that window. You must use an approved template.</li>
+<li><strong>Rates depend on the recipient's country code.</strong></li>
+<li><strong>Free entry points:</strong> conversations started from <a href="https://www.facebook.com/business/help/447934475640650" target="_blank">Click to WhatsApp ads</a> or <a href="https://www.facebook.com/help/977869848936797" target="_blank">Page call-to-action buttons</a> are free (the ad itself is not).</li>
+<li><strong>Free tier:</strong> at the time of writing, Meta included a number of free conversations each month per WhatsApp Business Account. Check Meta's page for the current terms.</li></ul>
+<p>To pay for more, <a href="https://www.facebook.com/business/help/488291839463771" target="_blank">add a payment method</a> to your WhatsApp Business Account. You can track usage and spending in the <strong>Insights</strong> tab of WhatsApp Manager. To remove a number, see <a href="https://developers.facebook.com/docs/whatsapp/phone-numbers#delete-phone-number-from-a-business-account" target="_blank">Delete a phone number</a>.</p>
+</article>
+
+<article id="pt-br"><h2>Comece a usar a automação do WhatsApp (Português)</h2><div class="meta">Updated 2023-11-15</div>
+<p>O Chatbot Builder AI usa a API oficial do WhatsApp (WhatsApp Cloud API), compatível com a GDPR e com certificação SOC 2.</p>
+<ul><li><strong>Verificação de negócios:</strong> não é obrigatória para começar. Sem ela, você responde a conversas ilimitadas iniciadas pelo cliente e pode iniciar conversas (com mensagens modelo) com até 50 clientes a cada 24 horas.</li>
+<li><strong>Número de telefone:</strong> um número usado na automação não pode ser usado ao mesmo tempo no aplicativo do WhatsApp (exceto pelo método de conexão do app WhatsApp Business). Para testes, a Meta oferece um número gratuito.</li></ul>
+<h3>Configuração</h3>
+<ol><li>Registre-se como desenvolvedor da Meta e ative a autenticação de dois fatores.</li>
+<li>Crie um aplicativo do tipo <strong>Business</strong> e adicione o produto <strong>WhatsApp</strong>.</li>
+<li>Em <strong>Configuration &gt; Configure a webhook</strong>, use a URL <code>https://app.chatgptbuilder.io/webhooks/whatsapp.php</code> e assine todos os campos em <strong>Webhook fields</strong>.</li>
+<li>No Chatbot Builder AI, crie um bot com WhatsApp e selecione a conta comercial, a conta do WhatsApp Business e o número.</li>
+<li>Quando terminar os testes, adicione seu número real e conecte-o em <strong>Configurações &gt; Canais &gt; WhatsApp</strong>.</li></ol>
+<p>Depois que um modelo de mensagem for aprovado pela Meta, sincronize os modelos em <strong>Configurações &gt; Canais &gt; WhatsApp</strong>.</p>
+</article>
+
+<article id="templates"><h2>Create WhatsApp Templates</h2><div class="meta">Updated 2025-07-16</div><div class="video"><iframe src="https://www.youtube.com/embed/OKfQ082-N5Q" title="WhatsApp templates" loading="lazy" allowfullscreen></iframe></div>
+<p>Templates are messages pre-approved by Meta. You need them to start a conversation, or to message someone more than 24 hours after their last message, for example notifications, confirmations, reminders and promotions.</p>
+<ol><li>Go to <strong>Settings &gt; Channels &gt; WhatsApp &gt; Manage</strong>.</li>
+<li>Click <strong>Template Message &gt; Add</strong>.</li>
+<li>Choose the type: text, image, video, file and so on.</li>
+<li>Fill in:
+<ul><li><strong>Name:</strong> lowercase letters, numbers and underscores only.</li>
+<li><strong>Language</strong>.</li>
+<li><strong>Category:</strong> Marketing, Utility or Authentication.</li></ul></li>
+<li>Write the content:
+<ul><li><strong>Header</strong> (optional): text or media.</li>
+<li><strong>Body:</strong> the main message, up to 1,024 characters.</li>
+<li><strong>Footer</strong> (optional).</li>
+<li><strong>Buttons</strong> (optional): up to 3.</li></ul></li>
+<li>Add variables with numbered placeholders, and give an example value for each: <pre>Hello {{1}}, your order {{2}} is ready for pickup.</pre></li>
+<li>Review and click <strong>Save</strong>, then wait for Meta's approval.</li></ol>
+<p>After approval, sync your templates in <strong>Settings &gt; Channels &gt; WhatsApp</strong> if they don't appear.</p>
+</article>
+
+<article id="template-inbox"><h2>Send a Template from the Inbox</h2><div class="meta">Updated 2023-11-15</div><div class="video"><iframe src="https://www.youtube.com/embed/jDKnZn1OLiQ" title="Send a template from the inbox" loading="lazy" allowfullscreen></iframe></div>
+<ol><li>Open the conversation in the Inbox.</li>
+<li>Click the <strong>Send Flow</strong> icon in the message box.</li>
+<li>Choose <strong>Template Message</strong>, pick the WhatsApp template, fill in any variables, and click <strong>Send</strong>.</li></ol>
+</article>
+
+<article id="broadcast"><h2>Broadcast to WhatsApp Contacts</h2><div class="meta">Updated 2023-11-16</div>
+<h3>To people who messaged in the last 24 hours</h3>
+<ol><li>Create and publish the flow to send.</li>
+<li>Go to <strong>Broadcasts</strong> and click <strong>Send</strong>.</li>
+<li>Choose <strong>WhatsApp</strong>.</li>
+<li>Target contacts active in the last 24 hours. Only they can receive a regular message.</li>
+<li>Select your flow and click <strong>Send</strong>.</li></ol>
+<h3>To everyone else</h3>
+<ol><li>Create and publish a flow that sends an approved <a href="#templates">template message</a>.</li>
+<li>Go to <strong>Broadcasts &gt; Send &gt; WhatsApp &gt; Template Message</strong>.</li>
+<li>Select your template flow, choose who receives it, and click <strong>Send</strong>.</li></ol>
+</article>
+
+<article id="location"><h2>Get a User's Location (WhatsApp and Telegram)</h2><div class="meta">Updated 2024-05-24</div>
+<ol><li>Add a <strong>Get User Data</strong> element with reply type <strong>Location</strong>, and choose a custom field to save it to.</li>
+<li>When the user shares their location, the full location is saved in that field.</li></ol>
+<p>You can also use <code>{{last_latitude}}</code> and <code>{{last_longitude}}</code>, which hold the last shared location. To send a Google Maps link to it:</p>
+<pre>https://www.google.com/maps/search/?api=1&amp;query={{last_latitude}}%2C{{last_longitude}}</pre>
+<p>To find your nearest branch, see <a href="https://paymegpt.com/p/UbCdL6e#places">Find Places Near Me</a>.</p>
+</article>
+
+<article id="commerce"><h2>WhatsApp Commerce</h2><div class="meta">Updated 2023-11-16</div>
+<p>Customers can browse your products, add them to a cart and check out without leaving WhatsApp.</p>
+<ol><li>Create a Meta catalog, or use your existing one (<a href="https://www.facebook.com/business/help/1275400645914358" target="_blank">how to create a catalog</a>).</li>
+<li><a href="https://www.facebook.com/business/help/158662536425974" target="_blank">Connect the catalog to your WhatsApp Business Account</a>. Each WABA can have one catalog.</li>
+<li>Go to <strong>Tools &gt; Ecommerce</strong> and click <strong>Connect Meta Catalog</strong>. Products are imported automatically.</li>
+<li>For each product (and each variant), copy its <strong>Content ID</strong> from the Meta catalog and paste it as the product's <strong>SKU</strong>. Products without a SKU can't be sent.</li></ol>
+<p>Send products with the <strong>Send Products</strong> element (WhatsApp message type), the Collection element (no variants), or from the Inbox. On WhatsApp only variants can be sent, not the parent product.</p>
+<p>For checkout, abandoned cart messages, product search and the WhatsApp-only triggers, see the full <a href="https://paymegpt.com/p/WTgciC#whatsapp-commerce">WhatsApp Commerce guide</a>.</p>
+</article>
+
+<article id="voice-calls"><h2>Voice Calls on WhatsApp</h2><div class="meta">Updated 2025-11-13</div>
+<p>The WhatsApp Business Platform supports voice calls with customers. You manage call settings in Meta's WhatsApp Manager.</p>
+<h3>Open the call settings</h3>
+<ol><li>In Chatbot Builder AI, go to <strong>Settings &gt; Channels &gt; WhatsApp &gt; Manage</strong> and use the link to WhatsApp Manager (under Useful Links).</li>
+<li>In WhatsApp Manager, go to <strong>Account tools &gt; Phone numbers</strong>.</li>
+<li>Click the gear icon next to the number and open the <strong>Calls</strong> tab.</li></ol>
+<h3>Settings</h3>
+<ul><li><strong>Allow voice calls:</strong> make, receive and request calls with people who message your number.</li>
+<li><strong>Allow callback requests for missed calls:</strong> customers can ask you to call back.</li>
+<li><strong>Display call buttons:</strong> show a call button in WhatsApp chats. Customers can still call from a call button you share manually.</li>
+<li><strong>Available call hours:</strong> when calls are accepted. Outside these hours calls aren't received.</li>
+<li><strong>Temporarily unavailable hours:</strong> holidays or events when calls are off.</li></ul>
+<p>Calls within your hours are put through; outside them they're declined or offered a callback. All calls are logged.</p>
+<div class="note">You need the WhatsApp Business API set up and approved by Meta. Calls may cost extra, and availability varies by region. See <a href="https://developers.facebook.com/docs/whatsapp/cloud-api/calling/call-settings" target="_blank">Meta's call settings documentation</a>.</div>
+</article>
+
+<p id="empty" class="hidden">No guides match your search.</p></main></div>
+<footer>Chatbot Builder AI Docs &middot; <a href="https://paymegpt.com/p/hrVB7t">All docs</a> &middot; <a href="https://chatbotbuilder.ai">chatbotbuilder.ai</a></footer>
+<script>
+var q=document.getElementById('q'),A=[].slice.call(document.querySelectorAll('main article')),E=document.getElementById('empty');
+q.oninput=function(){var v=q.value.trim().toLowerCase(),n=0;A.forEach(function(a){var h=!v||a.textContent.toLowerCase().indexOf(v)>-1;a.classList.toggle('hidden',!h);if(h)n++});E.classList.toggle('hidden',n>0)};
+if(innerWidth<=900)document.getElementById('nav').removeAttribute('open');
+</script></body></html>
