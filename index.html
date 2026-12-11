@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<!-- BASE:START (managed by Coding Agent — do not edit) -->
+<base href="/chatbotbuilder-docs/">
+<!-- BASE:END -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><meta name="theme-color" content="#000000">
+
+<!-- SEO Meta Tags -->
+<title>Chatbot Builder AI Docs | Help Center</title>
+<meta name="description" content="Step-by-step guides for building, launching and scaling AI agents with Chatbot Builder AI. 162 guides across platform, channels, integrations and white label." />
+<meta property="og:title" content="Chatbot Builder AI Docs | Help Center" />
+<meta property="og:description" content="Step-by-step guides for building, launching and scaling AI agents with Chatbot Builder AI. 162 guides across platform, channels, integrations and white label." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Chatbot Builder AI Docs | Help Center" />
+<meta name="twitter:description" content="Step-by-step guides for building, launching and scaling AI agents with Chatbot Builder AI. 162 guides across platform, channels, integrations and white label." />
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/chatbotbuilder-docs/favicon.ico" />
+<link rel="icon" type="image/png" sizes="192x192" href="/chatbotbuilder-docs/favicon.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/chatbotbuilder-docs/apple-touch-icon.png" />
+<!-- End SEO Meta Tags -->
+<script data-lp-token-hydrate>
+(function(){try{
+  var slug="lp-mxia1udh-fucd1";
+  var SITEK="";
+  var SK='lp_access_'+slug;
+  var map={access_token:'lp_pw_',allowlist_access_token:'lp_al_',pin_access_token:'lp_pin_',paywall_access_token:'lp_paid_'};
+  function siteTok(){try{return SITEK?localStorage.getItem(SITEK):null;}catch(e){return null;}}
+  var u=new URL(location.href);var found=null;var changed=false;
+  var PINP=true;
+  if(!PINP){try{localStorage.removeItem('lp_pin_'+slug);if(SITEK)localStorage.removeItem(SITEK);}catch(e){}}
+  Object.keys(map).forEach(function(p){var v=u.searchParams.get(p);if(v){found=v;try{if(PINP||p!=='pin_access_token'){localStorage.setItem(map[p]+slug,v);if(SITEK&&p==='pin_access_token')localStorage.setItem(SITEK,v);}}catch(e){}if(p==='pin_access_token'){try{sessionStorage.setItem('lp_fresh_'+slug,'1');}catch(e){}}u.searchParams.delete(p);changed=true;}});
+  if(found){try{sessionStorage.setItem(SK,found);}catch(e){}}
+  else{try{if(!sessionStorage.getItem(SK)){var t=localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();if(t)sessionStorage.setItem(SK,t);}}catch(e){}}
+  if(changed){try{history.replaceState(null,'',u.toString());}catch(e){}}
+  function getTok(){try{return sessionStorage.getItem(SK)||localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();}catch(e){return null;}}
+  function needsToken(url,method){if(!url)return false;var s=String(url);var m=(method||'GET').toUpperCase();var isSheetWrite=(m==='POST'||m==='PATCH'||m==='PUT'||m==='DELETE')&&/\/sheet-rows(\/|$|\?)/.test(s);var isSheetRead=/\/sheet-data(\/|$|\?)/.test(s);var isLlm=/\/api\/landing-pages\/public\/[^/]+\/(llm|llm-config)(\/|$|\?)/.test(s);return isSheetWrite||isSheetRead||isLlm;}
+  if(window.fetch){var _f=window.fetch;window.fetch=function(input,init){try{var url=typeof input==='string'?input:(input&&input.url)||'';var method=(init&&init.method)||(input&&input.method)||'GET';if(needsToken(url,method)){var tok=getTok();if(tok){init=init||{};var h=new Headers(init.headers||(typeof input!=='string'?input.headers:undefined)||{});if(!h.has('X-Landing-Page-Token'))h.set('X-Landing-Page-Token',tok);init.headers=h;}}}catch(e){}return _f.call(this,input,init);};}
+  if(window.XMLHttpRequest){var _o=XMLHttpRequest.prototype.open;var _s=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(m,u){this.__lpM=m;this.__lpU=u;return _o.apply(this,arguments);};XMLHttpRequest.prototype.send=function(){try{if(needsToken(this.__lpU,this.__lpM)){var tok=getTok();if(tok)this.setRequestHeader('X-Landing-Page-Token',tok);}}catch(e){}return _s.apply(this,arguments);};}
+}catch(e){}})();
+</script>
+
+<script data-field-replace>
+(function(){
+  var params=new URLSearchParams(window.location.search);
+  var fields={};
+  var paramMap={
+    'first_name':'firstName','last_name':'lastName','full_name':'fullName',
+    'email':'email','phone':'phone','company':'company',
+    'city':'city','state':'state','country':'country'
+  };
+  var skipTags={'SCRIPT':1,'STYLE':1,'NOSCRIPT':1,'TEXTAREA':1,'CODE':1,'PRE':1};
+  var hasUrlFields=false;
+  for(var p in paramMap){
+    var v=params.get(p);
+    if(v){fields[paramMap[p]]=v;hasUrlFields=true;}
+  }
+  var contactId=params.get('contact_id');
+  function esc(s){
+    if(!s)return s;
+    var d=document.createElement('div');
+    d.appendChild(document.createTextNode(s));
+    return d.innerHTML;
+  }
+  function doReplace(data){
+    var r={};
+    r['{{full_name}}']=esc(((data.firstName||'')+' '+(data.lastName||'')).trim()||((data.fullName||data.name)||''));
+    r['{{first_name}}']=esc(data.firstName||(data.name?data.name.split(' ')[0]:'')||'');
+    r['{{last_name}}']=esc(data.lastName||(data.name&&data.name.indexOf(' ')>-1?data.name.substring(data.name.indexOf(' ')+1):'')||'');
+    r['{{email}}']=esc(data.email||'');
+    r['{{phone}}']=esc(data.phone||'');
+    r['{{company}}']=esc(data.company||'');
+    r['{{city}}']=esc(data.city||'');
+    r['{{state}}']=esc(data.state||'');
+    r['{{country}}']=esc(data.country||'');
+    r['{{date}}']=new Date().toLocaleDateString();
+    r['{{time}}']=new Date().toLocaleTimeString();
+    r['{{location}}']=[data.city,data.state,data.country].filter(Boolean).join(', ');
+    r['{{tracking_id}}']=esc(data.trackingId||'');
+    r['{{lastClickedProduct}}']=esc(data.lastClickedProduct||'');
+    r['{{lastProductClickDate}}']=esc(data.lastProductClickDate||'');
+    r['{{lastClickedProductPrice}}']=esc(data.lastClickedProductPrice||'');
+    r['{{lastClickedProductURL}}']=esc(data.lastClickedProductURL||'');
+    r['{{productsClickedCount}}']=esc(data.productsClickedCount||'0');
+    r['{{ip_address}}']=esc(data.ipAddress||'');
+    r['{{ip}}']=esc(data.ipAddress||'');
+    if(data.customFields){
+      for(var k in data.customFields){
+        r['{{'+k+'}}']=esc(String(data.customFields[k]||''));
+      }
+    }
+    params.forEach(function(v,k){
+      if(!paramMap[k]&&k!=='contact_id'&&k!=='page_id'&&k.indexOf('utm_')!==0){
+        r['{{'+k+'}}']=esc(v);
+      }
+    });
+    var hasValues=false;
+    for(var key in r){if(r[key]){hasValues=true;break;}}
+    if(!hasValues)return;
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        var p=n.parentNode;
+        if(p&&skipTags[p.nodeName])return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node;
+    while(node=walker.nextNode()){
+      var txt=node.nodeValue;
+      if(txt&&txt.indexOf('{{')>-1){
+        var changed=txt;
+        for(var ph in r){
+          if(r[ph]&&changed.indexOf(ph)>-1){
+            changed=changed.split(ph).join(r[ph]);
+          }
+        }
+        if(changed!==txt)node.nodeValue=changed;
+      }
+    }
+    var attrs=['value','placeholder','content','alt','title'];
+    attrs.forEach(function(attr){
+      var els=document.querySelectorAll('['+attr+'*="{{"]');
+      for(var i=0;i<els.length;i++){
+        var tag=els[i].tagName;
+        if(skipTags[tag])continue;
+        var val=els[i].getAttribute(attr);
+        if(val){
+          var nv=val;
+          for(var ph in r){
+            if(r[ph]&&nv.indexOf(ph)>-1){
+              nv=nv.split(ph).join(r[ph]);
+            }
+          }
+          if(nv!==val)els[i].setAttribute(attr,nv);
+        }
+      }
+    });
+  }
+  function run(){
+    if(contactId){
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET','https://paymegpt.com/api/landing/context/'+encodeURIComponent(contactId)+'?page_id=10587');
+      xhr.onload=function(){
+        if(xhr.status===200){
+          try{
+            var resp=JSON.parse(xhr.responseText);
+            if(resp.success&&resp.contact){
+              var merged=resp.contact;
+              for(var k in fields){merged[k]=fields[k];}
+              doReplace(merged);
+              return;
+            }
+          }catch(e){}
+        }
+        if(hasUrlFields)doReplace(fields);
+      };
+      xhr.onerror=function(){if(hasUrlFields)doReplace(fields);};
+      xhr.send();
+    }else if(hasUrlFields){
+      doReplace(fields);
+    }
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}
+  else{run();}
+})();
+</script>
+<script data-payment>
+(function(){
+  var slug='hrVB7t';
+  var apiBase='https://paymegpt.com';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realProcessPayment=function(a,b,c,d,e){
+    var amountCents,email,productName,productDescription,customerName,quantity;
+    if(a&&typeof a==='object'){
+      amountCents=a.amountCents;email=a.email;productName=a.productName;
+      productDescription=a.productDescription||'';customerName=a.name||'';quantity=a.quantity||1;
+    }else{
+      amountCents=typeof a==='number'?a:0;productName=typeof b==='string'?b:'';
+      productDescription=typeof c==='string'?c:'';email='';customerName='';quantity=1;
+    }
+    if(!email)email=findEmail();
+    if(!customerName)customerName=findName();
+    var phone=findPhone();
+    if(!productName){alert('Product name is required.');return Promise.reject('no_product_name');}
+    if(!amountCents||amountCents<100){alert('Amount must be at least $1.00');return Promise.reject('invalid_amount');}
+    if(!email){alert('Please enter your email address.');return Promise.reject('no_email');}
+    var successBase=window.location.href.split('?')[0];
+    var __pLoc=(document.documentElement.lang||navigator.language||'en');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/payment/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,name:customerName,phone:phone||'',amountCents:amountCents,productName:productName,productDescription:productDescription,quantity:quantity,locale:__pLoc,successUrl:successBase+'?payment=success&product='+encodeURIComponent(productName)+'&session_id={CHECKOUT_SESSION_ID}',cancelUrl:successBase+'?payment=cancelled'})
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process payment');throw new Error(d.error);}
+    });
+  };
+  Object.defineProperty(window,'__processPayment',{value:__realProcessPayment,writable:false,configurable:false});
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('payment')==='success'){
+      var sidP=urlParams.get('session_id');
+      if(sidP){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidP})}).catch(function(){});}catch(e){}}
+      var pName=urlParams.get('product')||'your item';
+      var overlay=document.createElement('div');overlay.id='payment-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||('Thank you for purchasing '+pName+'.');
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Payment Successful!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-pay-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var pBtn=document.getElementById('lp-pay-success-btn');
+      if(pBtn){pBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<script data-cart>
+(function(){
+  var slug='hrVB7t';
+  var apiBase='https://paymegpt.com';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findCartEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realCart=function(arg){
+    var items, email='', customerName='', successUrl, cancelUrl, currency;
+    if(Array.isArray(arg)){items=arg;}
+    else if(arg&&typeof arg==='object'){
+      items=arg.items;email=arg.email||'';customerName=arg.name||arg.customerName||'';
+      successUrl=arg.successUrl;cancelUrl=arg.cancelUrl;currency=arg.currency;
+    }
+    if(!Array.isArray(items)||items.length===0){alert('No items in cart.');return Promise.reject('no_items');}
+    var cleanItems=[];var totalCents=0;
+    for(var i=0;i<items.length;i++){
+      var it=items[i];if(!it||typeof it!=='object'){alert('Invalid item at position '+i);return Promise.reject('bad_item');}
+      var nm=typeof it.name==='string'?it.name.trim():'';
+      if(!nm){alert('Item '+(i+1)+' is missing a name.');return Promise.reject('no_name');}
+      var amt=typeof it.amountCents==='number'?it.amountCents:(typeof it.amount==='number'?Math.round(it.amount*100):NaN);
+      if(!isFinite(amt)||amt<1){alert('Item "'+nm+'" needs a valid amount in cents.');return Promise.reject('bad_amount');}
+      var qty=(typeof it.quantity==='number'&&it.quantity>0)?Math.floor(it.quantity):1;
+      cleanItems.push({name:nm,description:it.description||'',amountCents:amt,quantity:qty});
+      totalCents+=amt*qty;
+    }
+    if(totalCents<50){alert('Cart total must be at least $0.50');return Promise.reject('total_too_low');}
+    if(!email)email=findCartEmail();
+    if(!customerName)customerName=findCartName();
+    var cartPhone=findCartPhone();
+    if(!email){var p=window.prompt('Enter your email for the receipt:','');if(p&&p.indexOf('@')>-1){email=p.trim();}else{alert('An email address is required to complete checkout.');return Promise.reject('no_email');}}
+    var successBase=window.location.href.split('?')[0];
+    var body={email:email,name:customerName,items:cleanItems,locale:(document.documentElement.lang||navigator.language||'en')};
+    if(currency)body.currency=currency;
+    if(cartPhone)body.phone=cartPhone;
+    body.successUrl=successUrl||(successBase+'?cart=success&email='+encodeURIComponent(email)+'&session_id={CHECKOUT_SESSION_ID}');
+    body.cancelUrl=cancelUrl||(successBase+'?cart=cancelled');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/cart/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process checkout');throw new Error(d.error);}
+    });
+  };
+  try{Object.defineProperty(window,'__processCart',{value:__realCart,writable:false,configurable:false});}catch(e){window.__processCart=__realCart;}
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('cart')==='success'){
+      var sidC=urlParams.get('session_id');
+      if(sidC){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidC})}).catch(function(){});}catch(e){}}
+      if(document.getElementById('payment-success-overlay')||document.getElementById('donation-success-overlay')||document.getElementById('cart-success-overlay'))return;
+      var overlay=document.createElement('div');overlay.id='cart-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||'Thank you for your order.';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Order Confirmed!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-cart-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var cBtn=document.getElementById('lp-cart-success-btn');
+      if(cBtn){cBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<header class="top"><div class="in">
+<a class="logo" href="https://paymegpt.com/p/hrVB7t"><img src="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png" alt="Chatbot Builder AI"><b>Chatbot Builder AI</b><span>Docs</span></a>
+<div class="search"><input id="q" type="search" placeholder="Search all guides…" aria-label="Search"></div>
+</div></header>
+<section class="hero"><svg class="net" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#6edcc0" stroke-width=".6" fill="none" opacity=".7"><path d="M40 320L180 250L330 330L470 210L610 300L760 180L900 260L1060 150L1180 230"/><path d="M180 250L260 120L470 210L560 80L760 180L840 60L1060 150"/><path d="M330 330L260 120M610 300L560 80M900 260L840 60M40 320L120 160L260 120"/><path d="M120 160L60 40M1060 150L1150 40M470 210L420 380M760 180L800 390"/></g><g fill="#6edcc0"><circle cx="180" cy="250" r="3"/><circle cx="470" cy="210" r="3"/><circle cx="760" cy="180" r="3"/><circle cx="1060" cy="150" r="3"/><circle cx="260" cy="120" r="2.5"/><circle cx="560" cy="80" r="2.5"/><circle cx="840" cy="60" r="2.5"/><circle cx="610" cy="300" r="2.5"/><circle cx="900" cy="260" r="2.5"/></g></svg><div class="in"><div class="crumb">Help Center</div><h1>Chatbot Builder AI Docs</h1><p>Step-by-step guides for building, launching and scaling AI agents with Chatbot Builder AI. 162 guides across platform, channels, integrations and white label.</p></div></section>
+<div style="max-width:1280px;margin:0 auto;padding:10px 20px 80px"><h2 class="cat">⚙️ Platform</h2><div class="grid"><a class="card" href="https://paymegpt.com/p/hgfkRhmr" data-search="chatbot builder 101"><b>Chatbot Builder 101</b><small>22 guides</small><ul><li>Custom Fields, System Fields and User Input</li><li>Create your First Flow</li><li>Segment your audience with tags</li><li>Enable or Disable Live Chat</li><li>+18 more</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/UbCdL6e" data-search="platform guides"><b>Platform Guides</b><small>30 guides</small><ul><li>External Requests</li><li>Appointment Scheduling Manager</li><li>Common Errors and Solutions</li><li>Custom Domain for a Business Account or Bot</li><li>+26 more</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/WTgciC" data-search="e-commerce"><b>e-Commerce</b><small>8 guides</small><ul><li>E-Commerce in WhatsApp</li><li>Checkout Settings</li><li>Add or Import Products</li><li>Delivery Cost Based on Location</li><li>+4 more</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/ZSCgDtC" data-search="marketing"><b>Marketing</b><small>3 guides</small><ul><li>Drip Campaigns</li><li>The Questionnaire Tool</li><li>Automated Comment Responses with Context</li></ul><span class="go">→</span></a></div><h2 class="cat">💬 Channels</h2><div class="grid"><a class="card" href="https://paymegpt.com/p/PQcsePY" data-search="webchat"><b>Webchat</b><small>6 guides</small><ul><li>The Complete Guide to Custom Webchat</li><li>Customizing Webchat 2.0</li><li>Formatting Text in Webchat</li><li>WordPress Webchat Installer Plugin</li><li>+2 more</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/m7chJtySY" data-search="facebook messenger"><b>Facebook Messenger</b><small>12 guides</small><ul><li>Core Components of a Messenger Bot</li><li>Welcome Message</li><li>Conversation Starters (Ice Breakers)</li><li>Greeting Message</li><li>+8 more</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/pHFtdCs" data-search="instagram"><b>Instagram</b><small>6 guides</small><ul><li>Instagram Automation</li><li>How to Build Instagram Flows</li><li>Connect Instagram Business Account</li><li>Getting Started with Instagram Automation</li><li>+2 more</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/PjRziAg" data-search="sms (text messages)"><b>SMS (Text Messages)</b><small>1 guide</small><ul><li>SMS Automation Using Twilio</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/gvccvETD" data-search="whatsapp"><b>WhatsApp</b><small>10 guides</small><ul><li>Get started with WhatsApp Automation</li><li>WhatsApp Commerce</li><li>Send a WhatsApp Template Message from the Inbox</li><li>Get User's Location on WhatsApp and Telegram</li><li>+6 more</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/5KP5nq3X4" data-search="voice &amp; phone"><b>Voice &amp; Phone</b><small>3 guides</small><ul><li>Voice Automation with AudioCodes</li><li>Voice Automation with Twilio</li><li>Record Calls with Twilio</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/aGQwY4PPw" data-search="email"><b>Email</b><small>1 guide</small><ul><li>Email Integration with SMTP</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/R2rpMi" data-search="telegram"><b>Telegram</b><small>5 guides</small><ul><li>Send a Broadcast Message to Telegram Contacts</li><li>Telegram Bot Messaging Guidelines and Policy</li><li>Getting Started with Telegram Automation</li><li>Telegram Business on Chatbot Builder AI</li><li>+1 more</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/aGQwY4PPw" data-search="tiktok"><b>TikTok</b><small>1 guide</small><ul><li>TikTok Connection</li></ul><span class="go">→</span></a></div><h2 class="cat">🔌 Integrations</h2><div class="grid"><a class="card" href="https://paymegpt.com/p/HBbyxmdq" data-search="openai"><b>OpenAI</b><small>11 guides</small><ul><li>Functions (formerly ChatGPT Triggers)</li><li>Connect Your Own OpenAI API Key</li><li>Improve Customer Service with OpenAI ChatGPT</li><li>Assistants</li><li>+7 more</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/PgUvQju" data-search="google sheets"><b>Google Sheets</b><small>2 guides</small><ul><li>Integrate Google Sheets</li><li>Dynamic Gallery from Any Google Sheet</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/B3q39UEK6" data-search="zapier"><b>Zapier</b><small>1 guide</small><ul><li>Zapier</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/VvwRz3" data-search="make (formerly integromat)"><b>Make (formerly Integromat)</b><small>3 guides</small><ul><li>Make (Formerly Integromat)</li><li>Make (Integromat) Integration</li><li>Email Verification with Make</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/ZWQqqfiH9" data-search="pabbly"><b>Pabbly</b><small>2 guides</small><ul><li>Pabbly Connect</li><li>Pabbly Connect Integration</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/7DhCmB" data-search="gemini"><b>Gemini</b><small>1 guide</small><ul><li>Improve customer service with Google Gemini</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/n2rRH49" data-search="claude ai"><b>Claude AI</b><small>1 guide</small><ul><li>Improve customer service with Claude</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/uS4dTz" data-search="payments"><b>Payments</b><small>1 guide</small><ul><li>Integrating PayPal Payments into Your Chatbot</li></ul><span class="go">→</span></a></div><h2 class="cat">🏷️ White Label</h2><div class="grid"><a class="card" href="https://paymegpt.com/p/9vRfTJqiBF" data-search="white label (português)"><b>White Label (Português)</b><small>10 guides</small><ul><li>Criar um App Whitelabel para Login Google</li><li>Automatize o processo de cobrança com Stripe</li><li>Como adicionar itens ao ícone de ajuda</li><li>Ativar a mensagem comercial do Google</li><li>+6 more</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/TXpk8hbq" data-search="facebook app for white label"><b>Facebook App for White Label</b><small>1 guide</small><ul><li>Create Facebook App</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/k2UdURU" data-search="white label setup (english)"><b>White Label Setup (English)</b><small>14 guides</small><ul><li>How to Get your own White Label</li><li>Create a White Label App for Google Login</li><li>How to rename your White Label</li><li>Create a White Label app for Microsoft login</li><li>+10 more</li></ul><span class="go">→</span></a><a class="card" href="https://paymegpt.com/p/TXpk8hbq" data-search="tiktok"><b>TikTok</b><small>1 guide</small><ul><li>Add TikTok App to Your White Label</li></ul><span class="go">→</span></a></div><h2 class="cat">🎬 Video Trainings</h2><div class="grid"><a class="card" href="https://paymegpt.com/p/ePzVi2GGm" data-search="trainings with ryan baggott"><b>Trainings with Ryan Baggott</b><small>6 guides</small><ul><li>3 Easy Bots to Learn How to Build</li><li>Single Prompt Chatbots</li><li>Lead Data Collection: Job Application Example Bot</li><li>No-Code Guide to Training Your Own AI Chatbot</li><li>+2 more</li></ul><span class="go">→</span></a></div><div id="empty" class="empty hidden">No sections match your search.</div></div>
+<footer><div class="in"><span><img src="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png" alt="">© Chatbot Builder AI · Help Center</span><span><a href="https://paymegpt.com/p/hrVB7t">All Docs</a><a href="https://chatbotbuilder.ai" target="_blank" rel="noopener">chatbotbuilder.ai</a></span></div></footer>
+<script>
+(function(){
+var q=document.getElementById('q');var items=[].slice.call(document.querySelectorAll('[data-search]'));
+var empty=document.getElementById('empty');
+q&&q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();var n=0;
+items.forEach(function(el){var hit=!v||el.getAttribute('data-search').indexOf(v)>-1||el.textContent.toLowerCase().indexOf(v)>-1;el.classList.toggle('hidden',!hit);if(hit)n++;});
+if(empty)empty.classList.toggle('hidden',n>0);});
+})();
+</script>
+</body></html>
