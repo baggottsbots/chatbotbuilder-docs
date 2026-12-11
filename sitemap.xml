@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://baggottsbots.github.io/chatbotbuilder-docs/pabbly/</loc>
+    <lastmod>2026-12-11T02:34:36.166Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://baggottsbots.github.io/chatbotbuilder-docs/openai/</loc>
     <lastmod>2026-12-11T02:34:28.140Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -83,11 +88,6 @@
   <url>
     <loc>https://baggottsbots.github.io/chatbotbuilder-docs/payments/</loc>
     <lastmod>2026-12-11T02:32:46.697Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://baggottsbots.github.io/chatbotbuilder-docs/pabbly/</loc>
-    <lastmod>2026-12-11T02:32:45.576Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
