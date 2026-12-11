@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://baggottsbots.github.io/chatbotbuilder-docs/email-tiktok/</loc>
+    <lastmod>2026-12-11T02:33:29.454Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://baggottsbots.github.io/chatbotbuilder-docs/e-commerce/</loc>
     <lastmod>2026-12-11T02:33:20.495Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -73,11 +78,6 @@
   <url>
     <loc>https://baggottsbots.github.io/chatbotbuilder-docs/openai/</loc>
     <lastmod>2026-12-11T02:32:44.058Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://baggottsbots.github.io/chatbotbuilder-docs/email-tiktok/</loc>
-    <lastmod>2026-12-11T02:32:43.827Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
