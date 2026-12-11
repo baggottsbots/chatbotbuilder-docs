@@ -1,128 +1,128 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://docs.chatbotbuilder.ai/telegram/</loc>
-    <lastmod>2026-12-11T02:46:32.941Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
     <loc>https://docs.chatbotbuilder.ai/</loc>
-    <lastmod>2026-12-11T02:36:48.356Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/zapier/</loc>
-    <lastmod>2026-12-11T02:36:34.451Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/white-label-portugues/</loc>
-    <lastmod>2026-12-11T02:36:26.858Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/white-label-facebook-tiktok/</loc>
-    <lastmod>2026-12-11T02:36:18.480Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/white-label/</loc>
-    <lastmod>2026-12-11T02:36:07.864Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/whatsapp/</loc>
-    <lastmod>2026-12-11T02:35:54.481Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/webchat/</loc>
-    <lastmod>2026-12-11T02:35:45.412Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/voice-phone/</loc>
-    <lastmod>2026-12-11T02:35:36.567Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/trainings/</loc>
-    <lastmod>2026-12-11T02:35:28.494Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/sms/</loc>
-    <lastmod>2026-12-11T02:35:11.349Z</lastmod>
+    <lastmod>2026-12-11T02:48:05.263Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://docs.chatbotbuilder.ai/platform-guides/</loc>
-    <lastmod>2026-12-11T02:35:01.031Z</lastmod>
+    <lastmod>2026-12-11T02:47:10.788Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://docs.chatbotbuilder.ai/payments/</loc>
-    <lastmod>2026-12-11T02:34:44.245Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/pabbly/</loc>
-    <lastmod>2026-12-11T02:34:36.166Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/openai/</loc>
-    <lastmod>2026-12-11T02:34:28.140Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/marketing/</loc>
-    <lastmod>2026-12-11T02:34:18.832Z</lastmod>
+    <loc>https://docs.chatbotbuilder.ai/webchat/</loc>
+    <lastmod>2026-12-11T02:47:10.537Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://docs.chatbotbuilder.ai/make/</loc>
-    <lastmod>2026-12-11T02:34:09.983Z</lastmod>
+    <lastmod>2026-12-11T02:47:10.011Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://docs.chatbotbuilder.ai/instagram/</loc>
-    <lastmod>2026-12-11T02:34:01.631Z</lastmod>
+    <loc>https://docs.chatbotbuilder.ai/openai/</loc>
+    <lastmod>2026-12-11T02:47:06.928Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://docs.chatbotbuilder.ai/google-sheets/</loc>
-    <lastmod>2026-12-11T02:33:54.074Z</lastmod>
+    <loc>https://docs.chatbotbuilder.ai/white-label-facebook-tiktok/</loc>
+    <lastmod>2026-12-11T02:47:06.924Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://docs.chatbotbuilder.ai/gemini/</loc>
-    <lastmod>2026-12-11T02:33:45.894Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/facebook-messenger/</loc>
-    <lastmod>2026-12-11T02:33:37.614Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/email-tiktok/</loc>
-    <lastmod>2026-12-11T02:33:29.454Z</lastmod>
+    <loc>https://docs.chatbotbuilder.ai/trainings/</loc>
+    <lastmod>2026-12-11T02:47:06.919Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://docs.chatbotbuilder.ai/e-commerce/</loc>
-    <lastmod>2026-12-11T02:33:20.495Z</lastmod>
+    <lastmod>2026-12-11T02:47:06.917Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/facebook-messenger/</loc>
+    <lastmod>2026-12-11T02:47:06.913Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://docs.chatbotbuilder.ai/claude-ai/</loc>
-    <lastmod>2026-12-11T02:33:12.711Z</lastmod>
+    <lastmod>2026-12-11T02:47:06.868Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/telegram/</loc>
+    <lastmod>2026-12-11T02:47:06.858Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/white-label/</loc>
+    <lastmod>2026-12-11T02:47:06.594Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/sms/</loc>
+    <lastmod>2026-12-11T02:47:06.342Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://docs.chatbotbuilder.ai/chatbot-builder-101/</loc>
-    <lastmod>2026-12-11T02:33:04.307Z</lastmod>
+    <lastmod>2026-12-11T02:47:06.333Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/whatsapp/</loc>
+    <lastmod>2026-12-11T02:47:06.291Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/gemini/</loc>
+    <lastmod>2026-12-11T02:47:06.289Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/email-tiktok/</loc>
+    <lastmod>2026-12-11T02:47:06.271Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/marketing/</loc>
+    <lastmod>2026-12-11T02:47:06.119Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/zapier/</loc>
+    <lastmod>2026-12-11T02:47:06.097Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/white-label-portugues/</loc>
+    <lastmod>2026-12-11T02:47:06.094Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/payments/</loc>
+    <lastmod>2026-12-11T02:47:06.084Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/google-sheets/</loc>
+    <lastmod>2026-12-11T02:47:06.080Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/pabbly/</loc>
+    <lastmod>2026-12-11T02:47:06.075Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/instagram/</loc>
+    <lastmod>2026-12-11T02:47:06.071Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/voice-phone/</loc>
+    <lastmod>2026-12-11T02:47:06.060Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
 </urlset>
