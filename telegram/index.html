@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<!-- BASE:START (managed by Coding Agent — do not edit) -->
+<base href="/chatbotbuilder-docs/telegram/">
+<!-- BASE:END -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- SEO Meta Tags -->
+<title>Telegram | Chatbot Builder AI Docs</title>
+<meta name="description" content="How to connect a Telegram bot to Chatbot Builder AI, send broadcasts, use Telegram Business and post to Telegram channels." />
+<meta property="og:title" content="Telegram | Chatbot Builder AI Docs" />
+<meta property="og:description" content="How to connect a Telegram bot to Chatbot Builder AI, send broadcasts, use Telegram Business and post to Telegram channels." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Telegram | Chatbot Builder AI Docs" />
+<meta name="twitter:description" content="How to connect a Telegram bot to Chatbot Builder AI, send broadcasts, use Telegram Business and post to Telegram channels." />
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/chatbotbuilder-docs/favicon.ico" />
+<link rel="icon" type="image/png" sizes="192x192" href="/chatbotbuilder-docs/favicon.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/chatbotbuilder-docs/apple-touch-icon.png" />
+<!-- End SEO Meta Tags -->
+<script data-lp-token-hydrate>
+(function(){try{
+  var slug="lp-mxia3b0b-d3vro";
+  var SITEK="";
+  var SK='lp_access_'+slug;
+  var map={access_token:'lp_pw_',allowlist_access_token:'lp_al_',pin_access_token:'lp_pin_',paywall_access_token:'lp_paid_'};
+  function siteTok(){try{return SITEK?localStorage.getItem(SITEK):null;}catch(e){return null;}}
+  var u=new URL(location.href);var found=null;var changed=false;
+  var PINP=true;
+  if(!PINP){try{localStorage.removeItem('lp_pin_'+slug);if(SITEK)localStorage.removeItem(SITEK);}catch(e){}}
+  Object.keys(map).forEach(function(p){var v=u.searchParams.get(p);if(v){found=v;try{if(PINP||p!=='pin_access_token'){localStorage.setItem(map[p]+slug,v);if(SITEK&&p==='pin_access_token')localStorage.setItem(SITEK,v);}}catch(e){}if(p==='pin_access_token'){try{sessionStorage.setItem('lp_fresh_'+slug,'1');}catch(e){}}u.searchParams.delete(p);changed=true;}});
+  if(found){try{sessionStorage.setItem(SK,found);}catch(e){}}
+  else{try{if(!sessionStorage.getItem(SK)){var t=localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();if(t)sessionStorage.setItem(SK,t);}}catch(e){}}
+  if(changed){try{history.replaceState(null,'',u.toString());}catch(e){}}
+  function getTok(){try{return sessionStorage.getItem(SK)||localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();}catch(e){return null;}}
+  function needsToken(url,method){if(!url)return false;var s=String(url);var m=(method||'GET').toUpperCase();var isSheetWrite=(m==='POST'||m==='PATCH'||m==='PUT'||m==='DELETE')&&/\/sheet-rows(\/|$|\?)/.test(s);var isSheetRead=/\/sheet-data(\/|$|\?)/.test(s);var isLlm=/\/api\/landing-pages\/public\/[^/]+\/(llm|llm-config)(\/|$|\?)/.test(s);return isSheetWrite||isSheetRead||isLlm;}
+  if(window.fetch){var _f=window.fetch;window.fetch=function(input,init){try{var url=typeof input==='string'?input:(input&&input.url)||'';var method=(init&&init.method)||(input&&input.method)||'GET';if(needsToken(url,method)){var tok=getTok();if(tok){init=init||{};var h=new Headers(init.headers||(typeof input!=='string'?input.headers:undefined)||{});if(!h.has('X-Landing-Page-Token'))h.set('X-Landing-Page-Token',tok);init.headers=h;}}}catch(e){}return _f.call(this,input,init);};}
+  if(window.XMLHttpRequest){var _o=XMLHttpRequest.prototype.open;var _s=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(m,u){this.__lpM=m;this.__lpU=u;return _o.apply(this,arguments);};XMLHttpRequest.prototype.send=function(){try{if(needsToken(this.__lpU,this.__lpM)){var tok=getTok();if(tok)this.setRequestHeader('X-Landing-Page-Token',tok);}}catch(e){}return _s.apply(this,arguments);};}
+}catch(e){}})();
+</script>
+
+<script data-field-replace>
+(function(){
+  var params=new URLSearchParams(window.location.search);
+  var fields={};
+  var paramMap={
+    'first_name':'firstName','last_name':'lastName','full_name':'fullName',
+    'email':'email','phone':'phone','company':'company',
+    'city':'city','state':'state','country':'country'
+  };
+  var skipTags={'SCRIPT':1,'STYLE':1,'NOSCRIPT':1,'TEXTAREA':1,'CODE':1,'PRE':1};
+  var hasUrlFields=false;
+  for(var p in paramMap){
+    var v=params.get(p);
+    if(v){fields[paramMap[p]]=v;hasUrlFields=true;}
+  }
+  var contactId=params.get('contact_id');
+  function esc(s){
+    if(!s)return s;
+    var d=document.createElement('div');
+    d.appendChild(document.createTextNode(s));
+    return d.innerHTML;
+  }
+  function doReplace(data){
+    var r={};
+    r['{{full_name}}']=esc(((data.firstName||'')+' '+(data.lastName||'')).trim()||((data.fullName||data.name)||''));
+    r['{{first_name}}']=esc(data.firstName||(data.name?data.name.split(' ')[0]:'')||'');
+    r['{{last_name}}']=esc(data.lastName||(data.name&&data.name.indexOf(' ')>-1?data.name.substring(data.name.indexOf(' ')+1):'')||'');
+    r['{{email}}']=esc(data.email||'');
+    r['{{phone}}']=esc(data.phone||'');
+    r['{{company}}']=esc(data.company||'');
+    r['{{city}}']=esc(data.city||'');
+    r['{{state}}']=esc(data.state||'');
+    r['{{country}}']=esc(data.country||'');
+    r['{{date}}']=new Date().toLocaleDateString();
+    r['{{time}}']=new Date().toLocaleTimeString();
+    r['{{location}}']=[data.city,data.state,data.country].filter(Boolean).join(', ');
+    r['{{tracking_id}}']=esc(data.trackingId||'');
+    r['{{lastClickedProduct}}']=esc(data.lastClickedProduct||'');
+    r['{{lastProductClickDate}}']=esc(data.lastProductClickDate||'');
+    r['{{lastClickedProductPrice}}']=esc(data.lastClickedProductPrice||'');
+    r['{{lastClickedProductURL}}']=esc(data.lastClickedProductURL||'');
+    r['{{productsClickedCount}}']=esc(data.productsClickedCount||'0');
+    r['{{ip_address}}']=esc(data.ipAddress||'');
+    r['{{ip}}']=esc(data.ipAddress||'');
+    if(data.customFields){
+      for(var k in data.customFields){
+        r['{{'+k+'}}']=esc(String(data.customFields[k]||''));
+      }
+    }
+    params.forEach(function(v,k){
+      if(!paramMap[k]&&k!=='contact_id'&&k!=='page_id'&&k.indexOf('utm_')!==0){
+        r['{{'+k+'}}']=esc(v);
+      }
+    });
+    var hasValues=false;
+    for(var key in r){if(r[key]){hasValues=true;break;}}
+    if(!hasValues)return;
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        var p=n.parentNode;
+        if(p&&skipTags[p.nodeName])return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node;
+    while(node=walker.nextNode()){
+      var txt=node.nodeValue;
+      if(txt&&txt.indexOf('{{')>-1){
+        var changed=txt;
+        for(var ph in r){
+          if(r[ph]&&changed.indexOf(ph)>-1){
+            changed=changed.split(ph).join(r[ph]);
+          }
+        }
+        if(changed!==txt)node.nodeValue=changed;
+      }
+    }
+    var attrs=['value','placeholder','content','alt','title'];
+    attrs.forEach(function(attr){
+      var els=document.querySelectorAll('['+attr+'*="{{"]');
+      for(var i=0;i<els.length;i++){
+        var tag=els[i].tagName;
+        if(skipTags[tag])continue;
+        var val=els[i].getAttribute(attr);
+        if(val){
+          var nv=val;
+          for(var ph in r){
+            if(r[ph]&&nv.indexOf(ph)>-1){
+              nv=nv.split(ph).join(r[ph]);
+            }
+          }
+          if(nv!==val)els[i].setAttribute(attr,nv);
+        }
+      }
+    });
+  }
+  function run(){
+    if(contactId){
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET','https://paymegpt.com/api/landing/context/'+encodeURIComponent(contactId)+'?page_id=10588');
+      xhr.onload=function(){
+        if(xhr.status===200){
+          try{
+            var resp=JSON.parse(xhr.responseText);
+            if(resp.success&&resp.contact){
+              var merged=resp.contact;
+              for(var k in fields){merged[k]=fields[k];}
+              doReplace(merged);
+              return;
+            }
+          }catch(e){}
+        }
+        if(hasUrlFields)doReplace(fields);
+      };
+      xhr.onerror=function(){if(hasUrlFields)doReplace(fields);};
+      xhr.send();
+    }else if(hasUrlFields){
+      doReplace(fields);
+    }
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}
+  else{run();}
+})();
+</script>
+<script data-payment>
+(function(){
+  var slug='R2rpMi';
+  var apiBase='https://paymegpt.com';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realProcessPayment=function(a,b,c,d,e){
+    var amountCents,email,productName,productDescription,customerName,quantity;
+    if(a&&typeof a==='object'){
+      amountCents=a.amountCents;email=a.email;productName=a.productName;
+      productDescription=a.productDescription||'';customerName=a.name||'';quantity=a.quantity||1;
+    }else{
+      amountCents=typeof a==='number'?a:0;productName=typeof b==='string'?b:'';
+      productDescription=typeof c==='string'?c:'';email='';customerName='';quantity=1;
+    }
+    if(!email)email=findEmail();
+    if(!customerName)customerName=findName();
+    var phone=findPhone();
+    if(!productName){alert('Product name is required.');return Promise.reject('no_product_name');}
+    if(!amountCents||amountCents<100){alert('Amount must be at least $1.00');return Promise.reject('invalid_amount');}
+    if(!email){alert('Please enter your email address.');return Promise.reject('no_email');}
+    var successBase=window.location.href.split('?')[0];
+    var __pLoc=(document.documentElement.lang||navigator.language||'en');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/payment/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,name:customerName,phone:phone||'',amountCents:amountCents,productName:productName,productDescription:productDescription,quantity:quantity,locale:__pLoc,successUrl:successBase+'?payment=success&product='+encodeURIComponent(productName)+'&session_id={CHECKOUT_SESSION_ID}',cancelUrl:successBase+'?payment=cancelled'})
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process payment');throw new Error(d.error);}
+    });
+  };
+  Object.defineProperty(window,'__processPayment',{value:__realProcessPayment,writable:false,configurable:false});
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('payment')==='success'){
+      var sidP=urlParams.get('session_id');
+      if(sidP){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidP})}).catch(function(){});}catch(e){}}
+      var pName=urlParams.get('product')||'your item';
+      var overlay=document.createElement('div');overlay.id='payment-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||('Thank you for purchasing '+pName+'.');
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Payment Successful!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-pay-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var pBtn=document.getElementById('lp-pay-success-btn');
+      if(pBtn){pBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<script data-cart>
+(function(){
+  var slug='R2rpMi';
+  var apiBase='https://paymegpt.com';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findCartEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realCart=function(arg){
+    var items, email='', customerName='', successUrl, cancelUrl, currency;
+    if(Array.isArray(arg)){items=arg;}
+    else if(arg&&typeof arg==='object'){
+      items=arg.items;email=arg.email||'';customerName=arg.name||arg.customerName||'';
+      successUrl=arg.successUrl;cancelUrl=arg.cancelUrl;currency=arg.currency;
+    }
+    if(!Array.isArray(items)||items.length===0){alert('No items in cart.');return Promise.reject('no_items');}
+    var cleanItems=[];var totalCents=0;
+    for(var i=0;i<items.length;i++){
+      var it=items[i];if(!it||typeof it!=='object'){alert('Invalid item at position '+i);return Promise.reject('bad_item');}
+      var nm=typeof it.name==='string'?it.name.trim():'';
+      if(!nm){alert('Item '+(i+1)+' is missing a name.');return Promise.reject('no_name');}
+      var amt=typeof it.amountCents==='number'?it.amountCents:(typeof it.amount==='number'?Math.round(it.amount*100):NaN);
+      if(!isFinite(amt)||amt<1){alert('Item "'+nm+'" needs a valid amount in cents.');return Promise.reject('bad_amount');}
+      var qty=(typeof it.quantity==='number'&&it.quantity>0)?Math.floor(it.quantity):1;
+      cleanItems.push({name:nm,description:it.description||'',amountCents:amt,quantity:qty});
+      totalCents+=amt*qty;
+    }
+    if(totalCents<50){alert('Cart total must be at least $0.50');return Promise.reject('total_too_low');}
+    if(!email)email=findCartEmail();
+    if(!customerName)customerName=findCartName();
+    var cartPhone=findCartPhone();
+    if(!email){var p=window.prompt('Enter your email for the receipt:','');if(p&&p.indexOf('@')>-1){email=p.trim();}else{alert('An email address is required to complete checkout.');return Promise.reject('no_email');}}
+    var successBase=window.location.href.split('?')[0];
+    var body={email:email,name:customerName,items:cleanItems,locale:(document.documentElement.lang||navigator.language||'en')};
+    if(currency)body.currency=currency;
+    if(cartPhone)body.phone=cartPhone;
+    body.successUrl=successUrl||(successBase+'?cart=success&email='+encodeURIComponent(email)+'&session_id={CHECKOUT_SESSION_ID}');
+    body.cancelUrl=cancelUrl||(successBase+'?cart=cancelled');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/cart/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process checkout');throw new Error(d.error);}
+    });
+  };
+  try{Object.defineProperty(window,'__processCart',{value:__realCart,writable:false,configurable:false});}catch(e){window.__processCart=__realCart;}
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('cart')==='success'){
+      var sidC=urlParams.get('session_id');
+      if(sidC){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidC})}).catch(function(){});}catch(e){}}
+      if(document.getElementById('payment-success-overlay')||document.getElementById('donation-success-overlay')||document.getElementById('cart-success-overlay'))return;
+      var overlay=document.createElement('div');overlay.id='cart-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||'Thank you for your order.';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Order Confirmed!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-cart-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var cBtn=document.getElementById('lp-cart-success-btn');
+      if(cBtn){cBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head><body id="top">
+<header class="top"><div class="in"><a class="logo" href="https://paymegpt.com/p/hrVB7t"><img src="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png" alt="Chatbot Builder AI"><b>Chatbot Builder AI</b><span>Docs</span></a><input id="q" type="search" placeholder="Search these guides" aria-label="Search"></div></header>
+<section class="hero"><div class="in"><div class="crumb"><a href="https://paymegpt.com/p/hrVB7t">Docs</a> / Channels</div><h1>Telegram</h1><p>Connect a Telegram bot, send broadcasts, use Telegram Business, and post to Telegram channels automatically.</p></div></section>
+<div class="wrap"><aside><details id="nav" open><summary>On this page</summary><h4>On this page</h4>
+<a href="#getting-started">Getting Started with Telegram Automation</a>
+<a href="#broadcast">Send a Broadcast Message to Telegram Contacts</a>
+<a href="#business">Telegram Business on Chatbot Builder AI</a>
+<a href="#channel">Automate Telegram Channel Messages</a>
+<a href="#policy">Telegram Bot Messaging Guidelines and Policy</a>
+<h4>More</h4><a href="https://paymegpt.com/p/hrVB7t">&larr; All docs</a><a href="https://paymegpt.com/p/gvccvETD">WhatsApp</a><a href="https://paymegpt.com/p/m7chJtySY">Facebook Messenger</a><a href="https://paymegpt.com/p/pHFtdCs">Instagram</a>
+</details></aside><main>
+
+<article id="getting-started"><h2>Getting Started with Telegram Automation</h2><div class="meta">Updated 2024-03-14</div>
+<p>Chatbot Builder AI lets your business automate Telegram conversations through a Telegram bot. You create the bot in Telegram, then connect it with its API token.</p>
+<h3>Step 1: Create your bot with BotFather</h3>
+<ol><li>In Telegram, open the official <a href="https://t.me/botfather" target="_blank">@BotFather</a> chat.</li>
+<li>Send <code>/newbot</code> and follow the prompts to choose a name and a username for your bot.</li>
+<li>BotFather replies with your bot's <strong>API token</strong>. Copy it and keep it private. You can learn more in <a href="https://core.telegram.org/bots#6-botfather" target="_blank">Telegram's BotFather docs</a>.</li></ol>
+<h3>Step 2: Connect the bot to Chatbot Builder AI</h3>
+<ol><li>Go to <strong>Settings &gt; Channels &gt; Telegram</strong>.</li>
+<li>Paste your bot token in the <strong>Bot Token</strong> field and click <strong>Continue</strong>.</li></ol>
+<p>Chatbot Builder AI integrates with Telegram automatically, and your bot is ready to respond to users.</p>
+<div class="note">Already have a bot? Open @BotFather, send <code>/mybots</code>, choose the bot, and copy its API token.</div>
+<h3>Step 3: Build and test your flow</h3>
+<ul><li>In the flow builder, use <strong>Telegram</strong> or <strong>Omnichannel</strong> as the message type. Use <strong>Omnichannel</strong> whenever possible so the same flow works across channels.</li>
+<li>To test, add a keyword such as <code>test</code> under <strong>Keywords</strong> that triggers your Telegram flow, then send that word to your bot.</li></ul>
+</article>
+
+<article id="broadcast"><h2>Send a Broadcast Message to Telegram Contacts</h2><div class="meta">Updated 2023-11-23</div>
+<p>The broadcast tool sends an automated message to many contacts at once. Use it for announcements, discounts, updates and other notifications.</p>
+<ol><li><strong>Build the flow you want to send.</strong> Go to <strong>Menu &gt; Flows</strong> and click <strong>Add</strong>. See <a href="https://paymegpt.com/p/hgfkRhmr#create-your-first-flow">Create your First Flow</a> if you're new to flows.</li>
+<li><strong>Open Broadcasts.</strong> In the left menu, click <strong>Broadcasts</strong>, then click <strong>Send</strong> next to <em>Broadcast Messages</em>.</li>
+<li><strong>Choose the channel.</strong> In the channel list, click <strong>Continue</strong> next to <strong>Telegram</strong>.</li>
+<li><strong>Pick the flow.</strong> Under <strong>Flow to send</strong>, select the broadcast flow you built.</li>
+<li><strong>Optional: target contacts.</strong> Add conditions (for example a tag) to limit who receives it. The receiver count at the top of the screen updates as you go.</li>
+<li>Click <strong>Send</strong>.</li></ol>
+<p>Past broadcasts appear in the Broadcast Messages list with their receivers, flow, status and date.</p>
+</article>
+
+<article id="business"><h2>Telegram Business on Chatbot Builder AI</h2><div class="meta">Updated 2024-11-04</div>
+<p>Connect Telegram Business to Chatbot Builder AI to automate replies, manage live chats, and talk to customers directly from your own business Telegram account.</p>
+<h3>Why use it</h3>
+<ul><li>Reply to subscribers with your chatbot, or manually from your Telegram account.</li>
+<li>Trigger automated flows from subscriber interactions.</li>
+<li>Keep chatbot and personal chat messages in sync for smooth customer support.</li></ul>
+<h3>What you need</h3>
+<ul><li>A Chatbot Builder AI account.</li><li>An active <strong>Telegram Premium</strong> subscription.</li></ul>
+<h3>Step 1: Turn on Business Mode in BotFather</h3>
+<ol><li>Open Telegram and search for <strong>@BotFather</strong>.</li>
+<li>Send <code>/mybots</code> and select the bot you want to use.</li>
+<li>Go to <strong>Bot Settings &gt; Business Mode</strong> and turn it on.</li></ol>
+<h3>Step 2: Link your Telegram Business account</h3>
+<ol><li>In the Telegram app, open <strong>Settings</strong>.</li>
+<li>Go to <strong>Telegram Business &gt; Chatbots</strong>.</li>
+<li>Enter the bot's username or link and click <strong>Add</strong>.</li>
+<li>Choose whether the bot can access <strong>All 1-to-1 Chats</strong> or <strong>Selected Chats Only</strong>.</li></ol>
+<h3>Step 3: Connect in Chatbot Builder AI</h3>
+<ol><li>In your dashboard, go to <strong>Settings &gt; Channels</strong> and click <strong>Telegram</strong>.</li>
+<li>Open <strong>Connect Existing Bot</strong>, paste the bot's API token in <strong>Bot Token</strong>, and click <strong>Continue</strong>.</li></ol>
+<h3>Managing conversations and flows</h3>
+<p>Once connected, your Telegram Business messages appear in Chatbot Builder AI. You can:</p>
+<ul><li>View and reply to private messages.</li>
+<li>Trigger flows from keywords or specific interactions.</li>
+<li>Use the <strong>Business Profile Contact</strong> condition to filter subscribers you added manually.</li></ul>
+<div class="note">Turn off Telegram's own auto-replies so they don't clash with your bot: in Telegram go to <strong>Settings &gt; Telegram Business &gt; Greeting Messages</strong>, and also disable <strong>Away Messages</strong>.</div>
+</article>
+
+<article id="channel"><h2>Automate Telegram Channel Messages from Your Bot</h2><div class="meta">Updated 2025-06-05</div>
+<p>Set up your Telegram bot to post messages to a Telegram channel automatically. You need a Telegram bot already created (see <a href="#getting-started">Getting Started</a>).</p>
+<h3>Part 1: Create the channel and make your bot an admin</h3>
+<ol><li>Open Telegram and tap the <strong>Edit</strong> (new message) button, usually at the bottom right.</li>
+<li>Tap <strong>New Channel</strong> and create your channel.</li>
+<li>Open the channel and tap the <strong>pencil icon</strong> to edit its settings.</li>
+<li>Open <strong>Administrators</strong> and add your bot as an administrator. The bot can't post to the channel without this.</li></ol>
+<h3>Part 2: Get the channel ID</h3>
+<ol><li>Open <a href="https://web.telegram.org" target="_blank">Telegram Web</a> in a browser on your computer.</li>
+<li>Select your channel.</li>
+<li>In the address bar, the channel ID appears after <code>#</code>, in the format <code>-CHANNELID</code>. Copy it <strong>including the leading hyphen</strong>.</li></ol>
+<h3>Part 3: Send the message from a flow</h3>
+<ol><li>In Chatbot Builder AI, open a flow and add <strong>Actions &gt; External API Request</strong>.</li>
+<li>Set the method to <strong>POST</strong> and the URL to:<pre>https://api.telegram.org/botYOUR_TOKEN/sendMessage</pre>Replace <code>YOUR_TOKEN</code> with your bot's token from BotFather (keep the word <code>bot</code> in front of it).</li>
+<li>Set the request body to JSON:<pre>{
+  "chat_id": "-CHANNELID",
+  "text": "Hello, this message is a test from CBB"
+}</pre>Replace <code>-CHANNELID</code> with the ID from Part 2. The <code>text</code> field is the message that gets posted.</li>
+<li>To post a message stored in a Custom User Field, put the field name in double curly braces:<pre>{
+  "chat_id": "-CHANNELID",
+  "text": "{{my_cuf}}"
+}</pre></li>
+<li>Save the flow.</li></ol>
+<h3>Part 4: Trigger the flow</h3>
+<p>Run the flow from a keyword or an automation rule. For example, under <strong>Keywords</strong>, set the <strong>User Message</strong> to <code>send message</code>, set <strong>Bot Response</strong> to <strong>Telegram</strong>, add a reply that runs your flow, and click <strong>Save</strong>. When you send that keyword to your bot, the message is posted to your channel.</p>
+</article>
+
+<article id="policy"><h2>Telegram Bot Messaging Guidelines and Policy</h2><div class="meta">Updated 2024-01-30</div>
+<p>A summary of how Telegram treats third-party bots and the data they can see. Keep it in mind when you build bots for your business.</p>
+<h3>How bots work on Telegram</h3>
+<p>Telegram's API lets third-party developers build bots. Bots act like special Telegram users: people can chat with them, add them to groups, or use them inline. Doing any of these shares data with the bot's developer.</p>
+<h3>When a bot receives data</h3>
+<ul><li>A user sends a message directly to the bot.</li>
+<li>A user uses the bot inline.</li>
+<li>A user is in a group where the bot is present.</li>
+<li>A user taps buttons in a message the bot sent.</li>
+<li>A user pays for goods or services through the bot.</li></ul>
+<h3>What data a bot can see</h3>
+<p>In all of the cases above, the bot developer can see the user's public account data: screen name, username and profile pictures. A bot may also receive:</p>
+<ul><li>Messages the user sends to the bot.</li>
+<li>The user's IP address, if they open a link or button that leads to a website the bot controls.</li>
+<li>Group membership, if the bot is in the same group.</li>
+<li>Inline queries, when a user starts a message with the bot's username (for example <code>@gif</code>). Telegram shows a warning the first time.</li></ul>
+<p>Bots in groups run in one of two modes: with or without access to group messages. With access, the bot sees everything in the group, and the group interface shows that it has access.</p>
+<h3>Bots are independent of Telegram</h3>
+<p>Apart from Telegram's own bots, third-party bots aren't affiliated with Telegram. Their developers operate independently and need your explicit permission before they access or use your data.</p>
+</article>
+
+<p id="empty" class="hidden">No guides match your search.</p></main></div>
+<footer>Chatbot Builder AI Docs &middot; <a href="https://paymegpt.com/p/hrVB7t">All docs</a> &middot; <a href="https://chatbotbuilder.ai">chatbotbuilder.ai</a></footer>
+<script>
+var q=document.getElementById('q'),A=[].slice.call(document.querySelectorAll('main article')),E=document.getElementById('empty');
+q.oninput=function(){var v=q.value.trim().toLowerCase(),n=0;A.forEach(function(a){var h=!v||a.textContent.toLowerCase().indexOf(v)>-1;a.classList.toggle('hidden',!h);if(h)n++});E.classList.toggle('hidden',n>0)};
+if(innerWidth<=900)document.getElementById('nav').removeAttribute('open');
+</script></body></html>
