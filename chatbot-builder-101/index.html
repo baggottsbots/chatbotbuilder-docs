@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<!-- BASE:START (managed by Coding Agent — do not edit) -->
+<base href="/chatbotbuilder-docs/chatbot-builder-101/">
+<!-- BASE:END -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="icon" href="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png">
+
+<!-- SEO Meta Tags -->
+<title>Chatbot Builder 101 | Chatbot Builder AI Docs</title>
+<meta name="description" content="The basics of Chatbot Builder AI: custom fields, flows, tags, live chat, keywords, the inbox, agents, default flows, pipelines and more." />
+<meta property="og:title" content="Chatbot Builder 101 | Chatbot Builder AI Docs" />
+<meta property="og:description" content="The basics of Chatbot Builder AI: custom fields, flows, tags, live chat, keywords, the inbox, agents, default flows, pipelines and more." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Chatbot Builder 101 | Chatbot Builder AI Docs" />
+<meta name="twitter:description" content="The basics of Chatbot Builder AI: custom fields, flows, tags, live chat, keywords, the inbox, agents, default flows, pipelines and more." />
+<!-- End SEO Meta Tags -->
+<script data-lp-token-hydrate>
+(function(){try{
+  var slug="lp-mxibczx1-h2m56";
+  var SITEK="";
+  var SK='lp_access_'+slug;
+  var map={access_token:'lp_pw_',allowlist_access_token:'lp_al_',pin_access_token:'lp_pin_',paywall_access_token:'lp_paid_'};
+  function siteTok(){try{return SITEK?localStorage.getItem(SITEK):null;}catch(e){return null;}}
+  var u=new URL(location.href);var found=null;var changed=false;
+  var PINP=true;
+  if(!PINP){try{localStorage.removeItem('lp_pin_'+slug);if(SITEK)localStorage.removeItem(SITEK);}catch(e){}}
+  Object.keys(map).forEach(function(p){var v=u.searchParams.get(p);if(v){found=v;try{if(PINP||p!=='pin_access_token'){localStorage.setItem(map[p]+slug,v);if(SITEK&&p==='pin_access_token')localStorage.setItem(SITEK,v);}}catch(e){}if(p==='pin_access_token'){try{sessionStorage.setItem('lp_fresh_'+slug,'1');}catch(e){}}u.searchParams.delete(p);changed=true;}});
+  if(found){try{sessionStorage.setItem(SK,found);}catch(e){}}
+  else{try{if(!sessionStorage.getItem(SK)){var t=localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();if(t)sessionStorage.setItem(SK,t);}}catch(e){}}
+  if(changed){try{history.replaceState(null,'',u.toString());}catch(e){}}
+  function getTok(){try{return sessionStorage.getItem(SK)||localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();}catch(e){return null;}}
+  function needsToken(url,method){if(!url)return false;var s=String(url);var m=(method||'GET').toUpperCase();var isSheetWrite=(m==='POST'||m==='PATCH'||m==='PUT'||m==='DELETE')&&/\/sheet-rows(\/|$|\?)/.test(s);var isSheetRead=/\/sheet-data(\/|$|\?)/.test(s);var isLlm=/\/api\/landing-pages\/public\/[^/]+\/(llm|llm-config)(\/|$|\?)/.test(s);return isSheetWrite||isSheetRead||isLlm;}
+  if(window.fetch){var _f=window.fetch;window.fetch=function(input,init){try{var url=typeof input==='string'?input:(input&&input.url)||'';var method=(init&&init.method)||(input&&input.method)||'GET';if(needsToken(url,method)){var tok=getTok();if(tok){init=init||{};var h=new Headers(init.headers||(typeof input!=='string'?input.headers:undefined)||{});if(!h.has('X-Landing-Page-Token'))h.set('X-Landing-Page-Token',tok);init.headers=h;}}}catch(e){}return _f.call(this,input,init);};}
+  if(window.XMLHttpRequest){var _o=XMLHttpRequest.prototype.open;var _s=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(m,u){this.__lpM=m;this.__lpU=u;return _o.apply(this,arguments);};XMLHttpRequest.prototype.send=function(){try{if(needsToken(this.__lpU,this.__lpM)){var tok=getTok();if(tok)this.setRequestHeader('X-Landing-Page-Token',tok);}}catch(e){}return _s.apply(this,arguments);};}
+}catch(e){}})();
+</script>
+
+<script data-field-replace>
+(function(){
+  var params=new URLSearchParams(window.location.search);
+  var fields={};
+  var paramMap={
+    'first_name':'firstName','last_name':'lastName','full_name':'fullName',
+    'email':'email','phone':'phone','company':'company',
+    'city':'city','state':'state','country':'country'
+  };
+  var skipTags={'SCRIPT':1,'STYLE':1,'NOSCRIPT':1,'TEXTAREA':1,'CODE':1,'PRE':1};
+  var hasUrlFields=false;
+  for(var p in paramMap){
+    var v=params.get(p);
+    if(v){fields[paramMap[p]]=v;hasUrlFields=true;}
+  }
+  var contactId=params.get('contact_id');
+  function esc(s){
+    if(!s)return s;
+    var d=document.createElement('div');
+    d.appendChild(document.createTextNode(s));
+    return d.innerHTML;
+  }
+  function doReplace(data){
+    var r={};
+    r['{{full_name}}']=esc(((data.firstName||'')+' '+(data.lastName||'')).trim()||((data.fullName||data.name)||''));
+    r['{{first_name}}']=esc(data.firstName||(data.name?data.name.split(' ')[0]:'')||'');
+    r['{{last_name}}']=esc(data.lastName||(data.name&&data.name.indexOf(' ')>-1?data.name.substring(data.name.indexOf(' ')+1):'')||'');
+    r['{{email}}']=esc(data.email||'');
+    r['{{phone}}']=esc(data.phone||'');
+    r['{{company}}']=esc(data.company||'');
+    r['{{city}}']=esc(data.city||'');
+    r['{{state}}']=esc(data.state||'');
+    r['{{country}}']=esc(data.country||'');
+    r['{{date}}']=new Date().toLocaleDateString();
+    r['{{time}}']=new Date().toLocaleTimeString();
+    r['{{location}}']=[data.city,data.state,data.country].filter(Boolean).join(', ');
+    r['{{tracking_id}}']=esc(data.trackingId||'');
+    r['{{lastClickedProduct}}']=esc(data.lastClickedProduct||'');
+    r['{{lastProductClickDate}}']=esc(data.lastProductClickDate||'');
+    r['{{lastClickedProductPrice}}']=esc(data.lastClickedProductPrice||'');
+    r['{{lastClickedProductURL}}']=esc(data.lastClickedProductURL||'');
+    r['{{productsClickedCount}}']=esc(data.productsClickedCount||'0');
+    r['{{ip_address}}']=esc(data.ipAddress||'');
+    r['{{ip}}']=esc(data.ipAddress||'');
+    if(data.customFields){
+      for(var k in data.customFields){
+        r['{{'+k+'}}']=esc(String(data.customFields[k]||''));
+      }
+    }
+    params.forEach(function(v,k){
+      if(!paramMap[k]&&k!=='contact_id'&&k!=='page_id'&&k.indexOf('utm_')!==0){
+        r['{{'+k+'}}']=esc(v);
+      }
+    });
+    var hasValues=false;
+    for(var key in r){if(r[key]){hasValues=true;break;}}
+    if(!hasValues)return;
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        var p=n.parentNode;
+        if(p&&skipTags[p.nodeName])return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node;
+    while(node=walker.nextNode()){
+      var txt=node.nodeValue;
+      if(txt&&txt.indexOf('{{')>-1){
+        var changed=txt;
+        for(var ph in r){
+          if(r[ph]&&changed.indexOf(ph)>-1){
+            changed=changed.split(ph).join(r[ph]);
+          }
+        }
+        if(changed!==txt)node.nodeValue=changed;
+      }
+    }
+    var attrs=['value','placeholder','content','alt','title'];
+    attrs.forEach(function(attr){
+      var els=document.querySelectorAll('['+attr+'*="{{"]');
+      for(var i=0;i<els.length;i++){
+        var tag=els[i].tagName;
+        if(skipTags[tag])continue;
+        var val=els[i].getAttribute(attr);
+        if(val){
+          var nv=val;
+          for(var ph in r){
+            if(r[ph]&&nv.indexOf(ph)>-1){
+              nv=nv.split(ph).join(r[ph]);
+            }
+          }
+          if(nv!==val)els[i].setAttribute(attr,nv);
+        }
+      }
+    });
+  }
+  function run(){
+    if(contactId){
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET','https://paymegpt.com/api/landing/context/'+encodeURIComponent(contactId)+'?page_id=10589');
+      xhr.onload=function(){
+        if(xhr.status===200){
+          try{
+            var resp=JSON.parse(xhr.responseText);
+            if(resp.success&&resp.contact){
+              var merged=resp.contact;
+              for(var k in fields){merged[k]=fields[k];}
+              doReplace(merged);
+              return;
+            }
+          }catch(e){}
+        }
+        if(hasUrlFields)doReplace(fields);
+      };
+      xhr.onerror=function(){if(hasUrlFields)doReplace(fields);};
+      xhr.send();
+    }else if(hasUrlFields){
+      doReplace(fields);
+    }
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}
+  else{run();}
+})();
+</script>
+<script data-payment>
+(function(){
+  var slug='hgfkRhmr';
+  var apiBase='https://paymegpt.com';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realProcessPayment=function(a,b,c,d,e){
+    var amountCents,email,productName,productDescription,customerName,quantity;
+    if(a&&typeof a==='object'){
+      amountCents=a.amountCents;email=a.email;productName=a.productName;
+      productDescription=a.productDescription||'';customerName=a.name||'';quantity=a.quantity||1;
+    }else{
+      amountCents=typeof a==='number'?a:0;productName=typeof b==='string'?b:'';
+      productDescription=typeof c==='string'?c:'';email='';customerName='';quantity=1;
+    }
+    if(!email)email=findEmail();
+    if(!customerName)customerName=findName();
+    var phone=findPhone();
+    if(!productName){alert('Product name is required.');return Promise.reject('no_product_name');}
+    if(!amountCents||amountCents<100){alert('Amount must be at least $1.00');return Promise.reject('invalid_amount');}
+    if(!email){alert('Please enter your email address.');return Promise.reject('no_email');}
+    var successBase=window.location.href.split('?')[0];
+    var __pLoc=(document.documentElement.lang||navigator.language||'en');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/payment/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,name:customerName,phone:phone||'',amountCents:amountCents,productName:productName,productDescription:productDescription,quantity:quantity,locale:__pLoc,successUrl:successBase+'?payment=success&product='+encodeURIComponent(productName)+'&session_id={CHECKOUT_SESSION_ID}',cancelUrl:successBase+'?payment=cancelled'})
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process payment');throw new Error(d.error);}
+    });
+  };
+  Object.defineProperty(window,'__processPayment',{value:__realProcessPayment,writable:false,configurable:false});
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('payment')==='success'){
+      var sidP=urlParams.get('session_id');
+      if(sidP){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidP})}).catch(function(){});}catch(e){}}
+      var pName=urlParams.get('product')||'your item';
+      var overlay=document.createElement('div');overlay.id='payment-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||('Thank you for purchasing '+pName+'.');
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Payment Successful!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-pay-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var pBtn=document.getElementById('lp-pay-success-btn');
+      if(pBtn){pBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<script data-cart>
+(function(){
+  var slug='hgfkRhmr';
+  var apiBase='https://paymegpt.com';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findCartEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realCart=function(arg){
+    var items, email='', customerName='', successUrl, cancelUrl, currency;
+    if(Array.isArray(arg)){items=arg;}
+    else if(arg&&typeof arg==='object'){
+      items=arg.items;email=arg.email||'';customerName=arg.name||arg.customerName||'';
+      successUrl=arg.successUrl;cancelUrl=arg.cancelUrl;currency=arg.currency;
+    }
+    if(!Array.isArray(items)||items.length===0){alert('No items in cart.');return Promise.reject('no_items');}
+    var cleanItems=[];var totalCents=0;
+    for(var i=0;i<items.length;i++){
+      var it=items[i];if(!it||typeof it!=='object'){alert('Invalid item at position '+i);return Promise.reject('bad_item');}
+      var nm=typeof it.name==='string'?it.name.trim():'';
+      if(!nm){alert('Item '+(i+1)+' is missing a name.');return Promise.reject('no_name');}
+      var amt=typeof it.amountCents==='number'?it.amountCents:(typeof it.amount==='number'?Math.round(it.amount*100):NaN);
+      if(!isFinite(amt)||amt<1){alert('Item "'+nm+'" needs a valid amount in cents.');return Promise.reject('bad_amount');}
+      var qty=(typeof it.quantity==='number'&&it.quantity>0)?Math.floor(it.quantity):1;
+      cleanItems.push({name:nm,description:it.description||'',amountCents:amt,quantity:qty});
+      totalCents+=amt*qty;
+    }
+    if(totalCents<50){alert('Cart total must be at least $0.50');return Promise.reject('total_too_low');}
+    if(!email)email=findCartEmail();
+    if(!customerName)customerName=findCartName();
+    var cartPhone=findCartPhone();
+    if(!email){var p=window.prompt('Enter your email for the receipt:','');if(p&&p.indexOf('@')>-1){email=p.trim();}else{alert('An email address is required to complete checkout.');return Promise.reject('no_email');}}
+    var successBase=window.location.href.split('?')[0];
+    var body={email:email,name:customerName,items:cleanItems,locale:(document.documentElement.lang||navigator.language||'en')};
+    if(currency)body.currency=currency;
+    if(cartPhone)body.phone=cartPhone;
+    body.successUrl=successUrl||(successBase+'?cart=success&email='+encodeURIComponent(email)+'&session_id={CHECKOUT_SESSION_ID}');
+    body.cancelUrl=cancelUrl||(successBase+'?cart=cancelled');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/cart/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process checkout');throw new Error(d.error);}
+    });
+  };
+  try{Object.defineProperty(window,'__processCart',{value:__realCart,writable:false,configurable:false});}catch(e){window.__processCart=__realCart;}
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('cart')==='success'){
+      var sidC=urlParams.get('session_id');
+      if(sidC){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidC})}).catch(function(){});}catch(e){}}
+      if(document.getElementById('payment-success-overlay')||document.getElementById('donation-success-overlay')||document.getElementById('cart-success-overlay'))return;
+      var overlay=document.createElement('div');overlay.id='cart-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||'Thank you for your order.';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Order Confirmed!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-cart-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var cBtn=document.getElementById('lp-cart-success-btn');
+      if(cBtn){cBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head><body id="top">
+<header class="top"><div class="in"><a class="logo" href="https://paymegpt.com/p/hrVB7t"><img src="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png" alt="Chatbot Builder AI"><b>Chatbot Builder AI</b><span>Docs</span></a><input id="q" type="search" placeholder="Search these guides" aria-label="Search"></div></header>
+<section class="hero"><div class="in"><div class="crumb"><a href="https://paymegpt.com/p/hrVB7t">Docs</a> / Platform</div><h1>Chatbot Builder 101</h1><p>Start here. The core building blocks of Chatbot Builder AI: your account, flows, fields, tags, the inbox, AI agents and pipelines.</p></div></section>
+<div class="wrap"><aside><details id="nav" open><summary>On this page</summary>
+<h4>Getting started</h4>
+<a href="#sign-up">Sign Up and Log In</a><a href="#structure">The Dashboard Layout</a><a href="#supported-channels">Supported Channels</a><a href="#supported-integrations">Supported Integrations</a>
+<h4>Building</h4>
+<a href="#create-your-first-flow">Create Your First Flow</a><a href="#custom-fields">Custom Fields, System Fields and User Input</a><a href="#tags">Segment Your Audience with Tags</a><a href="#keywords">Keywords</a><a href="#get-data-from-json">Get Data from JSON</a><a href="#contact-forms">Smart Contact Forms with Custom Fields</a>
+<h4>AI</h4>
+<a href="#agents">AI Agents</a><a href="#welcome-message">Create a Welcome Message</a><a href="#default-flow">Default Agents and Default Flows</a><a href="#functions-default-message">Add Functions to a Custom Default Message</a>
+<h4>Inbox and team</h4>
+<a href="#inbox">The Inbox</a><a href="#live-chat">Live Chat: Bot and Human Handover</a><a href="#notify-admins">Notify Admins</a><a href="#working-hours">Working Hours</a><a href="#contacts">Import Contacts</a><a href="#pipelines">Pipelines (Kanban Boards)</a>
+<h4>Meta</h4>
+<a href="#handover">Set Up the Handover Protocol</a><a href="#sponsored-messages">Sponsored Messages Deprecation</a>
+<h4>More</h4><a href="https://paymegpt.com/p/hrVB7t">&larr; All docs</a><a href="https://paymegpt.com/p/UbCdL6e">Platform Guides</a>
+</details></aside><main>
+
+<article id="sign-up"><h2>Sign Up and Log In</h2><div class="meta">Updated 2024-03-19</div>
+<h3>Sign up</h3>
+<ol><li>Go to <a href="https://chatbotbuilder.ai" target="_blank">chatbotbuilder.ai</a> and click <strong>Get Started</strong>.</li>
+<li>Choose the platform you want to sign up with and enter the details it asks for.</li></ol>
+<div class="note">New to bot building? Signing up with <strong>Webchat</strong> is the easiest way to start. You can connect other channels later.</div>
+<h3>Log in</h3>
+<p>Go to the same page, choose the login method you signed up with, and continue.</p>
+</article>
+
+<article id="structure"><h2>The Dashboard Layout</h2><div class="meta">Updated 2024-03-19</div>
+<p>Every page in Chatbot Builder AI has the same header and a menu on the left.</p>
+<ul><li><strong>Account name (top left):</strong> switch to another account (bot), or add a new one.</li>
+<li><strong>Search bar (top middle):</strong> search anything in the app, including flows.</li>
+<li><strong>Question mark icon (top right):</strong> support, documentation and free templates.</li>
+<li><strong>Person icon (top right):</strong> your profile, where you edit your account details.</li>
+<li><strong>Left menu:</strong> Analytics, Inbox, Flows, Contacts, Keywords, Broadcasts, Tools, Settings and more.</li></ul>
+</article>
+
+<article id="supported-channels"><h2>Supported Channels</h2><div class="meta">Updated 2024-10-18</div>
+<p>Chatbot Builder AI connects to many messaging channels. Contacts from every channel go into one unified contact list, so you can manage all conversations in one place.</p>
+<table><tr><th>Channel</th><th>What it does</th></tr>
+<tr><td>SMS (Twilio)</td><td>Text customers worldwide through Twilio. Contacts are saved automatically for follow-up.</td></tr>
+<tr><td>Email</td><td>Automate email replies and newsletters, and store email contacts.</td></tr>
+<tr><td>Voice / phone</td><td>Phone bots through Twilio and AudioCodes for phone-based support.</td></tr>
+<tr><td>WhatsApp</td><td>Real-time messaging with contacts synced to your list.</td></tr>
+<tr><td>Facebook Messenger</td><td>Chat with customers on Messenger and store their details.</td></tr>
+<tr><td>Instagram</td><td>Automate Instagram Direct messages.</td></tr>
+<tr><td>Telegram</td><td>Instant messaging through a Telegram bot.</td></tr>
+<tr><td>Webchat</td><td>A chat widget on your own website.</td></tr></table>
+</article>
+
+<article id="supported-integrations"><h2>Supported Integrations</h2><div class="meta">Updated 2024-10-18</div>
+<p>Connect these tools to automate work, take payments, book appointments and add AI. Most are set up under <strong>Settings &gt; Integrations</strong>.</p>
+<table><tr><th>Integration</th><th>What it's for</th></tr>
+<tr><td>API access token</td><td>Connect to Zapier, Make, Pabbly Connect and your own systems.</td></tr>
+<tr><td>Facebook Conversion Tracking</td><td>Track ad performance and optimize campaigns.</td></tr>
+<tr><td>OpenAI</td><td>Natural, human-like AI conversations.</td></tr>
+<tr><td>Google Gemini</td><td>Google's AI models.</td></tr>
+<tr><td>Claude</td><td>Anthropic's AI models, strong at complex, contextual conversations.</td></tr>
+<tr><td>Google Sheets</td><td>Send and read data in spreadsheets in real time.</td></tr>
+<tr><td>Google Calendar</td><td>Book and manage appointments.</td></tr>
+<tr><td>Outlook Calendar</td><td>Sync bookings with Microsoft Outlook.</td></tr>
+<tr><td>Zapier</td><td>Connect with thousands of apps.</td></tr>
+<tr><td>Make (formerly Integromat)</td><td>Build complex multi-app automations.</td></tr>
+<tr><td>Pabbly Connect</td><td>Automate data between platforms.</td></tr>
+<tr><td>Google Dialogflow</td><td>Machine-learning intent detection (legacy).</td></tr>
+<tr><td>PayPal</td><td>Take payments inside the chat.</td></tr>
+<tr><td>Stripe</td><td>Secure payments and checkout.</td></tr>
+<tr><td>Razorpay</td><td>Payments for businesses in India.</td></tr>
+<tr><td>WooCommerce</td><td>Products, orders and transactions from your store.</td></tr>
+<tr><td>Constant Contact</td><td>Email marketing and contact lists.</td></tr>
+<tr><td>SendGrid</td><td>Transactional and bulk email.</td></tr>
+<tr><td>ElevenLabs</td><td>AI voice for voice bots.</td></tr>
+<tr><td>Google Speech to Text</td><td>Turn voice messages into text.</td></tr>
+<tr><td>Wit.ai</td><td>Natural language understanding.</td></tr></table>
+</article>
+
+<article id="create-your-first-flow"><h2>Create Your First Flow</h2><div class="meta">Updated 2023-11-16</div>
+<p>Flows are the conversations your bot runs. Everything starts in the <strong>Flows</strong> section of the left menu.</p>
+<h3>The Flows page</h3>
+<ul><li><strong>Tags, Custom Fields and Error Log</strong> links at the top open the full list and analytics for each.</li>
+<li><strong>Folders</strong> keep flows organized. Deleted flows go to <strong>Trash</strong>.</li>
+<li>The flow table shows each flow's name, status (published or not) and last modified date.</li></ul>
+<h3>Create a flow</h3>
+<ol><li>Go to <strong>Flows</strong> and click <strong>Add</strong>.</li>
+<li>Give the flow a name and click <strong>Continue</strong>. The flow editor opens with a <strong>Start</strong> step.</li>
+<li>Click <strong>+</strong> at the bottom of the editor, or double-click the canvas, to add steps such as <strong>Send Message</strong>, <strong>Actions</strong> or <strong>Condition</strong>.</li>
+<li>Connect steps by dragging from a step's <strong>Continue</strong> dot (or a button's dot) to the next step.</li>
+<li>Click <strong>Publish</strong> (top right) when you're done. Use the eye icon at the bottom of the editor to preview the flow.</li></ol>
+<h3>Manage flows</h3>
+<ul><li>The three-dot menu on each flow gives you <strong>Preview</strong>, <strong>Analytics</strong>, the <strong>flow link</strong>, <strong>Edit</strong> and <strong>Delete</strong>.</li>
+<li>To delete several flows at once, tick their checkboxes and click the trash icon below the table.</li></ul>
+<div class="note">A flow marked as unpublished (shown in yellow) is not visible to your subscribers. Always publish a flow before it goes live.</div>
+</article>
+
+<article id="custom-fields"><h2>Custom Fields, System Fields and User Input</h2><div class="meta">Updated 2025-11-27</div>
+<div class="video"><iframe src="https://www.youtube.com/embed/k64sNFyVyqI" title="Custom fields" loading="lazy" allowfullscreen></iframe></div>
+<p>Fields are your bot's memory. They store details about each contact so the bot can personalize every conversation and remember things across sessions. This is different from <code>{{chat_history}}</code>, which only covers recent messages.</p>
+<h3>The three kinds of fields</h3>
+<ul><li><strong>System fields</strong> are filled in automatically, such as first name, last name and email.</li>
+<li><strong>Account fields</strong> store settings for the bot itself, shared by every contact.</li>
+<li><strong>Custom User Fields (CUFs)</strong> store anything you choose to collect about each contact.</li></ul>
+<p>To use any field in a message, put its name in double curly braces, for example <code>{{first_name}}</code>. Typing the first <code>{</code> opens a dropdown in most places. If the dropdown doesn't appear, you can still type the field name by hand and it will work.</p>
+<h3>Custom field types</h3>
+<ul><li><strong>Text:</strong> words and short strings.</li>
+<li><strong>Number:</strong> numeric values.</li>
+<li><strong>Date</strong> and <strong>Date and Time</strong>.</li>
+<li><strong>True/False:</strong> yes-or-no values.</li>
+<li><strong>Long Text:</strong> fields normally hold up to 10,000 characters. Long Text account fields hold up to 16 million, which suits long content like AI prompts.</li></ul>
+<h3>Create a custom field</h3>
+<ol><li>Go to <strong>Flows</strong> and click <strong>Custom Fields</strong> at the top of the page.</li>
+<li>Click <strong>Add</strong>.</li>
+<li>Enter a <strong>Name</strong>, choose a <strong>Type</strong> and add a short <strong>Description</strong> of what it stores.</li>
+<li>Click <strong>Continue</strong> to save.</li></ol>
+<h3>Save user input to a field in a flow</h3>
+<ol><li>Open the flow and add a <strong>Get User Data</strong> element to a Send Message step.</li>
+<li>Click <strong>Edit</strong> on that element.</li>
+<li>Choose an existing custom field, or create a new one right there, to store the answer.</li>
+<li>Publish the flow. Each answer is saved to that field and shows on the contact's profile in the Inbox and Contacts pages.</li></ol>
+<p>Some system fields track live data, like <code>{{last_input}}</code> (the user's latest message). To keep that value for later, create a custom field and use the <strong>Set Custom Field</strong> action to copy it across.</p>
+<h3>Ideas for using fields</h3>
+<ul><li><strong>Personal greetings:</strong> "Hi {{first_name}}, welcome! How can we help today?"</li>
+<li><strong>Product recommendations:</strong> store fields like <code>{{favorite_category}}</code> or <code>{{recent_purchase}}</code> and suggest related products.</li>
+<li><strong>Confirm details:</strong> "We have your email as {{email}}, is that correct?"</li>
+<li><strong>Validation:</strong> check answers are in the right format, for example an email with an @ and a domain, or a date in MM/DD/YYYY within a sensible range.</li></ul>
+<h3>If a system field isn't in the dropdown</h3>
+<p>Some system fields don't appear in every dropdown, for example when sending data to Google Sheets. Create a custom field and use <strong>Set Custom Field</strong> to copy the system field's value into it, then use your custom field.</p>
+
+<h3>Field reference: contact and account</h3>
+<table><tr><th>Field</th><th>Description</th></tr>
+<tr><td>{{first_name}}</td><td>User's first name.</td></tr>
+<tr><td>{{last_name}}</td><td>User's last name.</td></tr>
+<tr><td>{{full_name}}</td><td>First and last name together.</td></tr>
+<tr><td>{{email}}</td><td>User's email address.</td></tr>
+<tr><td>{{phone}}</td><td>User's phone number.</td></tr>
+<tr><td>{{user_country}}</td><td>User's country.</td></tr>
+<tr><td>{{user_state}}</td><td>User's state or region.</td></tr>
+<tr><td>{{user_city}}</td><td>User's city.</td></tr>
+<tr><td>{{inbox_link}}</td><td>Link to this user's conversation in the Inbox, for agents and admins.</td></tr>
+<tr><td>{{gender}}</td><td>User's gender.</td></tr>
+<tr><td>{{locale}}</td><td>Full locale, for example en_US.</td></tr>
+<tr><td>{{locale2}}</td><td>Language only, for example en.</td></tr>
+<tr><td>{{username}}</td><td>User's Instagram username.</td></tr>
+<tr><td>{{profile_pic}}</td><td>URL of the user's profile picture.</td></tr>
+<tr><td>{{timezone}}</td><td>User's timezone.</td></tr>
+<tr><td>{{user_id}}</td><td>Unique user ID in Chatbot Builder AI, for tracking and API calls.</td></tr>
+<tr><td>{{subscribed_date}}</td><td>Date the user subscribed or was added.</td></tr>
+<tr><td>{{fb_chat_link}}</td><td>Direct link to the user's Messenger conversation.</td></tr>
+<tr><td>{{me}}</td><td>Link where users can view or delete their data (GDPR).</td></tr>
+<tr><td>{{webchat}}</td><td>Shareable webchat link for this user. Works with payloads.</td></tr>
+<tr><td>{{user_code}}</td><td>Unique code assigned to the user.</td></tr>
+<tr><td>{{last_btt_title}}</td><td>Title of the last button the user clicked.</td></tr>
+<tr><td>{{last_interaction}}</td><td>Time of the user's last interaction.</td></tr>
+<tr><td>{{last_order}}</td><td>Details of the user's last order.</td></tr>
+<tr><td>{{last_seen}}</td><td>Last time the user was seen.</td></tr>
+<tr><td>{{last_text_input}}</td><td>Last text message the user sent.</td></tr>
+<tr><td>{{last_input}}</td><td>Last input of any kind: text, image, video, audio or file.</td></tr>
+<tr><td>{{last_input_type}}</td><td>Type of the last input, for example text or image.</td></tr>
+<tr><td>{{consecutive_failed_reply}}</td><td>Number of failed bot replies in a row, for fallback handling.</td></tr>
+<tr><td>{{last_ref}}</td><td>Last entry point or referral link the user clicked.</td></tr>
+<tr><td>{{last_ad}}</td><td>ID of the last Facebook ad that brought the user in.</td></tr>
+<tr><td>{{user_channel}}</td><td>User's main channel, for example Messenger or Webchat.</td></tr>
+<tr><td>{{user_hash}}</td><td>Hashed user ID for secure tracking.</td></tr>
+<tr><td>{{user_tags}}</td><td>List of tags on the user.</td></tr>
+<tr><td>{{user_external_id}}</td><td>User's ID on the external platform, such as Messenger or Instagram.</td></tr>
+<tr><td>{{user_source}}</td><td>Where the user came from, for example an ad or a Facebook comment.</td></tr>
+<tr><td>{{assigned_admin_name}}</td><td>Name of the admin assigned to the user.</td></tr>
+<tr><td>{{assigned_admin_id}}</td><td>ID of the admin assigned to the user.</td></tr>
+<tr><td>{{assigned_admin_email}}</td><td>Email of the admin assigned to the user.</td></tr>
+<tr><td>{{admin_name}}</td><td>Admin who last sent a message or flow to the user from the Inbox.</td></tr>
+<tr><td>{{current_user_time}}</td><td>Current time in the user's timezone.</td></tr>
+<tr><td>{{chat_history}}</td><td>Last 50 messages between the user and the business.</td></tr>
+<tr><td>{{chat_history_large}}</td><td>Last 200 messages.</td></tr>
+<tr><td>{{chat_history_details}}</td><td>Last 50 messages with sender details.</td></tr>
+<tr><td>{{chat_history_details_large}}</td><td>Last 200 messages with sender details.</td></tr>
+<tr><td>{{last_points}}</td><td>Most recent questionnaire score. Copy it to its own field after each questionnaire.</td></tr>
+<tr><td>{{user_notes}}</td><td>All notes on the user's profile.</td></tr>
+<tr><td>{{last_user_note}}</td><td>Most recent note on the user's profile.</td></tr>
+<tr><td>{{last_call_recorded}}</td><td>Link to the latest call recording (Twilio only).</td></tr>
+<tr><td>{{last_step}}</td><td>ID of the last step run in a published flow.</td></tr>
+<tr><td>{{current_step}}</td><td>ID of the step the user is on now.</td></tr>
+<tr><td>{{last_input_failure}}</td><td>Why the last Get User Data failed: timeout, user_skipped or invalid_input_attempts.</td></tr>
+<tr><td>{{account_name}}</td><td>Name of the account (bot).</td></tr>
+<tr><td>{{account_id}}</td><td>Account ID.</td></tr>
+<tr><td>{{account_image}}</td><td>Account's profile image.</td></tr>
+<tr><td>{{api_key}}</td><td>Account's API key.</td></tr>
+<tr><td>{{webchat_parent_url}}</td><td>URL of the web page where the webchat is open.</td></tr>
+<tr><td>{{active_call_id}}</td><td>AudioCodes call ID.</td></tr></table>
+<h3>Instagram fields</h3>
+<table><tr><th>Field</th><th>Description</th></tr>
+<tr><td>{{ig_user_name}}</td><td>User's Instagram username.</td></tr>
+<tr><td>{{ig_followers}}</td><td>User's follower count.</td></tr>
+<tr><td>{{ig_verified}}</td><td>Whether the account is verified (true/false).</td></tr>
+<tr><td>{{ig_follow_business}}</td><td>Whether the user follows your business (true/false).</td></tr>
+<tr><td>{{ig_business_follow_user}}</td><td>Whether your business follows the user (true/false).</td></tr>
+<tr><td>{{last_story_id}}</td><td>ID of the last story the user replied to.</td></tr>
+<tr><td>{{last_fb_comment}}</td><td>Text of the user's latest comment (Instagram and Facebook).</td></tr>
+<tr><td>{{last_post_id}}</td><td>ID of the last post the user commented on.</td></tr>
+<tr><td>{{last_comment_id}}</td><td>ID of the user's latest comment.</td></tr></table>
+<h3>Facebook Messenger fields</h3>
+<table><tr><th>Field</th><th>Description</th></tr>
+<tr><td>{{last_fb_comment}}</td><td>Text of the user's latest Facebook comment.</td></tr>
+<tr><td>{{last_commented_post_text}}</td><td>Caption of the post the user commented on.</td></tr>
+<tr><td>{{last_post_id}}</td><td>ID of the last post the user commented on.</td></tr>
+<tr><td>{{last_comment_id}}</td><td>ID of the user's latest comment.</td></tr>
+<tr><td>{{page_user_name}}</td><td>User's Messenger username.</td></tr>
+<tr><td>{{total_new_tagged}}</td><td>Number of people tagged in the comment who aren't in your contacts yet (Facebook only).</td></tr>
+<tr><td>{{total_tagged}}</td><td>Number of people tagged in the comment (Facebook only).</td></tr></table>
+<h3>Location fields</h3>
+<table><tr><th>Field</th><th>Description</th></tr>
+<tr><td>{{last_latitude}}</td><td>User's last shared latitude.</td></tr>
+<tr><td>{{last_longitude}}</td><td>User's last shared longitude.</td></tr></table>
+<h3>Appointment fields</h3>
+<table><tr><th>Field</th><th>Description</th></tr>
+<tr><td>{{booking_date}}</td><td>Date of the appointment.</td></tr>
+<tr><td>{{booking_link}}</td><td>Link to the booking details.</td></tr>
+<tr><td>{{booking_id}}</td><td>Booking ID.</td></tr>
+<tr><td>{{booking_calendar}}</td><td>Calendar the booking is on.</td></tr></table>
+<h3>E-commerce fields</h3>
+<table><tr><th>Field</th><th>Description</th></tr>
+<tr><td>{{cart_checkout_link}}</td><td>Link to the user's checkout page.</td></tr>
+<tr><td>{{cart_products}}</td><td>List of products in the cart with quantities and prices.</td></tr>
+<tr><td>{{cart_last_item_name}}</td><td>Last item added to the cart.</td></tr>
+<tr><td>{{cart_last_item_quantity}}</td><td>Quantity of the last item added.</td></tr>
+<tr><td>{{cart_num_items}}</td><td>Number of items in the cart.</td></tr>
+<tr><td>{{cart_other_fees}}</td><td>Other fees on the cart.</td></tr>
+<tr><td>{{cart_shipping_cost}}</td><td>Cart shipping cost.</td></tr>
+<tr><td>{{cart_subtotal}}</td><td>Cart subtotal before taxes and fees.</td></tr>
+<tr><td>{{cart_total}}</td><td>Cart total including fees and taxes.</td></tr>
+<tr><td>{{shop_link}}</td><td>Link to your shop.</td></tr>
+<tr><td>{{money_symbol}}</td><td>Currency symbol, for example $ or €.</td></tr>
+<tr><td>{{order_id}}</td><td>Order ID.</td></tr>
+<tr><td>{{order_status}}</td><td>Order status, for example pending or shipped.</td></tr>
+<tr><td>{{order_products}}</td><td>Products in the order.</td></tr>
+<tr><td>{{order_name}}</td><td>Name of the person who ordered.</td></tr>
+<tr><td>{{order_email}}</td><td>Email on the order.</td></tr>
+<tr><td>{{order_phone}}</td><td>Phone on the order.</td></tr>
+<tr><td>{{order_payment_method}}</td><td>Payment method used.</td></tr>
+<tr><td>{{order_subtotal}}</td><td>Order subtotal.</td></tr>
+<tr><td>{{order_taxes}}</td><td>Taxes on the order.</td></tr>
+<tr><td>{{order_discount}}</td><td>Total discount.</td></tr>
+<tr><td>{{order_coupon_code}}</td><td>Coupon code used.</td></tr>
+<tr><td>{{order_coupon_discount}}</td><td>Discount from the coupon.</td></tr>
+<tr><td>{{order_total}}</td><td>Order total including everything.</td></tr>
+<tr><td>{{order_date_account_timezone}}</td><td>Order date in the account's timezone.</td></tr>
+<tr><td>{{order_date_timestamp}}</td><td>Exact timestamp of the order.</td></tr>
+<tr><td>{{order_date_utc}}</td><td>Order time in UTC.</td></tr>
+<tr><td>{{order_shipping}}</td><td>Full shipping information.</td></tr>
+<tr><td>{{order_shipping_type}}</td><td>Shipping type, for example standard or express.</td></tr>
+<tr><td>{{order_shipping_cost}}</td><td>Shipping cost.</td></tr>
+<tr><td>{{order_shipping_address1}}</td><td>Address line 1.</td></tr>
+<tr><td>{{order_shipping_address2}}</td><td>Address line 2.</td></tr>
+<tr><td>{{order_shipping_city}}</td><td>Shipping city.</td></tr>
+<tr><td>{{order_shipping_state}}</td><td>Shipping state.</td></tr>
+<tr><td>{{order_shipping_zip}}</td><td>Shipping zip code.</td></tr>
+<tr><td>{{order_shipping_country}}</td><td>Shipping country.</td></tr>
+<tr><td>{{product_name}}</td><td>Product name, with triggers like Product Ordered or Product added to cart.</td></tr>
+<tr><td>{{product_quantity}}</td><td>Product quantity, with the same triggers.</td></tr>
+<tr><td>{{product_id}}</td><td>Product ID, with those triggers and Product removed from cart.</td></tr></table>
+<h3>Pipeline fields</h3>
+<table><tr><th>Field</th><th>Description</th></tr>
+<tr><td>{{last_opportunity_id}}</td><td>ID of the last opportunity created or updated for the user.</td></tr></table>
+</article>
+
+<article id="tags"><h2>Segment Your Audience with Tags</h2><div class="meta">Updated 2025-03-07</div>
+<p>Tags group your contacts so you can target them, for example by campaign, product or interest. You can then send broadcasts or run flows for one group only.</p>
+<h3>Create a tag</h3>
+<ol><li>Go to <strong>Flows</strong> and click <strong>Tags</strong> at the top of the page.</li>
+<li>Click <strong>Add</strong>, type the tag name and click <strong>Continue</strong>.</li>
+<li>Optional: turn on <strong>Sync this tag with Facebook Page Manager</strong> so the tag also shows on contacts in your Facebook Page inbox.</li></ol>
+<div class="note">Tag sync only works after you accept Facebook's Page Contact Terms of Service. Review and accept them in your <a href="https://business.facebook.com/latest/inbox/all/" target="_blank">Meta Business inbox</a>.</div>
+<h3>Add tags manually</h3>
+<ul><li><strong>One contact:</strong> go to <strong>Contacts</strong>, click the contact's name, and add the tag in the tags field.</li>
+<li><strong>Several contacts:</strong> in <strong>Contacts</strong>, tick the checkboxes, click the menu icon (three horizontal lines) and choose <strong>Add Tag</strong>.</li></ul>
+<h3>Add tags automatically in a flow</h3>
+<ul><li><strong>With an action:</strong> click <strong>+</strong> (or double-click the canvas), add an <strong>Actions</strong> step, then choose <strong>Add Content &gt; Actions &gt; Add Tag</strong>. Everyone who reaches that step gets the tag.</li>
+<li><strong>With buttons:</strong> buttons and quick replies can add a tag when clicked, so you tag people based on what they choose.</li></ul>
+</article>
+
+<article id="keywords"><h2>Keywords (formerly Automated Responses)</h2><div class="meta">Updated 2025-07-30</div>
+<p>Keywords are short words or phrases that trigger an automatic reply, such as "hi", "price" or "thanks". The bot handles upper and lower case for you, and can understand messages even with small typos.</p>
+<ol><li>Go to <strong>AI Hub &gt; Keywords</strong>.</li>
+<li>Click <strong>Add</strong>.</li>
+<li>In <strong>User Message</strong>, enter the keyword you want to catch.</li>
+<li>Under <strong>Bot Response</strong>, choose the channel and set the reply: a message, or a flow to run.</li>
+<li>Click <strong>Add More</strong> to add other ways people might say the same thing.</li>
+<li>Click <strong>Save</strong>.</li></ol>
+<p>Keywords are also a quick way to test a flow: set a keyword like <code>test</code> that runs it.</p>
+</article>
+
+<article id="get-data-from-json"><h2>Get Data from JSON</h2><div class="meta">Updated 2024-05-30</div>
+<p>The <strong>Get Data from JSON</strong> action pulls data from an external JSON source, such as your inventory API, and uses it in the conversation.</p>
+<h3>Set it up</h3>
+<ol><li>In a flow, add an Actions step and choose <strong>Get Data from JSON</strong>.</li>
+<li>Enter the JSON source URL, for example your product API endpoint.</li>
+<li>Set the JSON path for each value you need, and map each one to a custom field.</li>
+<li>Connect what happens on <strong>success</strong> (show the data) and on <strong>failure</strong> (a fallback message).</li>
+<li>Use the custom fields in your messages, for example <code>{{product_price}}</code>.</li></ol>
+<h3>Example: live product availability</h3>
+<p>A customer asks, "Is the XYZ smartwatch available?" The bot fetches the latest stock data and replies, "The XYZ smartwatch is in stock for $199. Would you like to add it to your cart?"</p>
+</article>
+
+<article id="contact-forms"><h2>Smart Contact Forms with Custom Fields</h2><div class="meta">Updated 2025-09-22</div>
+<p>Put a simple form on your website that opens your chatbot and saves the visitor's details to their profile. The bot can greet them by name and branch on what they entered.</p>
+<h3>How it works</h3>
+<p>Every webchat link looks like this:</p>
+<pre>https://app.chatgptbuilder.io/webchat/?p=YOUR_ACCOUNT_ID&amp;ref=FLOW_ID</pre>
+<ul><li><code>p</code> is your account ID.</li><li><code>ref</code> is the flow or entry point to start when the chat opens.</li>
+<li>Add an <code>scf</code> parameter to set fields automatically. It's a URL-encoded JSON list:</li></ul>
+<pre>[
+  {"id":"email","value":"john@example.com"},
+  {"id":"full_name","value":"John Smith"},
+  {"id":"phone","value":"+15551234567"},
+  {"id":"413712","value":"$100k"}
+]</pre>
+<p>System fields like <code>email</code>, <code>full_name</code> and <code>phone</code> use their names. Custom fields use their ID: go to <strong>Flows &gt; Custom Fields</strong>, open the field's three-dot menu and choose <strong>Get ID</strong>.</p>
+<h3>Example form</h3>
+<p>Paste this where you want the form on your site, then replace the account ID, flow ID and custom field ID with your own.</p>
+<pre>&lt;form id="chatForm"&gt;
+  &lt;label&gt;Full Name&lt;/label&gt;&lt;input id="fullName" type="text" required&gt;
+  &lt;label&gt;Email&lt;/label&gt;&lt;input id="email" type="email" required&gt;
+  &lt;label&gt;Phone&lt;/label&gt;&lt;input id="phone" type="tel" required&gt;
+  &lt;label&gt;Salary Range&lt;/label&gt;
+  &lt;select id="salary" required&gt;
+    &lt;option value=""&gt;Select range&lt;/option&gt;
+    &lt;option&gt;$50k&lt;/option&gt;&lt;option&gt;$75k&lt;/option&gt;&lt;option&gt;$100k&lt;/option&gt;
+    &lt;option&gt;$150k&lt;/option&gt;&lt;option&gt;$200k+&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;button type="submit"&gt;Open Chat&lt;/button&gt;
+&lt;/form&gt;
+&lt;script&gt;
+  const ACCOUNT_ID = "1842672";     // your account ID
+  const REF_ID = "1725999210020";   // your flow ID
+  const SALARY_CUF_ID = "413712";   // your custom field ID
+  const BASE_URL = "https://app.chatgptbuilder.io/webchat/";
+  function buildScf(fullName, email, phone, salary) {
+    const parts = [];
+    if (email) parts.push({id: "email", value: email});
+    if (fullName) {
+      const [first, ...rest] = fullName.split(" ");
+      if (first) parts.push({id: "first_name", value: first});
+      if (rest.length) parts.push({id: "last_name", value: rest.join(" ")});
+      parts.push({id: "full_name", value: fullName});
+    }
+    if (phone) parts.push({id: "phone", value: phone});
+    if (salary) parts.push({id: SALARY_CUF_ID, value: salary});
+    return encodeURIComponent(JSON.stringify(parts));
+  }
+  document.getElementById("chatForm").addEventListener("submit", (e) =&gt; {
+    e.preventDefault();
+    const v = id =&gt; document.getElementById(id).value.trim();
+    const scf = buildScf(v("fullName"), v("email"), v("phone"), v("salary"));
+    window.location.href = `${BASE_URL}?p=${ACCOUNT_ID}&amp;ref=${REF_ID}&amp;scf=${scf}`;
+  });
+&lt;/script&gt;</pre>
+<p>When someone submits the form, they land in your chatbot with their details already saved to their profile.</p>
+</article>
+
+<article id="agents"><h2>AI Agents</h2><div class="meta">Updated 2026-05-12</div>
+<p>An Agent is a set of instructions that guides the AI so replies stay accurate and on brand. You can use agents as your bot's default responder or inside any flow.</p>
+<h3>Create an agent</h3>
+<ol><li>Go to <strong>AI Hub &gt; AI Agents</strong> and click <strong>Add New</strong>. Existing agents are listed here, where you can also edit them.</li>
+<li>Write the agent's instructions in the <strong>Prompt</strong> field: who it is, what it should do, and what to avoid.</li>
+<li>Optional: add example user and bot messages. These are sent with every request, giving the agent a consistent context.</li>
+<li>Optional: attach files and functions under <strong>AI Tools</strong> (see below).</li>
+<li>Save the agent.</li></ol>
+<p>To make an agent your bot's default responder, click the three dots next to it and choose <strong>Set as default agent</strong>.</p>
+<h3>Give the agent files and functions</h3>
+<ul><li><strong>Files:</strong> upload documents under <strong>AI Hub &gt; AI Tools &gt; Files</strong> so the agent can answer from them.</li>
+<li><strong>Functions:</strong> add functions under <strong>AI Hub &gt; AI Tools &gt; Functions</strong> so the agent can fetch data, run tasks or calculate values during the chat.</li>
+<li>Then select the files and functions inside the agent's settings.</li></ul>
+<h3>Use an agent in a flow</h3>
+<p>In the flow builder, add an Actions step with the AI action and pick your agent. You can choose which AI model it uses.</p>
+<h3>AI Assistant vs. AI Agent</h3>
+<p>An Assistant mainly answers questions from uploaded files. An Agent is action-oriented: it follows your instructions to carry out tasks and workflows.</p>
+<div class="note">OpenAI has announced that Assistants will be discontinued (around the end of 2025). Use Agents instead. They support file uploads too, so they cover everything Assistants did.</div>
+</article>
+
+<article id="welcome-message"><h2>Create a Welcome Message for Your AI Chatbot</h2><div class="meta">Updated 2024-12-18</div>
+<div class="video"><iframe src="https://www.youtube.com/embed/oUzn_SvSusQ" title="Welcome message" loading="lazy" allowfullscreen></iframe></div>
+<p>A welcome message is the first thing people see. You can use a simple fixed greeting, or have AI write one.</p>
+<h3>Option 1: a fixed greeting</h3>
+<ol><li>Go to <strong>Flows</strong>, click <strong>Add</strong>, name the flow (for example "Welcome Message") and click <strong>Continue</strong>.</li>
+<li>Click <strong>+</strong> (or double-click the canvas) and add a <strong>Send Message</strong> step.</li>
+<li>Type your greeting, for example: "Hey! Thanks for checking out my chatbot. How can I help you?"</li>
+<li>Click <strong>Publish</strong>, then preview the bot.</li></ol>
+<h3>Option 2: an AI-generated greeting</h3>
+<ol><li>Add a new step at the start of the flow and rename it, for example "Generate Welcome Text".</li>
+<li>In it, click <strong>Add Content &gt; Actions &gt; OpenAI</strong> and choose <strong>Generate Text</strong>.</li>
+<li>Write the instructions, for example: "Greet the user and say how you can help with Ryan's restaurant today."</li>
+<li>Click <strong>Add New Custom Field</strong> and create a field such as <code>welcome_message_text</code> to store the result.</li>
+<li>Don't use the user's last input here, since they haven't said anything yet. Turn off options like "Connect user to human" for this step.</li>
+<li>Drag the <strong>Continue</strong> arrow to a <strong>Send Message</strong> step, and set its text to <code>{{welcome_message_text}}</code>.</li>
+<li>Publish and preview. You'll see a greeting like "Hey! Welcome to Ryan's restaurant. How can I help you today?"</li></ol>
+<p>If the greeting is too long, add to the instructions, for example "Respond in one simple sentence," then publish and preview again.</p>
+</article>
+
+<article id="default-flow"><h2>Default Agents and Default Flows</h2><div class="meta">Updated 2024-12-18</div>
+<div class="video"><iframe src="https://www.youtube.com/embed/NcXQmJK1qsE" title="Default agents and default flows" loading="lazy" allowfullscreen></iframe></div>
+<p>When someone says something that no flow or keyword handles, your bot falls back to its default responder. You can use a Default Agent, a Default Assistant, or your own Default Flow.</p>
+<h3>Which one to use</h3>
+<table><tr><th>Option</th><th>Best for</th></tr>
+<tr><td>Default Agent</td><td>Fast replies from your instructions only. Good for general questions.</td></tr>
+<tr><td>Default Assistant</td><td>Answers drawn from uploaded files such as menus, FAQs or product sheets.</td></tr>
+<tr><td>Default Flow</td><td>Full control, including media, buttons and mixing AI with your own logic.</td></tr></table>
+<h3>Check your Default Agent</h3>
+<ol><li>Go to <strong>Settings &gt; Integrations &gt; OpenAI</strong> and make sure the Default Agent is on.</li>
+<li>Optional: add instructions, for example "You're the helpful assistant for Ryan's restaurant. Encourage reservations. We're open 24 hours, six days a week, closed Sundays."</li>
+<li>Preview your bot and ask questions like "Who are you?" or "Do you serve pizza?" to check the replies.</li></ol>
+<h3>Build a Default Flow</h3>
+<ol><li>Go to <strong>Flows</strong>, click <strong>Add</strong>, name it "Default Flow" and click <strong>Continue</strong>.</li>
+<li>In the first step, click <strong>Add Content &gt; Actions &gt; OpenAI</strong> and add the OpenAI element.</li>
+<li>Write the instructions, for example: "You're a helpful assistant for Ryan's restaurant on Hilton Head Island. We're open 24 hours, six days a week, closed Sundays. We only serve seafood: no pizza, burgers or other cuisines."</li>
+<li>Leave <strong>Use last input</strong> on, so the AI answers the user's latest message.</li>
+<li>Click <strong>Add New Custom Field</strong>, name it <code>default_reply</code> and click <strong>Continue</strong>.</li>
+<li>Drag the <strong>Continue</strong> arrow to a new <strong>Send Message</strong> step and set its text to <code>{{default_reply}}</code>.</li>
+<li>Rename the steps so they're easy to follow, for example "Generate Reply" and "Send Text Reply", then click <strong>Publish</strong>.</li></ol>
+<h3>Turn it on</h3>
+<ol><li>Go to <strong>Settings &gt; General</strong> and pick your flow in the <strong>Default Flow</strong> dropdown.</li>
+<li>Go to <strong>Settings &gt; Integrations &gt; OpenAI</strong>, turn off the <strong>Default Agent</strong>, and click <strong>Save</strong>.</li>
+<li>Preview the bot and test it, for example "Do you serve pizza?" should get "Sorry, we only serve seafood."</li></ol>
+<h3>Use an agent for on-brand replies</h3>
+<ol><li>Create an agent (see <a href="#agents">AI Agents</a>), for example "Ryan's Restaurant Agent".</li>
+<li>Add detailed instructions and examples, for example: "Stay on brand with a funny tone when guests ask for food other than seafood." User: "Do you have pepperoni pizza?" Agent: "No pizza ever! We only serve fresh seafood here, my friend."</li>
+<li>In your Default Flow, open the Generate Reply step and select the agent instead of typing instructions.</li>
+<li>Publish and test with off-menu requests like "Can I get 12 hamburgers?"</li></ol>
+<p>You can also combine approaches: agents for quick answers, uploaded files for detailed ones, and regular flow logic for tasks like booking a table.</p>
+</article>
+
+<article id="functions-default-message"><h2>Add Functions to a Custom Default Message</h2><div class="meta">Updated 2024-11-04</div>
+<p>Use this when your default reply is a custom flow rather than the Default Agent, and you want the AI in it to trigger functions.</p>
+<ol><li>Go to <strong>Flows</strong> and open the flow you use as your default message, for example "AI default message".</li>
+<li>Find the step where the AI runs (the OpenAI or other AI action) and open it.</li>
+<li>Look at the functions list. Functions in <strong>blue</strong> are already active; functions in <strong>gray</strong> are not.</li>
+<li>Click a gray function to add it.</li>
+<li>In the AI instructions, explain when and how to use the function, and what information to collect first.</li>
+<li>Publish the flow.</li></ol>
+<div class="note">If a function doesn't fire as expected, the prompt is almost always the cause. Spell out exactly what the AI should collect and when it should trigger the function.</div>
+</article>
+
+<article id="inbox"><h2>The Inbox</h2><div class="meta">Updated 2025-11-13</div>
+<p>The Inbox is where you read and answer every conversation. Here's what each part does.</p>
+<h3>Left side: conversation list</h3>
+<ul><li><strong>Menu icon (top left):</strong> back to your dashboard.</li>
+<li><strong>Bot name:</strong> switch to another bot with the dropdown.</li>
+<li><strong>Conversation filter:</strong> show all conversations, only those handled by the bot, or only those assigned to humans.</li>
+<li><strong>Search and filters:</strong> search by word or username, add a contact, or filter by channel, assignment, status or conditions.</li>
+<li><strong>Enable Notifications:</strong> get browser alerts for new messages. You also need to allow notifications in your browser.</li></ul>
+<h3>Middle: the conversation</h3>
+<ul><li><strong>Header:</strong> the contact's name and <strong>Assign Conversation</strong>, to assign or unassign an admin. Automatic assignments show here too.</li>
+<li><strong>Bot status bar:</strong> shows whether the bot is active. Click it to hand the conversation to a human or back to the bot.</li>
+<li><strong>Three-dot menu:</strong> mark for follow-up, mark as unread, archive, block, or delete the contact.</li>
+<li><strong>Message box tools:</strong> send a flow, schedule a message, add an emoji or a saved reply; <strong>AI Reply Suggestion</strong> drafts an answer based on your default agent's business information; the microphone sends a voice note; the paper clip attaches files.</li></ul>
+<h3>Right side: contact details</h3>
+<ul><li><strong>Contact info:</strong> system fields and custom fields collected for this person.</li>
+<li><strong>Pipelines:</strong> which pipeline stage the contact is in, with <strong>Add New</strong> to create an opportunity. Appears once you have pipelines.</li>
+<li><strong>Notes:</strong> internal notes for your team. The contact never sees them.</li>
+<li><strong>Media and files</strong> the contact has shared.</li>
+<li><strong>Tags:</strong> tags on the contact. Click the arrow to add one.</li>
+<li><strong>Subscribed drip campaigns:</strong> subscribe or unsubscribe the contact.</li>
+<li><strong>Error log</strong> for this contact.</li>
+<li><strong>Flows or steps executed:</strong> the contact's path through your bot.</li>
+<li><strong>View executed actions:</strong> every action the bot ran, including fields set, functions called and tags added.</li></ul>
+</article>
+
+<article id="live-chat"><h2>Live Chat: Hand Conversations Between Bot and Human</h2><div class="meta">Updated 2024-03-19</div>
+<p>Hand a conversation to a person when it needs a human touch. While a human has it, the bot is paused for that contact. Hand it back to the bot when you're done.</p>
+<h3>From the Inbox</h3>
+<p>Open the conversation and click the status bar above the messages (it reads "The bot is active") to transfer the conversation to a human. Click it again to hand it back to the bot.</p>
+<h3>From Contacts (one or many people)</h3>
+<ol><li>Go to <strong>Contacts</strong> and tick the checkbox next to each contact.</li>
+<li>Click the menu icon (three horizontal lines) and choose <strong>Transfer conversation to human</strong> or <strong>Transfer conversation to bot</strong>.</li></ol>
+<h3>Automatically in a flow</h3>
+<ol><li>Add an <strong>Actions</strong> step.</li>
+<li>Choose <strong>Inbox &gt; Transfer Conversation to Human</strong> (or <strong>Transfer Conversation to bot</strong>).</li>
+<li>Connect it to where it should happen, for example a "Talk to human" button, then publish.</li></ol>
+</article>
+
+<article id="notify-admins"><h2>Notify Admins</h2><div class="meta">Updated 2025-05-02</div>
+<p>Alert your team when a conversation needs attention, for example after a delay, on an order update, when a purchase is confirmed, or when your AI decides a person should step in.</p>
+<h3>Set each admin's notifications</h3>
+<ol><li>Go to <strong>Settings &gt; Admins &gt; Manage</strong>.</li>
+<li>Click the three dots next to the admin and choose <strong>Edit</strong>.</li>
+<li>Open <strong>Notifications</strong>, choose which notification types they get and the channels to receive them on, and save.</li></ol>
+<h3>Send an alert from a flow</h3>
+<ol><li>Open the flow and add <strong>Add Content &gt; Actions &gt; Notify Admins</strong>.</li>
+<li>Give it a name, select the admins to notify, and describe what the alert is about.</li>
+<li>Connect it to the right point in your flow and publish.</li></ol>
+<h3>Alert admins by SMS</h3>
+<ol><li>In a flow, add <strong>Add Content &gt; Actions &gt; SMS &gt; Send SMS to Admins</strong>.</li>
+<li>Enter the admin's phone number and write the message.</li>
+<li>Connect it and publish.</li></ol>
+</article>
+
+<article id="working-hours"><h2>Working Hours</h2><div class="meta">Updated 2025-11-04</div>
+<p>Save each team member's work schedule, then use it in flows to route conversations, assign work and check performance against scheduled hours.</p>
+<h3>Set up a schedule</h3>
+<ol><li>Go to <strong>Settings &gt; Admins &gt; Working Hours &gt; Manage</strong>.</li>
+<li>Click <strong>Add</strong>, enter the person's name and confirm.</li>
+<li>Select that name in the list.</li>
+<li>For each working day, set the hours, for example 9:00 to 17:00, and save.</li></ol>
+<h3>Use it in a flow</h3>
+<ol><li>Add a <strong>Condition</strong> step and click <strong>+ Condition</strong>.</li>
+<li>Under <strong>Date &amp; Time</strong>, choose <strong>Is within working hours</strong>.</li>
+<li>Pick the schedule (for example "Employee 1") and click <strong>Save</strong>.</li>
+<li>Connect the green path (inside working hours), for example to assign the chat to that person, and the red path (outside working hours), for example to an after-hours message.</li></ol>
+<h3>What it helps with</h3>
+<ul><li>Route chats only to people who are working.</li>
+<li>Compare results against scheduled time and spot overloaded team members.</li>
+<li>Assign projects and plan coverage based on who is available when.</li></ul>
+</article>
+
+<article id="contacts"><h2>Import Contacts</h2><div class="meta">Updated 2024-11-04</div>
+<p>Bring contacts into Chatbot Builder AI from WhatsApp, SMS, other channels or other chatbot platforms.</p>
+<ol><li>Go to <strong>Contacts</strong> and click <strong>Action &gt; Import Contacts</strong>.</li>
+<li>Choose the source.
+<ul><li><strong>ManyChat:</strong> select ManyChat.</li>
+<li><strong>Another Messenger bot platform:</strong> select "Other messenger bot platform" and upload the contacts' PSIDs.</li>
+<li><strong>A channel:</strong> choose WhatsApp, SMS, Messenger, Telegram or Instagram.</li></ul></li>
+<li>Upload a <strong>.csv</strong> or <strong>.xlsx</strong> file with one contact per row and a header row.</li>
+<li>Optional: click <strong>More Options</strong> to set a custom field or add tags to everyone you import.</li>
+<li>Start the import.</li></ol>
+<h3>Required columns</h3>
+<table><tr><th>Channel</th><th>Required</th></tr>
+<tr><td>SMS</td><td>Phone number with country code</td></tr>
+<tr><td>WhatsApp</td><td>Phone number with country code</td></tr>
+<tr><td>Messenger, Telegram, Instagram</td><td>Contact ID (PSID), full name and email</td></tr></table>
+<p>Example file for SMS: columns <code>Phone Number</code>, <code>Last name</code>, <code>First name</code>.</p>
+</article>
+
+<article id="pipelines"><h2>Pipelines (Kanban Boards)</h2><div class="meta">Updated 2025-11-07</div>
+<p>Pipelines are visual boards for tracking sales opportunities, support tickets or any workflow. Each card is a contact's opportunity, and you move it through stages.</p>
+<h3>Create a pipeline</h3>
+<ol><li>Go to <strong>Kanban Boards</strong> in the left menu and click <strong>Add</strong>.</li>
+<li>Pick a type: <strong>Opportunities Center</strong> (sales), <strong>Support Center</strong> (tickets) or <strong>Custom Board</strong> (anything).</li>
+<li>Your board opens with one stage. Click <strong>Add Stage</strong> to add columns.</li></ol>
+<h3>Add an opportunity</h3>
+<ol><li>Click <strong>Add New</strong> under a stage.</li>
+<li>Search for an existing contact, or click <strong>Add New</strong> to create one with name, phone and email.</li>
+<li>Fill in the <strong>name</strong>, <strong>value</strong> (USD) and <strong>description</strong>.</li>
+<li>Optional: add attachments, assign admins, and set priority (Low, Medium, High), status (Open, In Progress, Closed) and stage.</li></ol>
+<p>From the Inbox: open the contact, find <strong>Pipelines</strong> in the right sidebar, and click <strong>Add New</strong>.</p>
+<h3>Work with cards</h3>
+<ul><li>Drag cards between stages to update progress. Drag stages to reorder them.</li>
+<li>Use <strong>Filter</strong> (by admin, status or priority) and <strong>Sort</strong> (by priority, update date or creation date).</li>
+<li>Click the comment icon on a card to see details, edit the description, upload files and add comments.</li>
+<li>Use a card's three dots to <strong>Move to Inbox</strong> or <strong>Delete</strong> it.</li></ul>
+<h3>Automate pipelines</h3>
+<p><strong>Triggers:</strong> new opportunity created; moved to stage; value changed; status changed; priority changed.</p>
+<p><strong>Actions</strong> (also available in the flow builder): add contact to pipeline; move to a stage; change value; assign to admins; change status; change priority; remove from pipeline.</p>
+<h3>Customize</h3>
+<ul><li><strong>Pipelines:</strong> from the pipelines list, use the three dots to rename, duplicate or delete a pipeline.</li>
+<li><strong>Stages:</strong> use a stage's three dots to rename it, or open <strong>Settings</strong> to set its background and text colors. Use contrasting colors, for example red for urgent, yellow for in progress, green for done.</li>
+<li><strong>Stage descriptions:</strong> add a description that shows when someone hovers over the stage name, so everyone knows when to move a card forward.</li>
+<li><strong>Board settings:</strong> click <strong>Settings</strong> at the top to limit open tickets per contact, show or hide priority and value, choose what appears on cards, and set admin permissions.</li></ul>
+</article>
+
+<article id="handover"><h2>Set Up the Handover Protocol (Messenger and Instagram)</h2><div class="meta">Updated 2024-04-12</div>
+<p>Meta's handover protocol decides which app controls conversations on your Facebook Page. Set Chatbot Builder AI as the controlling app, or conversations can break or stop responding. Do this for both Messenger and Instagram.</p>
+<p><strong>You need:</strong> access to your Facebook Page with admin rights.</p>
+<p>Video walkthrough: <a href="https://www.loom.com/share/d805998df78545fb85aa786a2381117a" target="_blank">Setting up the handover protocol</a>.</p>
+<ol><li>Log in to Facebook and switch to your <strong>Page</strong> (not your personal profile).</li>
+<li>Open <strong>Settings</strong> from the left menu.</li>
+<li>Find <strong>Page Setup</strong>, then click <strong>View</strong> next to <strong>Advanced Messaging</strong>.</li>
+<li>In the handover protocol settings, click <strong>Configure</strong> (if empty), select <strong>Chatbot Builder</strong> as the app, and save.</li>
+<li>For Instagram, repeat the same steps on the Instagram setting.</li></ol>
+<h3>FAQ</h3>
+<ul><li><strong>Why does this matter?</strong> It lets conversations move smoothly between the bot and live agents. Wrong settings can cause missed or broken conversations.</li>
+<li><strong>Do I need to code?</strong> No. It's a settings change in Meta.</li>
+<li><strong>Can I change it later?</strong> Yes, in the same settings.</li>
+<li><strong>Does it cost anything?</strong> No, it's part of Meta's messaging features.</li></ul>
+</article>
+
+<article id="sponsored-messages"><h2>Sponsored Messages Deprecation Notice</h2><div class="meta">Updated 2024-12-25</div>
+<p>Meta removed the Sponsored Messages ad type from the Marketing API and Ads Manager in May 2024, and support ended in August 2024. Use Meta's <strong>Marketing Messages</strong> and our drip campaigns instead.</p>
+<h3>What to do instead</h3>
+<ol><li>Collect each user's name, email and phone number in your chats, so you can reach them on other channels.</li>
+<li>Ask users to opt in to Marketing Messages, and tell them what they'll get.</li>
+<li>Use drip campaigns to automate follow-ups.</li>
+<li>Send personalized Marketing Messages to people who opted in.</li></ol>
+<h3>About Marketing Messages</h3>
+<p>Marketing Messages let your Facebook Page message people who gave permission, even outside the standard messaging window. The feature is currently free; Meta plans to add charges later, with advance notice.</p>
+<h3>Rules and limits</h3>
+<ul><li>Follow Meta's Developer Policies.</li>
+<li>Ask for opt-in only inside the standard messaging window. Opting in doesn't reopen the window.</li>
+<li>Send at most one opt-in request per week with the same title to a person, including the default "Updates and promotions". Don't send duplicate requests.</li>
+<li>Don't spam. Too much negative feedback can get your messaging restricted.</li>
+<li>You can see who opted in, but not pending requests. If someone opts out, messages to them fail with an error. Users can block, mute or report you.</li>
+<li>After opting in, you can message people at the frequency they chose: daily, weekly or monthly.</li></ul>
+<h3>Best practices</h3>
+<ul><li>Say clearly in each opt-in request what messages people will get, such as order updates, recommendations or offers.</li>
+<li>Keep messages relevant and useful, and review them regularly.</li></ul>
+<h3>Ways to get opt-ins</h3>
+<ul><li>Click-to-Messenger ads.</li><li>m.me links on your website, emails and social posts.</li><li>Private replies to comments or visitor posts on your Page.</li><li>QR codes (using m.me links).</li></ul>
+</article>
+
+<p id="empty" class="hidden">No guides match your search.</p></main></div>
+<footer>Chatbot Builder AI Docs &middot; <a href="https://paymegpt.com/p/hrVB7t">All docs</a> &middot; <a href="https://chatbotbuilder.ai">chatbotbuilder.ai</a></footer>
+<script>
+var q=document.getElementById('q'),A=[].slice.call(document.querySelectorAll('main article')),E=document.getElementById('empty');
+q.oninput=function(){var v=q.value.trim().toLowerCase(),n=0;A.forEach(function(a){var h=!v||a.textContent.toLowerCase().indexOf(v)>-1;a.classList.toggle('hidden',!h);if(h)n++});E.classList.toggle('hidden',n>0)};
+if(innerWidth<=900)document.getElementById('nav').removeAttribute('open');
+</script></body></html>
