@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<!-- BASE:START (managed by Coding Agent — do not edit) -->
+<base href="/chatbotbuilder-docs/openai/">
+<!-- BASE:END -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="icon" href="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png">
+
+<!-- SEO Meta Tags -->
+<title>OpenAI | Chatbot Builder AI Docs</title>
+<meta name="description" content="Use OpenAI in Chatbot Builder AI: API key, business prompt, Default Agent, Functions, AI appointment booking, Assistants, speech to text and success/failed conditions." />
+<meta property="og:title" content="OpenAI | Chatbot Builder AI Docs" />
+<meta property="og:description" content="Use OpenAI in Chatbot Builder AI: API key, business prompt, Default Agent, Functions, AI appointment booking, Assistants, speech to text and success/failed conditions." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="OpenAI | Chatbot Builder AI Docs" />
+<meta name="twitter:description" content="Use OpenAI in Chatbot Builder AI: API key, business prompt, Default Agent, Functions, AI appointment booking, Assistants, speech to text and success/failed conditions." />
+<!-- End SEO Meta Tags -->
+<script data-lp-token-hydrate>
+(function(){try{
+  var slug="lp-mxibqnqe-ljczh";
+  var SITEK="";
+  var SK='lp_access_'+slug;
+  var map={access_token:'lp_pw_',allowlist_access_token:'lp_al_',pin_access_token:'lp_pin_',paywall_access_token:'lp_paid_'};
+  function siteTok(){try{return SITEK?localStorage.getItem(SITEK):null;}catch(e){return null;}}
+  var u=new URL(location.href);var found=null;var changed=false;
+  var PINP=true;
+  if(!PINP){try{localStorage.removeItem('lp_pin_'+slug);if(SITEK)localStorage.removeItem(SITEK);}catch(e){}}
+  Object.keys(map).forEach(function(p){var v=u.searchParams.get(p);if(v){found=v;try{if(PINP||p!=='pin_access_token'){localStorage.setItem(map[p]+slug,v);if(SITEK&&p==='pin_access_token')localStorage.setItem(SITEK,v);}}catch(e){}if(p==='pin_access_token'){try{sessionStorage.setItem('lp_fresh_'+slug,'1');}catch(e){}}u.searchParams.delete(p);changed=true;}});
+  if(found){try{sessionStorage.setItem(SK,found);}catch(e){}}
+  else{try{if(!sessionStorage.getItem(SK)){var t=localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();if(t)sessionStorage.setItem(SK,t);}}catch(e){}}
+  if(changed){try{history.replaceState(null,'',u.toString());}catch(e){}}
+  function getTok(){try{return sessionStorage.getItem(SK)||localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();}catch(e){return null;}}
+  function needsToken(url,method){if(!url)return false;var s=String(url);var m=(method||'GET').toUpperCase();var isSheetWrite=(m==='POST'||m==='PATCH'||m==='PUT'||m==='DELETE')&&/\/sheet-rows(\/|$|\?)/.test(s);var isSheetRead=/\/sheet-data(\/|$|\?)/.test(s);var isLlm=/\/api\/landing-pages\/public\/[^/]+\/(llm|llm-config)(\/|$|\?)/.test(s);return isSheetWrite||isSheetRead||isLlm;}
+  if(window.fetch){var _f=window.fetch;window.fetch=function(input,init){try{var url=typeof input==='string'?input:(input&&input.url)||'';var method=(init&&init.method)||(input&&input.method)||'GET';if(needsToken(url,method)){var tok=getTok();if(tok){init=init||{};var h=new Headers(init.headers||(typeof input!=='string'?input.headers:undefined)||{});if(!h.has('X-Landing-Page-Token'))h.set('X-Landing-Page-Token',tok);init.headers=h;}}}catch(e){}return _f.call(this,input,init);};}
+  if(window.XMLHttpRequest){var _o=XMLHttpRequest.prototype.open;var _s=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(m,u){this.__lpM=m;this.__lpU=u;return _o.apply(this,arguments);};XMLHttpRequest.prototype.send=function(){try{if(needsToken(this.__lpU,this.__lpM)){var tok=getTok();if(tok)this.setRequestHeader('X-Landing-Page-Token',tok);}}catch(e){}return _s.apply(this,arguments);};}
+}catch(e){}})();
+</script>
+
+<script data-field-replace>
+(function(){
+  var params=new URLSearchParams(window.location.search);
+  var fields={};
+  var paramMap={
+    'first_name':'firstName','last_name':'lastName','full_name':'fullName',
+    'email':'email','phone':'phone','company':'company',
+    'city':'city','state':'state','country':'country'
+  };
+  var skipTags={'SCRIPT':1,'STYLE':1,'NOSCRIPT':1,'TEXTAREA':1,'CODE':1,'PRE':1};
+  var hasUrlFields=false;
+  for(var p in paramMap){
+    var v=params.get(p);
+    if(v){fields[paramMap[p]]=v;hasUrlFields=true;}
+  }
+  var contactId=params.get('contact_id');
+  function esc(s){
+    if(!s)return s;
+    var d=document.createElement('div');
+    d.appendChild(document.createTextNode(s));
+    return d.innerHTML;
+  }
+  function doReplace(data){
+    var r={};
+    r['{{full_name}}']=esc(((data.firstName||'')+' '+(data.lastName||'')).trim()||((data.fullName||data.name)||''));
+    r['{{first_name}}']=esc(data.firstName||(data.name?data.name.split(' ')[0]:'')||'');
+    r['{{last_name}}']=esc(data.lastName||(data.name&&data.name.indexOf(' ')>-1?data.name.substring(data.name.indexOf(' ')+1):'')||'');
+    r['{{email}}']=esc(data.email||'');
+    r['{{phone}}']=esc(data.phone||'');
+    r['{{company}}']=esc(data.company||'');
+    r['{{city}}']=esc(data.city||'');
+    r['{{state}}']=esc(data.state||'');
+    r['{{country}}']=esc(data.country||'');
+    r['{{date}}']=new Date().toLocaleDateString();
+    r['{{time}}']=new Date().toLocaleTimeString();
+    r['{{location}}']=[data.city,data.state,data.country].filter(Boolean).join(', ');
+    r['{{tracking_id}}']=esc(data.trackingId||'');
+    r['{{lastClickedProduct}}']=esc(data.lastClickedProduct||'');
+    r['{{lastProductClickDate}}']=esc(data.lastProductClickDate||'');
+    r['{{lastClickedProductPrice}}']=esc(data.lastClickedProductPrice||'');
+    r['{{lastClickedProductURL}}']=esc(data.lastClickedProductURL||'');
+    r['{{productsClickedCount}}']=esc(data.productsClickedCount||'0');
+    r['{{ip_address}}']=esc(data.ipAddress||'');
+    r['{{ip}}']=esc(data.ipAddress||'');
+    if(data.customFields){
+      for(var k in data.customFields){
+        r['{{'+k+'}}']=esc(String(data.customFields[k]||''));
+      }
+    }
+    params.forEach(function(v,k){
+      if(!paramMap[k]&&k!=='contact_id'&&k!=='page_id'&&k.indexOf('utm_')!==0){
+        r['{{'+k+'}}']=esc(v);
+      }
+    });
+    var hasValues=false;
+    for(var key in r){if(r[key]){hasValues=true;break;}}
+    if(!hasValues)return;
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        var p=n.parentNode;
+        if(p&&skipTags[p.nodeName])return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node;
+    while(node=walker.nextNode()){
+      var txt=node.nodeValue;
+      if(txt&&txt.indexOf('{{')>-1){
+        var changed=txt;
+        for(var ph in r){
+          if(r[ph]&&changed.indexOf(ph)>-1){
+            changed=changed.split(ph).join(r[ph]);
+          }
+        }
+        if(changed!==txt)node.nodeValue=changed;
+      }
+    }
+    var attrs=['value','placeholder','content','alt','title'];
+    attrs.forEach(function(attr){
+      var els=document.querySelectorAll('['+attr+'*="{{"]');
+      for(var i=0;i<els.length;i++){
+        var tag=els[i].tagName;
+        if(skipTags[tag])continue;
+        var val=els[i].getAttribute(attr);
+        if(val){
+          var nv=val;
+          for(var ph in r){
+            if(r[ph]&&nv.indexOf(ph)>-1){
+              nv=nv.split(ph).join(r[ph]);
+            }
+          }
+          if(nv!==val)els[i].setAttribute(attr,nv);
+        }
+      }
+    });
+  }
+  function run(){
+    if(contactId){
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET','https://paymegpt.com/api/landing/context/'+encodeURIComponent(contactId)+'?page_id=10600');
+      xhr.onload=function(){
+        if(xhr.status===200){
+          try{
+            var resp=JSON.parse(xhr.responseText);
+            if(resp.success&&resp.contact){
+              var merged=resp.contact;
+              for(var k in fields){merged[k]=fields[k];}
+              doReplace(merged);
+              return;
+            }
+          }catch(e){}
+        }
+        if(hasUrlFields)doReplace(fields);
+      };
+      xhr.onerror=function(){if(hasUrlFields)doReplace(fields);};
+      xhr.send();
+    }else if(hasUrlFields){
+      doReplace(fields);
+    }
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}
+  else{run();}
+})();
+</script>
+<script data-payment>
+(function(){
+  var slug='HBbyxmdq';
+  var apiBase='https://paymegpt.com';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realProcessPayment=function(a,b,c,d,e){
+    var amountCents,email,productName,productDescription,customerName,quantity;
+    if(a&&typeof a==='object'){
+      amountCents=a.amountCents;email=a.email;productName=a.productName;
+      productDescription=a.productDescription||'';customerName=a.name||'';quantity=a.quantity||1;
+    }else{
+      amountCents=typeof a==='number'?a:0;productName=typeof b==='string'?b:'';
+      productDescription=typeof c==='string'?c:'';email='';customerName='';quantity=1;
+    }
+    if(!email)email=findEmail();
+    if(!customerName)customerName=findName();
+    var phone=findPhone();
+    if(!productName){alert('Product name is required.');return Promise.reject('no_product_name');}
+    if(!amountCents||amountCents<100){alert('Amount must be at least $1.00');return Promise.reject('invalid_amount');}
+    if(!email){alert('Please enter your email address.');return Promise.reject('no_email');}
+    var successBase=window.location.href.split('?')[0];
+    var __pLoc=(document.documentElement.lang||navigator.language||'en');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/payment/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,name:customerName,phone:phone||'',amountCents:amountCents,productName:productName,productDescription:productDescription,quantity:quantity,locale:__pLoc,successUrl:successBase+'?payment=success&product='+encodeURIComponent(productName)+'&session_id={CHECKOUT_SESSION_ID}',cancelUrl:successBase+'?payment=cancelled'})
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process payment');throw new Error(d.error);}
+    });
+  };
+  Object.defineProperty(window,'__processPayment',{value:__realProcessPayment,writable:false,configurable:false});
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('payment')==='success'){
+      var sidP=urlParams.get('session_id');
+      if(sidP){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidP})}).catch(function(){});}catch(e){}}
+      var pName=urlParams.get('product')||'your item';
+      var overlay=document.createElement('div');overlay.id='payment-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||('Thank you for purchasing '+pName+'.');
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Payment Successful!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-pay-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var pBtn=document.getElementById('lp-pay-success-btn');
+      if(pBtn){pBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<script data-cart>
+(function(){
+  var slug='HBbyxmdq';
+  var apiBase='https://paymegpt.com';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findCartEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realCart=function(arg){
+    var items, email='', customerName='', successUrl, cancelUrl, currency;
+    if(Array.isArray(arg)){items=arg;}
+    else if(arg&&typeof arg==='object'){
+      items=arg.items;email=arg.email||'';customerName=arg.name||arg.customerName||'';
+      successUrl=arg.successUrl;cancelUrl=arg.cancelUrl;currency=arg.currency;
+    }
+    if(!Array.isArray(items)||items.length===0){alert('No items in cart.');return Promise.reject('no_items');}
+    var cleanItems=[];var totalCents=0;
+    for(var i=0;i<items.length;i++){
+      var it=items[i];if(!it||typeof it!=='object'){alert('Invalid item at position '+i);return Promise.reject('bad_item');}
+      var nm=typeof it.name==='string'?it.name.trim():'';
+      if(!nm){alert('Item '+(i+1)+' is missing a name.');return Promise.reject('no_name');}
+      var amt=typeof it.amountCents==='number'?it.amountCents:(typeof it.amount==='number'?Math.round(it.amount*100):NaN);
+      if(!isFinite(amt)||amt<1){alert('Item "'+nm+'" needs a valid amount in cents.');return Promise.reject('bad_amount');}
+      var qty=(typeof it.quantity==='number'&&it.quantity>0)?Math.floor(it.quantity):1;
+      cleanItems.push({name:nm,description:it.description||'',amountCents:amt,quantity:qty});
+      totalCents+=amt*qty;
+    }
+    if(totalCents<50){alert('Cart total must be at least $0.50');return Promise.reject('total_too_low');}
+    if(!email)email=findCartEmail();
+    if(!customerName)customerName=findCartName();
+    var cartPhone=findCartPhone();
+    if(!email){var p=window.prompt('Enter your email for the receipt:','');if(p&&p.indexOf('@')>-1){email=p.trim();}else{alert('An email address is required to complete checkout.');return Promise.reject('no_email');}}
+    var successBase=window.location.href.split('?')[0];
+    var body={email:email,name:customerName,items:cleanItems,locale:(document.documentElement.lang||navigator.language||'en')};
+    if(currency)body.currency=currency;
+    if(cartPhone)body.phone=cartPhone;
+    body.successUrl=successUrl||(successBase+'?cart=success&email='+encodeURIComponent(email)+'&session_id={CHECKOUT_SESSION_ID}');
+    body.cancelUrl=cancelUrl||(successBase+'?cart=cancelled');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/cart/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process checkout');throw new Error(d.error);}
+    });
+  };
+  try{Object.defineProperty(window,'__processCart',{value:__realCart,writable:false,configurable:false});}catch(e){window.__processCart=__realCart;}
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('cart')==='success'){
+      var sidC=urlParams.get('session_id');
+      if(sidC){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidC})}).catch(function(){});}catch(e){}}
+      if(document.getElementById('payment-success-overlay')||document.getElementById('donation-success-overlay')||document.getElementById('cart-success-overlay'))return;
+      var overlay=document.createElement('div');overlay.id='cart-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||'Thank you for your order.';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Order Confirmed!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-cart-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var cBtn=document.getElementById('lp-cart-success-btn');
+      if(cBtn){cBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head><body id="top">
+<header class="top"><div class="in"><a class="logo" href="https://paymegpt.com/p/hrVB7t"><img src="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png" alt="Chatbot Builder AI"><b>Chatbot Builder AI</b><span>Docs</span></a><input id="q" type="search" placeholder="Search these guides" aria-label="Search"></div></header>
+<section class="hero"><div class="in"><div class="crumb"><a href="https://paymegpt.com/p/hrVB7t">Docs</a> / Integrations</div><h1>OpenAI</h1><p>Connect OpenAI, write a strong business prompt, and let the AI answer questions, run Functions, book appointments and more.</p></div></section>
+<div class="wrap"><aside><details id="nav" open><summary>On this page</summary>
+<h4>Set up</h4><a href="#customer-service">Improve Customer Service with OpenAI</a><a href="#own-key">Connect Your Own OpenAI API Key</a><a href="#default-agent">Turn the Default Agent On and Off</a><a href="#prompt-engineering">Prompt Engineering</a>
+<h4>Actions and tools</h4><a href="#functions">Functions</a><a href="#appointments">AI Appointment Scheduling</a><a href="#success-failed">OpenAI Success / Failed Condition</a><a href="#speech-to-text">Convert Speech to Text</a>
+<h4>Assistants (legacy)</h4><a href="#assistants">Assistants</a><a href="#use-assistant">Use an OpenAI Assistant</a><a href="#enable-assistant">Enable the OpenAI Assistant</a>
+<h4>More</h4><a href="https://paymegpt.com/p/hrVB7t">&larr; All docs</a><a href="https://paymegpt.com/p/hgfkRhmr#agents">AI Agents</a><a href="https://paymegpt.com/p/UbCdL6e#prompt-agents">Prompt-Driven Dynamic Agents</a><a href="https://paymegpt.com/p/7DhCmB">Gemini</a><a href="https://paymegpt.com/p/n2rRH49">Claude</a>
+</details></aside><main>
+
+<article id="customer-service"><h2>Improve Customer Service with OpenAI</h2><div class="meta">Updated 2024-11-04</div>
+<p>Connect OpenAI and your bot can answer customer questions around the clock. Your <strong>business information prompt</strong> is the bot's brain, so make it clear and complete.</p>
+<h3>Connect OpenAI</h3>
+<ol><li>Get an API key from <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI</a> (see <a href="#own-key">Connect Your Own API Key</a>).</li>
+<li>Go to <strong>Settings &gt; Integrations &gt; Prompt Engineering</strong> (formerly OpenAI).</li>
+<li>Click <strong>Connect</strong> and paste your key.</li></ol>
+<h3>What you can do</h3>
+<ul><li><strong>Automatic replies:</strong> with the Default Agent on, the AI answers every message that no flow or keyword handles.</li>
+<li><strong>Trigger flows and actions:</strong> use <a href="#functions">Functions</a> so the AI can run a flow, collect details or hand off to a human.</li>
+<li><strong>Generate text in a flow:</strong> <strong>Actions &gt; OpenAI &gt; Generate Text</strong> writes text from your prompt and saves it to a field.</li>
+<li><strong>Generate images:</strong> <strong>Actions &gt; OpenAI &gt; Generate Image</strong> creates an image from a text description.</li></ul>
+<p>To use only OpenAI actions in your flows, with no automatic replies, turn off the Default Agent (see <a href="#default-agent">below</a>).</p>
+</article>
+
+<article id="own-key"><h2>Connect Your Own OpenAI API Key</h2><div class="meta">Updated 2024-04-18</div>
+<ol><li>Log in at <a href="https://platform.openai.com/" target="_blank">platform.openai.com</a> and open <strong>API keys</strong>.</li>
+<li>Click <strong>Create new secret key</strong>, name it, and copy the key.</li>
+<li>In Chatbot Builder AI, go to <strong>Settings &gt; Integrations &gt; OpenAI</strong>, click <strong>Connect</strong>, and paste the key.</li></ol>
+<h3>Add your business information</h3>
+<ol><li>In <strong>Settings &gt; Integrations &gt; OpenAI</strong>, click <strong>Edit</strong>.</li>
+<li>Put your business details in <strong>Business Information (Prompt)</strong> and click <strong>Continue</strong>.</li>
+<li>Make sure automatic replies (Default Agent) are on.</li></ol>
+<h3>Test it</h3>
+<p>Message your bot on any connected channel. For webchat, go to <strong>Settings &gt; Channels &gt; Web Chatbot &gt; Manage</strong>, click the three dots on a webchat, choose <strong>Get Link</strong>, and open it in your browser.</p>
+<h3>Watch your usage</h3>
+<ul><li>Check your usage and limits in your OpenAI dashboard regularly.</li>
+<li>If the bot stops replying or you see errors, you may have hit your OpenAI quota. Add credit or upgrade your OpenAI plan.</li>
+<li>Use conditions in your flows to limit how much each user can use the AI.</li></ul>
+<div class="note">Switching back to the Chatbot Builder AI key after using your own has a $20 reinstatement fee. Request it by <a href="https://chatgptbuilder.freshdesk.com/support/tickets/new" target="_blank">opening a support ticket</a> with your account ID; each request is reviewed.</div>
+</article>
+
+<article id="default-agent"><h2>Turn the Default Agent On and Off</h2><div class="meta">Updated 2024-11-04</div>
+<p>The Default Agent (formerly Auto-GPT) is the AI that replies to any message your flows and keywords don't handle.</p>
+<h3>Turn it on</h3>
+<ol><li>Go to <strong>Settings &gt; Integrations &gt; OpenAI</strong>.</li>
+<li>Add your prompt or knowledge first. Without it, replies will be generic and unhelpful.</li>
+<li>Turn on <strong>Default Agent</strong> and save.</li></ol>
+<h3>Turn it off</h3>
+<p>Go back to <strong>Settings &gt; Integrations &gt; OpenAI</strong>, toggle <strong>Default Agent</strong> off, and confirm. Your prompt is kept for later.</p>
+<ul><li>To use your own fallback flow instead, turn the Default Agent off and choose your flow under <strong>Settings &gt; General &gt; Default Flow</strong> (see <a href="https://paymegpt.com/p/hgfkRhmr#default-flow">Default Agents and Default Flows</a>).</li>
+<li>There's no schedule option; switch it on or off by hand.</li></ul>
+</article>
+
+<article id="prompt-engineering"><h2>Prompt Engineering</h2><div class="meta">Updated 2024-10-30</div>
+<p>You can give the AI instructions in two places: in a flow, for one specific job, or in settings, for the bot as a whole.</p>
+<h3>In a flow</h3>
+<ol><li>Create the custom fields first: one to store the AI's reply, and one for the user's answer if you need it.</li>
+<li>Open a flow, click inside a step, then <strong>+ Add Content &gt; Actions &gt; OpenAI</strong>.</li>
+<li>Choose <strong>Generate text - Advanced</strong> and fill in:
+<ul><li><strong>Business Information (Prompt):</strong> who the AI is, its role, how it should talk, and examples.</li>
+<li><strong>User Message:</strong> what the AI should respond to, for example <code>{{last_input}}</code>.</li>
+<li><strong>Save to:</strong> the custom field for the reply.</li>
+<li><strong>Functions</strong> it may use.</li>
+<li><strong>Remember conversation:</strong> whether it sees earlier messages.</li>
+<li><strong>Temperature:</strong> how creative it is.</li>
+<li><strong>Max tokens:</strong> how long the reply can be.</li></ul></li>
+<li>Send the reply with a message step that uses your field.</li></ol>
+<p>Example prompts:</p>
+<pre>You are a virtual assistant for [Business Name]. Your role is to welcome customers, find out the issue they want addressed, and assure them that a human agent will be notified to assist them.</pre>
+<pre>You are Elfie, a helpful assistant for {{page_user_name}}. You help the user with whatever they need. Be polite but witty, with simple English and a fun but office-like tone.</pre>
+<h3>In settings (the whole bot)</h3>
+<p>Go to <strong>Settings &gt; Integrations &gt; Prompt Engineering</strong>, click <strong>Edit</strong>, and write the <strong>Custom Instructions (Business Information Prompt)</strong>. A strong prompt includes:</p>
+<ul><li>The bot's name and role, and phrases to avoid (for example "as a language model").</li>
+<li>Limits: only talk about your business, and politely decline anything else.</li>
+<li>Example conversations showing how to answer, including off-topic questions.</li>
+<li>Style rules, for example "Limit responses to 3 sentences."</li>
+<li>Your knowledge base: what you sell, prices, hours, locations, policies.</li></ul>
+<pre>Your name is [Name], the helpful AI assistant of PICKUP COFFEE. Avoid phrases like "as a language model". Always refer to yourself as the AI assistant of PICKUP COFFEE.
+You will ONLY give information about PICKUP COFFEE. Never engage in conversations unrelated to PICKUP COFFEE.
+Conversation examples:
+User: Who is Elvis?
+Assistant: I'm sorry, but I'm here to help with your questions about PICKUP COFFEE.
+Limit your response to 3 sentences, maximum.
+This is your knowledge base:
+PICKUP COFFEE is a home-grown coffee company making premium beverages more accessible. Specialty coffee for everyone. Beverage prices start at PHP50. 24-hour stores.</pre>
+<h3>Agents</h3>
+<p>Save reusable instructions as <a href="https://paymegpt.com/p/hgfkRhmr#agents">Agents</a> (formerly Prompt Templates). They then appear as options when you add AI to a flow.</p>
+</article>
+
+<article id="functions"><h2>Functions (formerly ChatGPT Triggers)</h2><div class="meta">Updated 2026-01-12</div>
+<p>Functions let the AI do things, not just talk: collect details, run a flow, call your other tools, and pass the result back into the conversation. A built-in <code>connect_user_to_human</code> function is already active on every account.</p>
+<h3>Create a function</h3>
+<ol><li>Go to <strong>AI Hub &gt; AI Tools &gt; AI Functions</strong> (or <strong>Functions</strong> in the main menu) and click <strong>Add New</strong>.</li>
+<li>Fill in the fields:
+<ul><li><strong>Name:</strong> say exactly what it does, with a verb, for example <code>get_current_weather</code> rather than <code>weather</code>. No special characters such as <code>'</code>, <code>&amp;</code>, <code>á</code> or <code>ñ</code>.</li>
+<li><strong>What does this trigger do?</strong> Start with "Allows the user to...", for example "Allows the user to book an appointment." The AI uses this to match what people ask for.</li>
+<li><strong>What data to collect?</strong> Clear names, for example <code>email</code>. The AI waits until it has all of them before running the function.</li>
+<li><strong>What flow is triggered?</strong> Any flow you've built. If the answer depends on the data, have the flow save the final answer in one custom field.</li>
+<li><strong>What is the output message?</strong> Optional. The AI rewrites it in its own words. Leave it empty to only run the flow.</li></ul></li>
+<li>Save.</li></ol>
+<h3>Turn it on</h3>
+<p>Select the function in your OpenAI action in a flow, or in your agent's settings: <strong>AI Hub &gt; AI Agents</strong>, open the agent, then <strong>AI Tools</strong>.</p>
+<h3>Examples</h3>
+<table><tr><th>Name</th><th>What it does</th><th>Data</th><th>Output</th></tr>
+<tr><td><code>book_appointment</code></td><td>Allows the user to book an appointment.</td><td>date, email, reason</td><td>You have successfully booked an appointment.</td></tr>
+<tr><td><code>connect_user_to_human</code></td><td>Allows the user to talk to a human agent or team.</td><td>none</td><td>You're now connected to a human agent. We'll get back to you soon.</td></tr>
+<tr><td><code>get_current_weather</code></td><td>Allows the user to get the current weather in a location.</td><td>city</td><td><code>{{data_from_api}}</code></td></tr>
+<tr><td><code>join_email_list</code></td><td>Allows the user to join our email list.</td><td>email</td><td>Success</td></tr>
+<tr><td><code>request_shipping_quote</code></td><td>Allows the user to request a shipping quote.</td><td>origin_address, destination_address, dimensions, weight</td><td><code>{{quote}}</code></td></tr></table>
+<h3>Tips</h3>
+<ul><li>Your main prompt affects functions. If one misbehaves, look for prompt text that conflicts with it.</li>
+<li>Tell the AI what not to reuse. For example: "Always ask for the date and number of guests each time the user makes a reservation," so it doesn't reuse old answers.</li>
+<li>Keep each function in one language. If it doesn't save special characters properly, add "Handle all user data with UTF-8 encoding" to its description.</li>
+<li>Treat names and descriptions like a prompt: test and adjust the wording.</li></ul>
+</article>
+
+<article id="appointments"><h2>AI Appointment Scheduling</h2><div class="meta">Updated 2025-03-27</div>
+<p>Let people book by just saying things like "sometime next week" or "Tuesday at 11 AM". You need two functions: one checks availability, the other books.</p>
+<div class="note">If you already handle exact start and end times with your own fields and actions, you don't need AI for this.</div>
+<h3>1. Connect your calendar</h3>
+<p>Set up <a href="https://paymegpt.com/p/UbCdL6e#appointments">Appointment Scheduling</a> and connect Google or Outlook Calendar.</p>
+<h3>2. Create custom fields</h3>
+<table><tr><th>Field</th><th>Type</th><th>Holds</th></tr>
+<tr><td><code>date_start</code></td><td>Date &amp; time</td><td>Start of the range, for example "after Monday".</td></tr>
+<tr><td><code>date_end</code></td><td>Date &amp; time</td><td>End of the range, for example "until Thursday".</td></tr>
+<tr><td><code>appointment_date</code></td><td>Date &amp; time</td><td>An exact time, for example "Wednesday at 3 PM".</td></tr>
+<tr><td><code>available_slots</code></td><td>Text</td><td>Open slots found in the calendar.</td></tr></table>
+<h3>3. Build a "Check Availability" flow</h3>
+<p>Create a flow and add <strong>Actions &gt; Appointment &gt; Check Availability</strong>, using <code>date_start</code> and <code>date_end</code> and saving the results to <code>available_slots</code>.</p>
+<h3>4. Create the functions</h3>
+<p>In <strong>Settings &gt; Integrations</strong>, open your AI provider (OpenAI, Claude, Gemini or Grok), go to <strong>Functions</strong> and click <strong>Add new</strong>:</p>
+<table><tr><th>Name</th><th>Does</th><th>Data to collect</th><th>Book on calendar</th><th>Flow</th><th>Output</th></tr>
+<tr><td><code>check_availability_to_book_appointment</code></td><td>Checks for open slots in a date range when the user doesn't give an exact time.</td><td>start_datetime → date_start; end_datetime → date_end</td><td>None</td><td>Check Availability</td><td><code>{{available_slots}}</code></td></tr>
+<tr><td><code>book_appointment</code></td><td>Books an appointment at a specific date and time.</td><td>date → appointment_date</td><td>Your calendar</td><td>None</td><td>Success</td></tr></table>
+<h3>5. Turn them on</h3>
+<p>Enable both functions in your AI settings, or select them in the AI action in your flow. Optionally add to your prompt:</p>
+<pre>Always check availability when the user wants to book on a day like Monday, tomorrow, morning or afternoon without giving a specific time.</pre>
+<p>Past time slots appear on the calendar for information only and can't be booked.</p>
+</article>
+
+<article id="success-failed"><h2>OpenAI Success / Failed Condition</h2><div class="meta">Updated 2024-04-30</div>
+<p>Every OpenAI action has two paths: <strong>success</strong> when the AI returns content, and <strong>failed</strong> when it doesn't (for example a timeout or quota error).</p>
+<ol><li>Add an OpenAI action to your flow.</li>
+<li>Connect the success path to what should happen next, such as sending the reply.</li>
+<li>Connect the failed path to a fallback, for example "Sorry, give me a moment," a retry, or a transfer to a human.</li></ol>
+<p>Watching how often the failed path runs also tells you when something needs attention.</p>
+</article>
+
+<article id="speech-to-text"><h2>Convert Speech to Text (Voice Messages)</h2><div class="meta">Updated 2024-01-30</div>
+<p>Turn a voice message or audio file from a user into text your bot can use.</p>
+<ol><li>Connect OpenAI (see <a href="#customer-service">above</a>).</li>
+<li>Add a <strong>Get User Data</strong> element asking for the audio, and save the reply to a custom field, for example <code>user_audio</code>.</li>
+<li>Connect the <strong>Data was saved</strong> path to an <strong>Actions</strong> step and add <strong>OpenAI</strong>.</li>
+<li>Choose <strong>Convert Speech to Text</strong>, set the audio input to <code>user_audio</code>, and save the output to another field, for example <code>transcript</code>.</li>
+<li>Use <code>{{transcript}}</code> in a message, a condition, or an AI prompt.</li></ol>
+</article>
+
+<article id="assistants"><h2>Assistants</h2><div class="meta">Updated 2023-11-16</div>
+<div class="note">OpenAI is retiring Assistants (announced for around the end of 2025). For new bots, use <a href="https://paymegpt.com/p/hgfkRhmr#agents">AI Agents</a>, which also support uploaded files.</div>
+<div class="video"><iframe src="https://www.youtube.com/embed/4nNaDdBWfrg" title="Assistants" loading="lazy" allowfullscreen></iframe></div>
+<div class="video"><iframe src="https://www.youtube.com/embed/uxq49LTS5qw" title="Assistants part 2" loading="lazy" allowfullscreen></iframe></div>
+</article>
+
+<article id="use-assistant"><h2>Use an OpenAI Assistant</h2><div class="meta">Updated 2024-11-04</div>
+<p>An Assistant answers from files you upload, such as product sheets or FAQs.</p>
+<div class="video"><iframe src="https://www.youtube.com/embed/uF2Xpv-yprg" title="OpenAI Assistant" loading="lazy" allowfullscreen></iframe></div>
+<h3>Create one</h3>
+<ol><li>Go to <strong>Settings &gt; Integrations &gt; OpenAI &gt; Manage</strong> (Assistants) and click <strong>Add</strong>.</li>
+<li>Name it for its job, for example "Product Information Assistant".</li>
+<li>Write clear <strong>instructions</strong> on how to answer.</li>
+<li>Choose a <strong>model</strong>. Using Functions and files together requires a GPT-4 model with your own API key.</li>
+<li>Add <strong>Functions</strong> if needed (for example <code>book_appointment</code>).</li>
+<li>Upload <strong>files</strong> (PDF, Word or text, up to 25 MB each), then save.</li></ol>
+<h3>Use it for all replies</h3>
+<ol><li>Go to <strong>Settings &gt; Integrations &gt; OpenAI &gt; Edit</strong>.</li>
+<li>On the <strong>Assistant</strong> tab, pick your Assistant and click <strong>Continue</strong>.</li>
+<li>Make sure the Default Agent is on, and <strong>Settings &gt; General &gt; Default Flow</strong> is set to <strong>None</strong>.</li></ol>
+<h3>Use it in a flow</h3>
+<ol><li>In a step, click <strong>Add Content &gt; Actions &gt; OpenAI</strong>.</li>
+<li>Choose <strong>Generate Text - Assistant</strong> and select your Assistant.</li>
+<li>Choose a custom field for the reply, click <strong>Continue</strong>, and publish.</li>
+<li>Show the reply with a text message that uses that field.</li></ol>
+</article>
+
+<article id="enable-assistant"><h2>Enable the OpenAI Assistant</h2><div class="meta">Updated 2024-01-30</div>
+<ol><li>Go to <strong>Settings &gt; Integrations &gt; Prompt Engineering</strong> (formerly OpenAI ChatGPT).</li>
+<li>Open <strong>Assistant</strong> and click <strong>Add</strong>.</li>
+<li>Name it, add instructions and files for your use case, and click <strong>Save</strong>.</li></ol>
+<p>Then select it in your settings or flows as described in <a href="#use-assistant">Use an OpenAI Assistant</a>.</p>
+</article>
+
+<p id="empty" class="hidden">No guides match your search.</p></main></div>
+<footer>Chatbot Builder AI Docs &middot; <a href="https://paymegpt.com/p/hrVB7t">All docs</a> &middot; <a href="https://chatbotbuilder.ai">chatbotbuilder.ai</a></footer>
+<script>
+var q=document.getElementById('q'),A=[].slice.call(document.querySelectorAll('main article')),E=document.getElementById('empty');
+q.oninput=function(){var v=q.value.trim().toLowerCase(),n=0;A.forEach(function(a){var h=!v||a.textContent.toLowerCase().indexOf(v)>-1;a.classList.toggle('hidden',!h);if(h)n++});E.classList.toggle('hidden',n>0)};
+if(innerWidth<=900)document.getElementById('nav').removeAttribute('open');
+</script></body></html>
