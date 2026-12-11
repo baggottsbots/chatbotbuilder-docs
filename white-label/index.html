@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<!-- BASE:START (managed by Coding Agent — do not edit) -->
+<base href="/chatbotbuilder-docs/white-label/">
+<!-- BASE:END -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="icon" href="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png">
+
+<!-- SEO Meta Tags -->
+<title>White Label Setup | Chatbot Builder AI Docs</title>
+<meta name="description" content="Run Chatbot Builder AI under your own brand: set up your White Label, branding, billing with Stripe, Google and Microsoft apps, WhatsApp onboarding, integrations and the master API key." />
+<meta property="og:title" content="White Label Setup | Chatbot Builder AI Docs" />
+<meta property="og:description" content="Run Chatbot Builder AI under your own brand: set up your White Label, branding, billing with Stripe, Google and Microsoft apps, WhatsApp onboarding, integrations and the master API key." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="White Label Setup | Chatbot Builder AI Docs" />
+<meta name="twitter:description" content="Run Chatbot Builder AI under your own brand: set up your White Label, branding, billing with Stripe, Google and Microsoft apps, WhatsApp onboarding, integrations and the master API key." />
+<!-- End SEO Meta Tags -->
+<script data-lp-token-hydrate>
+(function(){try{
+  var slug="lp-mxibs2wv-itzmh";
+  var SITEK="";
+  var SK='lp_access_'+slug;
+  var map={access_token:'lp_pw_',allowlist_access_token:'lp_al_',pin_access_token:'lp_pin_',paywall_access_token:'lp_paid_'};
+  function siteTok(){try{return SITEK?localStorage.getItem(SITEK):null;}catch(e){return null;}}
+  var u=new URL(location.href);var found=null;var changed=false;
+  var PINP=true;
+  if(!PINP){try{localStorage.removeItem('lp_pin_'+slug);if(SITEK)localStorage.removeItem(SITEK);}catch(e){}}
+  Object.keys(map).forEach(function(p){var v=u.searchParams.get(p);if(v){found=v;try{if(PINP||p!=='pin_access_token'){localStorage.setItem(map[p]+slug,v);if(SITEK&&p==='pin_access_token')localStorage.setItem(SITEK,v);}}catch(e){}if(p==='pin_access_token'){try{sessionStorage.setItem('lp_fresh_'+slug,'1');}catch(e){}}u.searchParams.delete(p);changed=true;}});
+  if(found){try{sessionStorage.setItem(SK,found);}catch(e){}}
+  else{try{if(!sessionStorage.getItem(SK)){var t=localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();if(t)sessionStorage.setItem(SK,t);}}catch(e){}}
+  if(changed){try{history.replaceState(null,'',u.toString());}catch(e){}}
+  function getTok(){try{return sessionStorage.getItem(SK)||localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();}catch(e){return null;}}
+  function needsToken(url,method){if(!url)return false;var s=String(url);var m=(method||'GET').toUpperCase();var isSheetWrite=(m==='POST'||m==='PATCH'||m==='PUT'||m==='DELETE')&&/\/sheet-rows(\/|$|\?)/.test(s);var isSheetRead=/\/sheet-data(\/|$|\?)/.test(s);var isLlm=/\/api\/landing-pages\/public\/[^/]+\/(llm|llm-config)(\/|$|\?)/.test(s);return isSheetWrite||isSheetRead||isLlm;}
+  if(window.fetch){var _f=window.fetch;window.fetch=function(input,init){try{var url=typeof input==='string'?input:(input&&input.url)||'';var method=(init&&init.method)||(input&&input.method)||'GET';if(needsToken(url,method)){var tok=getTok();if(tok){init=init||{};var h=new Headers(init.headers||(typeof input!=='string'?input.headers:undefined)||{});if(!h.has('X-Landing-Page-Token'))h.set('X-Landing-Page-Token',tok);init.headers=h;}}}catch(e){}return _f.call(this,input,init);};}
+  if(window.XMLHttpRequest){var _o=XMLHttpRequest.prototype.open;var _s=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(m,u){this.__lpM=m;this.__lpU=u;return _o.apply(this,arguments);};XMLHttpRequest.prototype.send=function(){try{if(needsToken(this.__lpU,this.__lpM)){var tok=getTok();if(tok)this.setRequestHeader('X-Landing-Page-Token',tok);}}catch(e){}return _s.apply(this,arguments);};}
+}catch(e){}})();
+</script>
+
+<script data-field-replace>
+(function(){
+  var params=new URLSearchParams(window.location.search);
+  var fields={};
+  var paramMap={
+    'first_name':'firstName','last_name':'lastName','full_name':'fullName',
+    'email':'email','phone':'phone','company':'company',
+    'city':'city','state':'state','country':'country'
+  };
+  var skipTags={'SCRIPT':1,'STYLE':1,'NOSCRIPT':1,'TEXTAREA':1,'CODE':1,'PRE':1};
+  var hasUrlFields=false;
+  for(var p in paramMap){
+    var v=params.get(p);
+    if(v){fields[paramMap[p]]=v;hasUrlFields=true;}
+  }
+  var contactId=params.get('contact_id');
+  function esc(s){
+    if(!s)return s;
+    var d=document.createElement('div');
+    d.appendChild(document.createTextNode(s));
+    return d.innerHTML;
+  }
+  function doReplace(data){
+    var r={};
+    r['{{full_name}}']=esc(((data.firstName||'')+' '+(data.lastName||'')).trim()||((data.fullName||data.name)||''));
+    r['{{first_name}}']=esc(data.firstName||(data.name?data.name.split(' ')[0]:'')||'');
+    r['{{last_name}}']=esc(data.lastName||(data.name&&data.name.indexOf(' ')>-1?data.name.substring(data.name.indexOf(' ')+1):'')||'');
+    r['{{email}}']=esc(data.email||'');
+    r['{{phone}}']=esc(data.phone||'');
+    r['{{company}}']=esc(data.company||'');
+    r['{{city}}']=esc(data.city||'');
+    r['{{state}}']=esc(data.state||'');
+    r['{{country}}']=esc(data.country||'');
+    r['{{date}}']=new Date().toLocaleDateString();
+    r['{{time}}']=new Date().toLocaleTimeString();
+    r['{{location}}']=[data.city,data.state,data.country].filter(Boolean).join(', ');
+    r['{{tracking_id}}']=esc(data.trackingId||'');
+    r['{{lastClickedProduct}}']=esc(data.lastClickedProduct||'');
+    r['{{lastProductClickDate}}']=esc(data.lastProductClickDate||'');
+    r['{{lastClickedProductPrice}}']=esc(data.lastClickedProductPrice||'');
+    r['{{lastClickedProductURL}}']=esc(data.lastClickedProductURL||'');
+    r['{{productsClickedCount}}']=esc(data.productsClickedCount||'0');
+    r['{{ip_address}}']=esc(data.ipAddress||'');
+    r['{{ip}}']=esc(data.ipAddress||'');
+    if(data.customFields){
+      for(var k in data.customFields){
+        r['{{'+k+'}}']=esc(String(data.customFields[k]||''));
+      }
+    }
+    params.forEach(function(v,k){
+      if(!paramMap[k]&&k!=='contact_id'&&k!=='page_id'&&k.indexOf('utm_')!==0){
+        r['{{'+k+'}}']=esc(v);
+      }
+    });
+    var hasValues=false;
+    for(var key in r){if(r[key]){hasValues=true;break;}}
+    if(!hasValues)return;
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        var p=n.parentNode;
+        if(p&&skipTags[p.nodeName])return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node;
+    while(node=walker.nextNode()){
+      var txt=node.nodeValue;
+      if(txt&&txt.indexOf('{{')>-1){
+        var changed=txt;
+        for(var ph in r){
+          if(r[ph]&&changed.indexOf(ph)>-1){
+            changed=changed.split(ph).join(r[ph]);
+          }
+        }
+        if(changed!==txt)node.nodeValue=changed;
+      }
+    }
+    var attrs=['value','placeholder','content','alt','title'];
+    attrs.forEach(function(attr){
+      var els=document.querySelectorAll('['+attr+'*="{{"]');
+      for(var i=0;i<els.length;i++){
+        var tag=els[i].tagName;
+        if(skipTags[tag])continue;
+        var val=els[i].getAttribute(attr);
+        if(val){
+          var nv=val;
+          for(var ph in r){
+            if(r[ph]&&nv.indexOf(ph)>-1){
+              nv=nv.split(ph).join(r[ph]);
+            }
+          }
+          if(nv!==val)els[i].setAttribute(attr,nv);
+        }
+      }
+    });
+  }
+  function run(){
+    if(contactId){
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET','https://paymegpt.com/api/landing/context/'+encodeURIComponent(contactId)+'?page_id=10608');
+      xhr.onload=function(){
+        if(xhr.status===200){
+          try{
+            var resp=JSON.parse(xhr.responseText);
+            if(resp.success&&resp.contact){
+              var merged=resp.contact;
+              for(var k in fields){merged[k]=fields[k];}
+              doReplace(merged);
+              return;
+            }
+          }catch(e){}
+        }
+        if(hasUrlFields)doReplace(fields);
+      };
+      xhr.onerror=function(){if(hasUrlFields)doReplace(fields);};
+      xhr.send();
+    }else if(hasUrlFields){
+      doReplace(fields);
+    }
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}
+  else{run();}
+})();
+</script>
+<script data-payment>
+(function(){
+  var slug='k2UdURU';
+  var apiBase='https://paymegpt.com';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realProcessPayment=function(a,b,c,d,e){
+    var amountCents,email,productName,productDescription,customerName,quantity;
+    if(a&&typeof a==='object'){
+      amountCents=a.amountCents;email=a.email;productName=a.productName;
+      productDescription=a.productDescription||'';customerName=a.name||'';quantity=a.quantity||1;
+    }else{
+      amountCents=typeof a==='number'?a:0;productName=typeof b==='string'?b:'';
+      productDescription=typeof c==='string'?c:'';email='';customerName='';quantity=1;
+    }
+    if(!email)email=findEmail();
+    if(!customerName)customerName=findName();
+    var phone=findPhone();
+    if(!productName){alert('Product name is required.');return Promise.reject('no_product_name');}
+    if(!amountCents||amountCents<100){alert('Amount must be at least $1.00');return Promise.reject('invalid_amount');}
+    if(!email){alert('Please enter your email address.');return Promise.reject('no_email');}
+    var successBase=window.location.href.split('?')[0];
+    var __pLoc=(document.documentElement.lang||navigator.language||'en');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/payment/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,name:customerName,phone:phone||'',amountCents:amountCents,productName:productName,productDescription:productDescription,quantity:quantity,locale:__pLoc,successUrl:successBase+'?payment=success&product='+encodeURIComponent(productName)+'&session_id={CHECKOUT_SESSION_ID}',cancelUrl:successBase+'?payment=cancelled'})
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process payment');throw new Error(d.error);}
+    });
+  };
+  Object.defineProperty(window,'__processPayment',{value:__realProcessPayment,writable:false,configurable:false});
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('payment')==='success'){
+      var sidP=urlParams.get('session_id');
+      if(sidP){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidP})}).catch(function(){});}catch(e){}}
+      var pName=urlParams.get('product')||'your item';
+      var overlay=document.createElement('div');overlay.id='payment-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||('Thank you for purchasing '+pName+'.');
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Payment Successful!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-pay-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var pBtn=document.getElementById('lp-pay-success-btn');
+      if(pBtn){pBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<script data-cart>
+(function(){
+  var slug='k2UdURU';
+  var apiBase='https://paymegpt.com';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findCartEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realCart=function(arg){
+    var items, email='', customerName='', successUrl, cancelUrl, currency;
+    if(Array.isArray(arg)){items=arg;}
+    else if(arg&&typeof arg==='object'){
+      items=arg.items;email=arg.email||'';customerName=arg.name||arg.customerName||'';
+      successUrl=arg.successUrl;cancelUrl=arg.cancelUrl;currency=arg.currency;
+    }
+    if(!Array.isArray(items)||items.length===0){alert('No items in cart.');return Promise.reject('no_items');}
+    var cleanItems=[];var totalCents=0;
+    for(var i=0;i<items.length;i++){
+      var it=items[i];if(!it||typeof it!=='object'){alert('Invalid item at position '+i);return Promise.reject('bad_item');}
+      var nm=typeof it.name==='string'?it.name.trim():'';
+      if(!nm){alert('Item '+(i+1)+' is missing a name.');return Promise.reject('no_name');}
+      var amt=typeof it.amountCents==='number'?it.amountCents:(typeof it.amount==='number'?Math.round(it.amount*100):NaN);
+      if(!isFinite(amt)||amt<1){alert('Item "'+nm+'" needs a valid amount in cents.');return Promise.reject('bad_amount');}
+      var qty=(typeof it.quantity==='number'&&it.quantity>0)?Math.floor(it.quantity):1;
+      cleanItems.push({name:nm,description:it.description||'',amountCents:amt,quantity:qty});
+      totalCents+=amt*qty;
+    }
+    if(totalCents<50){alert('Cart total must be at least $0.50');return Promise.reject('total_too_low');}
+    if(!email)email=findCartEmail();
+    if(!customerName)customerName=findCartName();
+    var cartPhone=findCartPhone();
+    if(!email){var p=window.prompt('Enter your email for the receipt:','');if(p&&p.indexOf('@')>-1){email=p.trim();}else{alert('An email address is required to complete checkout.');return Promise.reject('no_email');}}
+    var successBase=window.location.href.split('?')[0];
+    var body={email:email,name:customerName,items:cleanItems,locale:(document.documentElement.lang||navigator.language||'en')};
+    if(currency)body.currency=currency;
+    if(cartPhone)body.phone=cartPhone;
+    body.successUrl=successUrl||(successBase+'?cart=success&email='+encodeURIComponent(email)+'&session_id={CHECKOUT_SESSION_ID}');
+    body.cancelUrl=cancelUrl||(successBase+'?cart=cancelled');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/cart/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process checkout');throw new Error(d.error);}
+    });
+  };
+  try{Object.defineProperty(window,'__processCart',{value:__realCart,writable:false,configurable:false});}catch(e){window.__processCart=__realCart;}
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('cart')==='success'){
+      var sidC=urlParams.get('session_id');
+      if(sidC){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidC})}).catch(function(){});}catch(e){}}
+      if(document.getElementById('payment-success-overlay')||document.getElementById('donation-success-overlay')||document.getElementById('cart-success-overlay'))return;
+      var overlay=document.createElement('div');overlay.id='cart-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||'Thank you for your order.';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Order Confirmed!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-cart-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var cBtn=document.getElementById('lp-cart-success-btn');
+      if(cBtn){cBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head><body id="top">
+<header class="top"><div class="in"><a class="logo" href="https://paymegpt.com/p/hrVB7t"><img src="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png" alt="Chatbot Builder AI"><b>Chatbot Builder AI</b><span>Docs</span></a><input id="q" type="search" placeholder="Search these guides" aria-label="Search"></div></header>
+<section class="hero"><div class="in"><div class="crumb"><a href="https://paymegpt.com/p/hrVB7t">Docs</a> / White Label</div><h1>White Label Setup</h1><p>Run Chatbot Builder AI as your own branded platform: your domain, your name, your prices.</p><p class="pt" style="margin-top:10px">Em português: <a href="https://paymegpt.com/p/9vRfTJqiBF">Configuração Whitelabel</a></p></div></section>
+<div class="wrap"><aside><details id="nav" open><summary>On this page</summary>
+<h4>Start</h4><a href="#get-whitelabel">Get Your Own White Label</a>
+<h4>Branding</h4><a href="#rename">Rename Your White Label</a><a href="#icon">Change the Icon</a><a href="#theme-color">Change the Theme Color</a><a href="#help-menu">Help Icon and Navigation Menu</a>
+<h4>Billing and payments</h4><a href="#billing">Automate Billing with Stripe</a><a href="#stripe-connect">Stripe for Client eCommerce</a>
+<h4>Apps and channels</h4><a href="#google-app">Google App (Login, Sheets, Calendar, Dialogflow)</a><a href="#microsoft-app">Microsoft App and Login</a><a href="#whatsapp-onboarding">WhatsApp Onboarding</a><a href="#gbm">Google Business Messages</a>
+<h4>Integrations and API</h4><a href="#zapier">Add Zapier</a><a href="#make">Add Make</a><a href="#master-key">Master API Key</a>
+<h4>More</h4><a href="https://paymegpt.com/p/hrVB7t">&larr; All docs</a><a href="https://paymegpt.com/p/TXpk8hbq">Facebook App and TikTok for White Label</a><a href="https://paymegpt.com/p/9vRfTJqiBF">Português</a>
+</details></aside><main>
+
+<article id="get-whitelabel"><h2>Get Your Own White Label</h2><div class="meta">Updated 2026-03-06</div>
+<p>A White Label gives you the full power of Chatbot Builder AI under your own brand and domain. Your clients see only your brand, and you set your own prices.</p>
+<h3>What's included</h3>
+<ul><li>50 business accounts.</li>
+<li>Unlimited contacts, team members, channels and messages per account.</li>
+<li>Priority support.</li></ul>
+<p>See the current monthly price on the <a href="https://chatbotbuilder.ai" target="_blank">pricing page</a>.</p>
+<p>Each business account can use every channel at once (for example one Facebook Page, one Instagram account, one WhatsApp number and one Telegram bot), but only one of each type per account.</p>
+<div class="note">You or your clients pay for SMS and WhatsApp usage. OpenAI (and other AI) API access isn't included; you and your accounts use your own keys.</div>
+<h3>Set it up</h3>
+<ol><li><strong>Buy the White Label agency plan.</strong></li>
+<li><strong>Create your subdomain.</strong> In your domain provider's DNS settings, add an <strong>A record</strong> for a subdomain such as <code>app.yourdomain.com</code> pointing to <code>34.117.54.182</code>. It usually works within an hour, but can take up to 24 hours.</li>
+<li><strong>Check your email.</strong> Within 24 hours you'll get your agency dashboard login.</li></ol>
+<h3>Your links</h3>
+<p>If your subdomain is <code>app.example.com</code>:</p>
+<table><tr><th>Link</th><th>URL</th></tr>
+<tr><td>White Label admin dashboard (manage all bots, users and settings)</td><td><code>https://app.example.com/admins/en/bots</code></td></tr>
+<tr><td>Client login</td><td><code>https://app.example.com/en/login</code></td></tr>
+<tr><td>Client sign-up</td><td><code>https://app.example.com/en/new-bot</code></td></tr>
+<tr><td>Bot platform API docs</td><td><code>https://app.example.com/api</code></td></tr>
+<tr><td>Partner API docs</td><td><code>https://app.example.com/api/swagger/partner</code></td></tr></table>
+</article>
+
+<article id="rename"><h2>Rename Your White Label</h2><div class="meta">Updated 2023-10-29</div>
+<ol><li>Log in to your White Label admin dashboard and open <strong>Settings</strong>.</li>
+<li>On the <strong>General Information</strong> tab, change the name and save.</li></ol>
+</article>
+
+<article id="icon"><h2>Change the Icon</h2><div class="meta">Updated 2023-10-29</div>
+<ol><li>Log in to your White Label admin dashboard and open <strong>Settings</strong>.</li>
+<li>On the <strong>General Information</strong> tab, upload your new icon and save.</li></ol>
+</article>
+
+<article id="theme-color"><h2>Change the Theme Color</h2><div class="meta">Updated 2023-10-29</div>
+<ol><li>Log in to your White Label admin dashboard and open <strong>Settings</strong>.</li>
+<li>On the <strong>Others</strong> tab, set the <strong>Theme Color</strong> and save.</li></ol>
+</article>
+
+<article id="help-menu"><h2>Help Icon and Navigation Menu</h2><div class="meta">Updated 2023-10-29</div>
+<p>Add your own links, such as your documentation, support or training, to the help icon (in the top bar) and to the left navigation menu your clients see.</p>
+<ol><li>In your White Label admin dashboard, go to <strong>Settings &gt; Others</strong>.</li>
+<li>Scroll to <strong>Help Icon</strong> and <strong>Navigation Menu</strong>.</li>
+<li>Add the items and links you want, and save.</li></ol>
+</article>
+
+<article id="billing"><h2>Automate Billing with Stripe</h2><div class="meta">Updated 2024-02-07</div>
+<p>Charge your clients automatically every month. Stripe handles subscriptions and payments. Only you need a Stripe account; your clients just need a card.</p>
+<p>You can charge a fixed price, or by number of contacts, admins or connected channels, or mix them (for example a fixed fee plus a fee per admin).</p>
+<h3>1. Connect Stripe</h3>
+<p>In your White Label admin dashboard, open the billing automation settings and add your Stripe <strong>Secret Key</strong> (in Stripe: <strong>Developers &gt; API keys</strong>).</p>
+<h3>2. Create prices in Stripe</h3>
+<ol><li>In Stripe, go to <a href="https://dashboard.stripe.com/products" target="_blank">Products</a> and click <strong>Add Product</strong>.</li>
+<li>Name it (for example "PRO"); an image is optional.</li>
+<li>Choose the billing period: daily, weekly, monthly, every 3 or 6 months, or yearly.</li>
+<li>Choose the pricing model:
+<ul><li><strong>Standard pricing:</strong> a fixed price, or the same price per unit. Example: $20 per admin, so 10 admins cost $200.</li>
+<li><strong>Volume pricing:</strong> price by tier at the end of the cycle. Example: $100 for 0 to 500 contacts, $300 for 500 to 5,000, $400 above 5,000. Or $0 for up to 3 admins, then $50 per admin. Set the <strong>price per unit to 0</strong> and use the <strong>flat fee</strong> for each tier.</li></ul></li>
+<li>Save, and copy the price's <strong>API ID</strong>.</li></ol>
+<h3>3. Create the plan in your White Label</h3>
+<ol><li>Go to <strong>Settings &gt; Billing Automation &gt; Plans</strong> and click <strong>Add</strong>.</li>
+<li>Fill in:
+<ul><li><strong>Name:</strong> what clients see.</li>
+<li><strong>Pricing URL:</strong> optional link to your pricing page.</li>
+<li><strong>Visibility:</strong> visible to all accounts, or only to accounts you choose.</li>
+<li><strong>Stripe Price API ID</strong>.</li>
+<li><strong>Price based on:</strong> None (fixed), Contacts (all contacts in the account, not just new ones), Admins, or Channels.</li></ul></li>
+<li>To charge on more than one measure, click <strong>Add New</strong> below the Price ID and add another price.</li></ol>
+<h3>4. Choose the default plan</h3>
+<table><tr><th>Plan</th><th>What clients get</th></tr>
+<tr><td>PRO No Subscription (default)</td><td>All features free. No upgrade button, and billing is off.</td></tr>
+<tr><td>FREE</td><td>No PRO features. Clients see an Upgrade button.</td></tr>
+<tr><td>PRO Trial, downgrade to FREE</td><td>All features for a set number of days, then FREE unless they subscribe.</td></tr>
+<tr><td>PRO Trial, force to pay</td><td>All features for a set number of days, then the account stops until they subscribe.</td></tr></table>
+<p>To start charging, set a default plan other than PRO.</p>
+<h3>5. Let clients see billing</h3>
+<p>Turn on <strong>Allow clients to access billing</strong>. Accounts not on PRO then see an <strong>Upgrade</strong> button and a <strong>Billing</strong> tab in their settings.</p>
+<h3>Custom pricing for one account</h3>
+<p>Create a hidden plan, then go to <strong>Bots</strong> in your admin dashboard, find the account, click <strong>Edit</strong>, and assign the plan on its billing page. You can also give an account PRO for free there.</p>
+<div class="note">Plans can't yet switch features on and off automatically. FREE accounts can't use PRO-only features, and you can disable features per account by hand.</div>
+</article>
+
+<article id="stripe-connect"><h2>Stripe for Client eCommerce (Stripe Connect)</h2><div class="meta">Updated 2023-10-21</div>
+<p>Stripe Connect lets each business on your White Label connect its own Stripe account, so its bot can take payments at checkout. (For charging your clients, see <a href="#billing">Automate Billing</a>.)</p>
+<ol><li>In Stripe, open <a href="https://dashboard.stripe.com/connect/accounts/overview" target="_blank">Connect</a> and click <strong>Get Started with Connect</strong>.</li>
+<li>Choose <strong>Platform or marketplace</strong>.</li>
+<li>Open <a href="https://dashboard.stripe.com/settings/connect" target="_blank">Connect settings</a> and make sure <strong>Card payments</strong> is enabled.</li>
+<li>Under <strong>Business details</strong>, set the business name to your White Label name. Clients see it when they connect.</li>
+<li>Under <strong>Redirects</strong>, click <strong>Add URI</strong> and enter <code>https://YOUR_SUBDOMAIN/webhooks/auth.php?stripe=true</code>.</li>
+<li>Go to <a href="https://dashboard.stripe.com/webhooks" target="_blank">Developers &gt; Webhooks</a> and add an endpoint under <strong>Endpoints receiving events from Connect applications</strong>:
+<pre>https://YOUR_SUBDOMAIN/webhooks/stripe.php</pre>
+with these events: <code>payment_intent.succeeded</code>, <code>account.application.deauthorized</code>, <code>charge.succeeded</code>, <code>source.chargeable</code>.</li>
+<li>In your White Label admin dashboard, go to <strong>Settings</strong> and open <strong>Stripe Connect for eCommerce</strong>. Enter:
+<ul><li>the <strong>Connect Client ID</strong> (Stripe Connect settings),</li>
+<li>your <strong>Secret Key</strong> (<a href="https://dashboard.stripe.com/apikeys" target="_blank">Developers &gt; API keys</a>),</li>
+<li>the <strong>webhook signing secret</strong> from the Connect webhook you created.</li></ul></li></ol>
+</article>
+
+<article id="google-app"><h2>Google App for Login, Sheets, Calendar and Dialogflow</h2><div class="meta">Updated 2024-07-16</div>
+<p>Use your own Google app so clients see your brand when they log in with Google or connect Sheets and Calendar. One Google Cloud project covers all of them.</p>
+<div class="video"><iframe src="https://www.youtube.com/embed/gRbH3dDJF54" title="White label Google app" loading="lazy" allowfullscreen></iframe></div>
+<h3>1. Create the project and turn on the APIs</h3>
+<ol><li>In <a href="https://console.cloud.google.com/cloud-resource-manager" target="_blank">Google Cloud</a>, create a new project with any name.</li>
+<li>Enable the <a href="https://console.cloud.google.com/apis/library/sheets.googleapis.com" target="_blank">Google Sheets API</a> (lets bots send data to Sheets).</li>
+<li>Enable the <a href="https://console.cloud.google.com/apis/library/calendar-json.googleapis.com" target="_blank">Google Calendar API</a> (lets bots book appointments and read events to avoid double booking).</li></ol>
+<h3>2. Create a Google Group</h3>
+<p>Every Google app must belong to a Google Group you manage. <a href="https://groups.google.com/my-groups" target="_blank">Create a group</a> named after your White Label.</p>
+<h3>3. Set up the OAuth consent screen</h3>
+<ol><li>Open the <a href="https://console.cloud.google.com/apis/credentials/consent" target="_blank">OAuth consent screen</a>, choose <strong>External</strong>, and enter your app name, support email and logo.</li>
+<li>Privacy policy: <code>https://YOUR_SUBDOMAIN/legal/privacy-policy</code>. Terms of service (if you don't have your own): <code>https://YOUR_SUBDOMAIN/legal/terms-of-service</code>.</li>
+<li>Add only the scopes you need:
+<ul><li>Google Sheets: <code>https://www.googleapis.com/auth/spreadsheets</code></li>
+<li>Google Calendar: <code>https://www.googleapis.com/auth/calendar.events</code></li></ul></li>
+<li>Save, then <strong>publish</strong> the app from the consent screen.</li></ol>
+<h3>4. Create the OAuth client</h3>
+<ol><li>Go to <a href="https://console.cloud.google.com/apis/credentials" target="_blank">APIs &amp; Services &gt; Credentials</a>, click <strong>Create Credentials &gt; OAuth client ID</strong>.</li>
+<li>Application type: <strong>Web application</strong>. Name: for example "Whitelabel App".</li>
+<li>Add these authorized redirect URIs:
+<pre>https://YOUR_SUBDOMAIN/webhooks/auth.php?google_sheets=true
+https://YOUR_SUBDOMAIN/webhooks/auth.php?dialogflow=true
+https://YOUR_SUBDOMAIN/webhooks/auth.php?google_login=true</pre></li>
+<li>Create it and copy the <strong>Client ID</strong> and <strong>Client Secret</strong>.</li></ol>
+<h3>5. Connect it to your White Label</h3>
+<p>In your White Label admin dashboard, open the settings for <strong>Login with Google</strong>, <strong>Google Sheets</strong>, <strong>Google Calendar</strong> and <strong>Google Dialogflow</strong>, and paste the Client ID and Secret.</p>
+<h3>6. Get the app verified by Google</h3>
+<p>Google asks you to explain each scope and send a demo video:</p>
+<ul><li><strong>Sheets:</strong> "We use this scope to let businesses send data from the chatbot to Google Sheets." Video: a flow using a Google Sheets action to send data.</li>
+<li><strong>Calendar:</strong> "We use this scope to let businesses add appointments to Google Calendar and read events to avoid overbooking." Video: booking an appointment and showing it in Google Calendar.</li></ul>
+</article>
+
+<article id="microsoft-app"><h2>Microsoft App and Login with Microsoft</h2><div class="meta">Updated 2023-10-29</div>
+<ol><li>Sign in to the <a href="https://portal.azure.com/" target="_blank">Azure portal</a> and open <a href="https://portal.azure.com/#blade/Microsoft_AAD_RegisteredApps/ApplicationsListBlade" target="_blank">App registrations</a>.</li>
+<li>Click <strong>New registration</strong>. Use your White Label name, and set the redirect URI to <code>https://YOUR_SUBDOMAIN/webhooks/auth.php</code> (for example <code>https://app.example.com/webhooks/auth.php</code>).</li>
+<li>Go to <strong>Authentication</strong> and enable <strong>Access tokens</strong> and <strong>ID tokens</strong>.</li>
+<li>Optional but recommended: verify your domain (not the subdomain) with <strong>Configure a domain</strong>. Otherwise users see an "Unverified" warning when they log in.</li>
+<li>Copy the <strong>Application (client) ID</strong> from the Overview page.</li>
+<li>Under <strong>Certificates &amp; secrets</strong>, create a client secret and copy its value immediately. Microsoft won't show it again.</li>
+<li>In your White Label admin dashboard, go to <strong>Settings &gt; Integrations &gt; Login with Microsoft</strong>, click <strong>Edit</strong>, and enter the client ID and secret.</li></ol>
+</article>
+
+<article id="whatsapp-onboarding"><h2>WhatsApp Onboarding (Embedded Signup)</h2><div class="meta">Updated 2025-09-15</div>
+<p>Set up your own Meta app once, and your clients can connect WhatsApp in under 5 minutes with WhatsApp Embedded Signup.</p>
+<h3>You need</h3>
+<ul><li>A <strong>verified Meta business</strong> linked to the app.</li>
+<li><strong>Tech Provider</strong> status, to onboard businesses you're not an admin of (see the last step).</li></ul>
+<h3>1. Create the Meta app</h3>
+<p>Create a <strong>Business</strong> app at <a href="https://developers.facebook.com/apps" target="_blank">Meta for Developers</a>. If you already have an app with Facebook Login for Business, use it.</p>
+<h3>2. Add your website</h3>
+<p>Go to <strong>App Settings &gt; Basic</strong>, click <strong>Add Platform</strong>, choose <strong>Website</strong>, and use <code>https://YOUR_SUBDOMAIN</code> as the Site URL.</p>
+<h3>3. Set the webhook</h3>
+<ul><li>Callback URL: <code>https://YOUR_SUBDOMAIN/php/whatsapp</code></li>
+<li>Verify token: your White Label Master API Key (<strong>Settings &gt; Others &gt; Whitelabel Master API Key</strong> in your admin dashboard).</li>
+<li>Subscribe to all allowed fields. If some fail, skip them and continue.</li></ul>
+<h3>4. Add products</h3>
+<p>Add the <strong>WhatsApp</strong> and <strong>Facebook Login for Business</strong> products to the app.</p>
+<h3>5. Create the WhatsApp configuration</h3>
+<ol><li>Go to <strong>Facebook Login for Business &gt; Configurations</strong> and create one.</li>
+<li>Name it "WhatsApp", and for the login variation choose <strong>WhatsApp Embedded Signup</strong>.</li>
+<li>Finish the steps and copy the <strong>Configuration ID</strong>.</li></ol>
+<h3>6. Connect the app to your White Label</h3>
+<p>In your admin dashboard, go to <strong>Settings &gt; Integrations &gt; Facebook App for WhatsApp automation</strong>, and enter the App ID, App Secret and Configuration ID.</p>
+<h3>7. Request WhatsApp permissions</h3>
+<p>In <strong>App Review &gt; Permissions and Features</strong>, request advanced access to <code>whatsapp_business_messaging</code> and <code>whatsapp_business_management</code>. Suggested explanations:</p>
+<ul><li><strong>whatsapp_business_messaging:</strong> lets businesses send WhatsApp notifications (order updates, tickets) to customers who consented, and automatically reply to customer messages. Without it, businesses can't send messages on WhatsApp.</li>
+<li><strong>whatsapp_business_management:</strong> lets the platform read the account's template messages, which are fetched at sign-up and can be synced later. Without it, businesses can't send template notifications.</li></ul>
+<p>Record a screen video (using <a href="https://web.whatsapp.com/" target="_blank">WhatsApp Web</a> or your phone screen) showing: your bot replying on WhatsApp; the message in the Inbox; sending "hello" from the Inbox; sending a template message from the Inbox; and the template list in <strong>Settings &gt; Channels &gt; WhatsApp &gt; Manage</strong>.</p>
+<h3>8. Become a Tech Provider</h3>
+<p>In the app dashboard, click <strong>WhatsApp &gt; Continue Onboarding</strong> and complete access verification.</p>
+</article>
+
+<article id="gbm"><h2>Google Business Messages</h2><div class="meta">Updated 2023-10-29</div>
+<div class="note">Google has shut down Google Business Messages. This guide is kept for reference only.</div>
+<ol><li>In the Google Business Communications console, open <strong>Business Messages</strong> and click <strong>Create partner account</strong>.</li>
+<li>In <strong>Settings &gt; Webhooks</strong>, click <strong>Configure</strong> and set the URL to <code>https://YOUR_SUBDOMAIN/webhooks/wbh_googleBMessages.php</code>.</li>
+<li>In your White Label admin dashboard, go to <strong>Settings</strong>, find <strong>Google Business Message</strong> under integrations, and click <strong>Edit</strong>.</li>
+<li>Enter your <strong>Partner ID</strong> (from Partner Account Settings).</li>
+<li>In the Google console, open <strong>Service Account</strong>, create a key, open the downloaded file, and paste its contents into the <strong>Service account</strong> field.</li></ol>
+</article>
+
+<article id="zapier"><h2>Add Zapier to Your White Label</h2><div class="meta">Updated 2024-02-21</div>
+<ol><li>In your White Label admin dashboard, go to <strong>Settings &gt; Integrations</strong>.</li>
+<li>Find <strong>Zapier</strong> and click <strong>Edit</strong>.</li>
+<li>Paste this app link and click <strong>Continue</strong>:
+<pre>https://zapier.com/developer/public-invite/122076/20655cc7fa879e373e8ede2a6093ff69/</pre></li></ol>
+<p>Your clients can then use the <a href="https://paymegpt.com/p/B3q39UEK6">Zapier integration</a>.</p>
+</article>
+
+<article id="make"><h2>Add Make to Your White Label</h2><div class="meta">Updated 2024-02-21</div>
+<ol><li>In your White Label admin dashboard, go to <strong>Settings &gt; Integrations</strong>.</li>
+<li>Find <strong>Make (formerly Integromat)</strong> and click <strong>Edit</strong>.</li>
+<li>Paste this link and click <strong>Continue</strong>:
+<pre>https://www.make.com/en/hq/app-invitation/008975a639bc124350c02c146bbefc60</pre></li></ol>
+<p>Your clients can then use the <a href="https://paymegpt.com/p/VvwRz3">Make integration</a>.</p>
+</article>
+
+<article id="master-key"><h2>Use Your White Label Master API Key</h2><div class="meta">Updated 2023-10-08</div>
+<p>The White Label Master API Key (WMAK) can make API calls on <strong>any</strong> bot on your White Label, with the same access as that bot's own token. Find it in your admin dashboard under <strong>Settings &gt; Others</strong>. Keep it secret.</p>
+<p>Example: account ID <code>0000</code>, account token <code>ppppp</code>, master key <code>wwww</code>.</p>
+<h3>With the account's own token</h3>
+<pre>GET https://YOUR_SUBDOMAIN/api/page/me
+X-ACCESS-TOKEN: ppppp</pre>
+<h3>With the master key</h3>
+<p>Add <code>page_id</code> to the URL and use the master key as the token:</p>
+<pre>GET https://YOUR_SUBDOMAIN/api/page/me?page_id=0000
+X-ACCESS-TOKEN: wwww</pre>
+<p>The same pattern works for every endpoint.</p>
+</article>
+
+<p id="empty" class="hidden">No guides match your search.</p></main></div>
+<footer>Chatbot Builder AI Docs &middot; <a href="https://paymegpt.com/p/hrVB7t">All docs</a> &middot; <a href="https://chatbotbuilder.ai">chatbotbuilder.ai</a></footer>
+<script>
+var q=document.getElementById('q'),A=[].slice.call(document.querySelectorAll('main article')),E=document.getElementById('empty');
+q.oninput=function(){var v=q.value.trim().toLowerCase(),n=0;A.forEach(function(a){var h=!v||a.textContent.toLowerCase().indexOf(v)>-1;a.classList.toggle('hidden',!h);if(h)n++});E.classList.toggle('hidden',n>0)};
+if(innerWidth<=900)document.getElementById('nav').removeAttribute('open');
+</script></body></html>
