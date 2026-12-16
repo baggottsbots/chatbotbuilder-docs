@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="icon" href="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png">
+
+<!-- SEO Meta Tags -->
+<title>MCP App Connectors | Chatbot Builder AI Docs</title>
+<meta name="description" content="Connect your Chatbot Builder AI account to Claude and ChatGPT with the MCP connector. Setup steps, permissions, multiple accounts, example prompts and troubleshooting." />
+<meta property="og:title" content="MCP App Connectors | Chatbot Builder AI Docs" />
+<meta property="og:description" content="Connect your Chatbot Builder AI account to Claude and ChatGPT with the MCP connector. Setup steps, permissions, multiple accounts, example prompts and troubleshooting." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="MCP App Connectors | Chatbot Builder AI Docs" />
+<meta name="twitter:description" content="Connect your Chatbot Builder AI account to Claude and ChatGPT with the MCP connector. Setup steps, permissions, multiple accounts, example prompts and troubleshooting." />
+<!-- End SEO Meta Tags -->
+<script data-lp-token-hydrate>
+(function(){try{
+  var slug="lp-mxplnzfk-k65j0";
+  var SITEK="";
+  var SK='lp_access_'+slug;
+  var map={access_token:'lp_pw_',allowlist_access_token:'lp_al_',pin_access_token:'lp_pin_',paywall_access_token:'lp_paid_'};
+  function siteTok(){try{return SITEK?localStorage.getItem(SITEK):null;}catch(e){return null;}}
+  var u=new URL(location.href);var found=null;var changed=false;
+  var PINP=true;
+  if(!PINP){try{localStorage.removeItem('lp_pin_'+slug);if(SITEK)localStorage.removeItem(SITEK);}catch(e){}}
+  Object.keys(map).forEach(function(p){var v=u.searchParams.get(p);if(v){found=v;try{if(PINP||p!=='pin_access_token'){localStorage.setItem(map[p]+slug,v);if(SITEK&&p==='pin_access_token')localStorage.setItem(SITEK,v);}}catch(e){}if(p==='pin_access_token'){try{sessionStorage.setItem('lp_fresh_'+slug,'1');}catch(e){}}u.searchParams.delete(p);changed=true;}});
+  if(found){try{sessionStorage.setItem(SK,found);}catch(e){}}
+  else{try{if(!sessionStorage.getItem(SK)){var t=localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();if(t)sessionStorage.setItem(SK,t);}}catch(e){}}
+  if(changed){try{history.replaceState(null,'',u.toString());}catch(e){}}
+  function getTok(){try{return sessionStorage.getItem(SK)||localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();}catch(e){return null;}}
+  function needsToken(url,method){if(!url)return false;var s=String(url);var m=(method||'GET').toUpperCase();var isSheetWrite=(m==='POST'||m==='PATCH'||m==='PUT'||m==='DELETE')&&/\/sheet-rows(\/|$|\?)/.test(s);var isSheetRead=/\/sheet-data(\/|$|\?)/.test(s);var isLlm=/\/api\/landing-pages\/public\/[^/]+\/(llm|llm-config)(\/|$|\?)/.test(s);return isSheetWrite||isSheetRead||isLlm;}
+  if(window.fetch){var _f=window.fetch;window.fetch=function(input,init){try{var url=typeof input==='string'?input:(input&&input.url)||'';var method=(init&&init.method)||(input&&input.method)||'GET';if(needsToken(url,method)){var tok=getTok();if(tok){init=init||{};var h=new Headers(init.headers||(typeof input!=='string'?input.headers:undefined)||{});if(!h.has('X-Landing-Page-Token'))h.set('X-Landing-Page-Token',tok);init.headers=h;}}}catch(e){}return _f.call(this,input,init);};}
+  if(window.XMLHttpRequest){var _o=XMLHttpRequest.prototype.open;var _s=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(m,u){this.__lpM=m;this.__lpU=u;return _o.apply(this,arguments);};XMLHttpRequest.prototype.send=function(){try{if(needsToken(this.__lpU,this.__lpM)){var tok=getTok();if(tok)this.setRequestHeader('X-Landing-Page-Token',tok);}}catch(e){}return _s.apply(this,arguments);};}
+}catch(e){}})();
+</script>
+
+<script data-field-replace>
+(function(){
+  var params=new URLSearchParams(window.location.search);
+  var fields={};
+  var paramMap={
+    'first_name':'firstName','last_name':'lastName','full_name':'fullName',
+    'email':'email','phone':'phone','company':'company',
+    'city':'city','state':'state','country':'country'
+  };
+  var skipTags={'SCRIPT':1,'STYLE':1,'NOSCRIPT':1,'TEXTAREA':1,'CODE':1,'PRE':1};
+  var hasUrlFields=false;
+  for(var p in paramMap){
+    var v=params.get(p);
+    if(v){fields[paramMap[p]]=v;hasUrlFields=true;}
+  }
+  var contactId=params.get('contact_id');
+  function esc(s){
+    if(!s)return s;
+    var d=document.createElement('div');
+    d.appendChild(document.createTextNode(s));
+    return d.innerHTML;
+  }
+  function doReplace(data){
+    var r={};
+    r['{{full_name}}']=esc(((data.firstName||'')+' '+(data.lastName||'')).trim()||((data.fullName||data.name)||''));
+    r['{{first_name}}']=esc(data.firstName||(data.name?data.name.split(' ')[0]:'')||'');
+    r['{{last_name}}']=esc(data.lastName||(data.name&&data.name.indexOf(' ')>-1?data.name.substring(data.name.indexOf(' ')+1):'')||'');
+    r['{{email}}']=esc(data.email||'');
+    r['{{phone}}']=esc(data.phone||'');
+    r['{{company}}']=esc(data.company||'');
+    r['{{city}}']=esc(data.city||'');
+    r['{{state}}']=esc(data.state||'');
+    r['{{country}}']=esc(data.country||'');
+    r['{{date}}']=new Date().toLocaleDateString();
+    r['{{time}}']=new Date().toLocaleTimeString();
+    r['{{location}}']=[data.city,data.state,data.country].filter(Boolean).join(', ');
+    r['{{tracking_id}}']=esc(data.trackingId||'');
+    r['{{lastClickedProduct}}']=esc(data.lastClickedProduct||'');
+    r['{{lastProductClickDate}}']=esc(data.lastProductClickDate||'');
+    r['{{lastClickedProductPrice}}']=esc(data.lastClickedProductPrice||'');
+    r['{{lastClickedProductURL}}']=esc(data.lastClickedProductURL||'');
+    r['{{productsClickedCount}}']=esc(data.productsClickedCount||'0');
+    r['{{ip_address}}']=esc(data.ipAddress||'');
+    r['{{ip}}']=esc(data.ipAddress||'');
+    if(data.customFields){
+      for(var k in data.customFields){
+        r['{{'+k+'}}']=esc(String(data.customFields[k]||''));
+      }
+    }
+    params.forEach(function(v,k){
+      if(!paramMap[k]&&k!=='contact_id'&&k!=='page_id'&&k.indexOf('utm_')!==0){
+        r['{{'+k+'}}']=esc(v);
+      }
+    });
+    var hasValues=false;
+    for(var key in r){if(r[key]){hasValues=true;break;}}
+    if(!hasValues)return;
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        var p=n.parentNode;
+        if(p&&skipTags[p.nodeName])return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node;
+    while(node=walker.nextNode()){
+      var txt=node.nodeValue;
+      if(txt&&txt.indexOf('{{')>-1){
+        var changed=txt;
+        for(var ph in r){
+          if(r[ph]&&changed.indexOf(ph)>-1){
+            changed=changed.split(ph).join(r[ph]);
+          }
+        }
+        if(changed!==txt)node.nodeValue=changed;
+      }
+    }
+    var attrs=['value','placeholder','content','alt','title'];
+    attrs.forEach(function(attr){
+      var els=document.querySelectorAll('['+attr+'*="{{"]');
+      for(var i=0;i<els.length;i++){
+        var tag=els[i].tagName;
+        if(skipTags[tag])continue;
+        var val=els[i].getAttribute(attr);
+        if(val){
+          var nv=val;
+          for(var ph in r){
+            if(r[ph]&&nv.indexOf(ph)>-1){
+              nv=nv.split(ph).join(r[ph]);
+            }
+          }
+          if(nv!==val)els[i].setAttribute(attr,nv);
+        }
+      }
+    });
+  }
+  function run(){
+    if(contactId){
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET','https://paymegpt.com/api/landing/context/'+encodeURIComponent(contactId)+'?page_id=10752');
+      xhr.onload=function(){
+        if(xhr.status===200){
+          try{
+            var resp=JSON.parse(xhr.responseText);
+            if(resp.success&&resp.contact){
+              var merged=resp.contact;
+              for(var k in fields){merged[k]=fields[k];}
+              doReplace(merged);
+              return;
+            }
+          }catch(e){}
+        }
+        if(hasUrlFields)doReplace(fields);
+      };
+      xhr.onerror=function(){if(hasUrlFields)doReplace(fields);};
+      xhr.send();
+    }else if(hasUrlFields){
+      doReplace(fields);
+    }
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}
+  else{run();}
+})();
+</script>
+<script data-payment>
+(function(){
+  var slug='eJKttLt';
+  var apiBase='https://paymegpt.com';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realProcessPayment=function(a,b,c,d,e){
+    var amountCents,email,productName,productDescription,customerName,quantity;
+    if(a&&typeof a==='object'){
+      amountCents=a.amountCents;email=a.email;productName=a.productName;
+      productDescription=a.productDescription||'';customerName=a.name||'';quantity=a.quantity||1;
+    }else{
+      amountCents=typeof a==='number'?a:0;productName=typeof b==='string'?b:'';
+      productDescription=typeof c==='string'?c:'';email='';customerName='';quantity=1;
+    }
+    if(!email)email=findEmail();
+    if(!customerName)customerName=findName();
+    var phone=findPhone();
+    if(!productName){alert('Product name is required.');return Promise.reject('no_product_name');}
+    if(!amountCents||amountCents<100){alert('Amount must be at least $1.00');return Promise.reject('invalid_amount');}
+    if(!email){alert('Please enter your email address.');return Promise.reject('no_email');}
+    var successBase=window.location.href.split('?')[0];
+    var __pLoc=(document.documentElement.lang||navigator.language||'en');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/payment/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,name:customerName,phone:phone||'',amountCents:amountCents,productName:productName,productDescription:productDescription,quantity:quantity,locale:__pLoc,successUrl:successBase+'?payment=success&product='+encodeURIComponent(productName)+'&session_id={CHECKOUT_SESSION_ID}',cancelUrl:successBase+'?payment=cancelled'})
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process payment');throw new Error(d.error);}
+    });
+  };
+  Object.defineProperty(window,'__processPayment',{value:__realProcessPayment,writable:false,configurable:false});
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('payment')==='success'){
+      var sidP=urlParams.get('session_id');
+      if(sidP){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidP})}).catch(function(){});}catch(e){}}
+      var pName=urlParams.get('product')||'your item';
+      var overlay=document.createElement('div');overlay.id='payment-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||('Thank you for purchasing '+pName+'.');
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Payment Successful!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-pay-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var pBtn=document.getElementById('lp-pay-success-btn');
+      if(pBtn){pBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<script data-cart>
+(function(){
+  var slug='eJKttLt';
+  var apiBase='https://paymegpt.com';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findCartEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realCart=function(arg){
+    var items, email='', customerName='', successUrl, cancelUrl, currency;
+    if(Array.isArray(arg)){items=arg;}
+    else if(arg&&typeof arg==='object'){
+      items=arg.items;email=arg.email||'';customerName=arg.name||arg.customerName||'';
+      successUrl=arg.successUrl;cancelUrl=arg.cancelUrl;currency=arg.currency;
+    }
+    if(!Array.isArray(items)||items.length===0){alert('No items in cart.');return Promise.reject('no_items');}
+    var cleanItems=[];var totalCents=0;
+    for(var i=0;i<items.length;i++){
+      var it=items[i];if(!it||typeof it!=='object'){alert('Invalid item at position '+i);return Promise.reject('bad_item');}
+      var nm=typeof it.name==='string'?it.name.trim():'';
+      if(!nm){alert('Item '+(i+1)+' is missing a name.');return Promise.reject('no_name');}
+      var amt=typeof it.amountCents==='number'?it.amountCents:(typeof it.amount==='number'?Math.round(it.amount*100):NaN);
+      if(!isFinite(amt)||amt<1){alert('Item "'+nm+'" needs a valid amount in cents.');return Promise.reject('bad_amount');}
+      var qty=(typeof it.quantity==='number'&&it.quantity>0)?Math.floor(it.quantity):1;
+      cleanItems.push({name:nm,description:it.description||'',amountCents:amt,quantity:qty});
+      totalCents+=amt*qty;
+    }
+    if(totalCents<50){alert('Cart total must be at least $0.50');return Promise.reject('total_too_low');}
+    if(!email)email=findCartEmail();
+    if(!customerName)customerName=findCartName();
+    var cartPhone=findCartPhone();
+    if(!email){var p=window.prompt('Enter your email for the receipt:','');if(p&&p.indexOf('@')>-1){email=p.trim();}else{alert('An email address is required to complete checkout.');return Promise.reject('no_email');}}
+    var successBase=window.location.href.split('?')[0];
+    var body={email:email,name:customerName,items:cleanItems,locale:(document.documentElement.lang||navigator.language||'en')};
+    if(currency)body.currency=currency;
+    if(cartPhone)body.phone=cartPhone;
+    body.successUrl=successUrl||(successBase+'?cart=success&email='+encodeURIComponent(email)+'&session_id={CHECKOUT_SESSION_ID}');
+    body.cancelUrl=cancelUrl||(successBase+'?cart=cancelled');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/cart/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process checkout');throw new Error(d.error);}
+    });
+  };
+  try{Object.defineProperty(window,'__processCart',{value:__realCart,writable:false,configurable:false});}catch(e){window.__processCart=__realCart;}
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('cart')==='success'){
+      var sidC=urlParams.get('session_id');
+      if(sidC){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidC})}).catch(function(){});}catch(e){}}
+      if(document.getElementById('payment-success-overlay')||document.getElementById('donation-success-overlay')||document.getElementById('cart-success-overlay'))return;
+      var overlay=document.createElement('div');overlay.id='cart-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||'Thank you for your order.';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Order Confirmed!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-cart-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var cBtn=document.getElementById('lp-cart-success-btn');
+      if(cBtn){cBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head><body id="top">
+<header class="top"><div class="in"><a class="logo" href="https://paymegpt.com/p/hrVB7t"><img src="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png" alt="Chatbot Builder AI"><b>Chatbot Builder AI</b><span>Docs</span></a><input id="q" type="search" placeholder="Search these guides" aria-label="Search"></div></header>
+<section class="hero"><div class="in"><div class="crumb"><a href="https://paymegpt.com/p/hrVB7t">Docs</a> / MCP App Connectors</div><h1>MCP App Connectors</h1><p>Use your Chatbot Builder AI account from inside Claude and ChatGPT. Ask questions about your contacts, build flows and agents, and manage your account in plain English.</p></div></section>
+<div class="wrap"><aside><details id="nav" open><summary>On this page</summary><h4>On this page</h4>
+<a href="#overview">What the MCP Connector Does</a>
+<a href="#before">Before You Start</a>
+<a href="#claude">Connect to Claude</a>
+<a href="#claude-permissions">Set Tool Permissions in Claude</a>
+<a href="#chatgpt">Connect to ChatGPT</a>
+<a href="#multiple">Connect More Than One Account</a>
+<a href="#prompts">What You Can Ask</a>
+<a href="#security">Security, Access and Disconnecting</a>
+<a href="#troubleshooting">Troubleshooting</a>
+<h4>More</h4><a href="https://paymegpt.com/p/hrVB7t">&larr; All docs</a><a href="https://paymegpt.com/p/HBbyxmdq">OpenAI</a><a href="https://paymegpt.com/p/n2rRH49">Claude AI</a><a href="https://paymegpt.com/p/hgfkRhmr">Chatbot Builder 101</a>
+</details></aside><main>
+
+<article id="overview"><h2>What the MCP Connector Does</h2><div class="meta">Updated 2026-12-15</div>
+<p>The Chatbot Builder AI MCP connector links your account to AI apps that support the Model Context Protocol (MCP), such as <strong>Claude</strong> and <strong>ChatGPT</strong>. Once it's connected, the AI can read your account data and take actions in it for you, instead of just explaining how.</p>
+<p>For example, you can ask <em>"How many contacts does my Chatbot Builder AI account have?"</em> and get the real number from your account in a few seconds.</p>
+<h3>What it covers</h3>
+<p>The connector gives the AI more than 240 tools across your whole account:</p>
+<div class="tw"><table><tr><th>Area</th><th>What the AI can do</th></tr>
+<tr><td>AI Agents</td><td>Create, configure, duplicate, validate and manage agents</td></tr>
+<tr><td>Flow Builder</td><td>Build, edit, validate and publish flows</td></tr>
+<tr><td>Contacts</td><td>Search, create, update, tag and export contacts</td></tr>
+<tr><td>Live Chat</td><td>Read conversations, assign agents, switch between human and bot</td></tr>
+<tr><td>Conversation Intelligence</td><td>Analyze conversations and spot recurring customer issues</td></tr>
+<tr><td>Analytics</td><td>Pull reports, metrics and performance breakdowns</td></tr>
+<tr><td>CRM Pipelines</td><td>Create pipelines and manage cards, stages and assignments</td></tr>
+<tr><td>Bookings</td><td>Manage calendars and appointments</td></tr>
+<tr><td>Webhooks</td><td>Configure inbound and outbound webhooks</td></tr>
+<tr><td>Marketing</td><td>Set up comment automations, keywords, drip campaigns and sequences</td></tr>
+<tr><td>E-commerce</td><td>Manage products and variants, and view orders</td></tr>
+<tr><td>Templates</td><td>Install templates and save account templates</td></tr>
+<tr><td>Administration</td><td>Manage permissions, teams and account settings</td></tr></table></div>
+<div class="note">The connector only does what your own login is allowed to do. It never gets more access than you have in Chatbot Builder AI.</div>
+</article>
+
+<article id="before"><h2>Before You Start</h2><div class="meta">Updated 2026-12-15</div>
+<h3>What you need</h3>
+<ul><li>A Chatbot Builder AI login with access to the business account you want to connect.</li>
+<li>A Claude or ChatGPT plan that allows custom connectors. Custom MCP connectors are a paid feature in both apps, and some business or team workspaces need an admin to turn them on first.</li>
+<li>The connector's server URL:</li></ul>
+<pre>https://app.chatgptbuilder.io/mcp/</pre>
+<div class="note">Copy the URL exactly, including <code>https://</code> and the slash at the end. The connector runs on our <code>app.chatgptbuilder.io</code> domain, so that's the name you'll see on the sign-in and approval screens.</div>
+<h3>Which app should I use?</h3>
+<ul><li><strong>Claude:</strong> works on the web at claude.ai and in the Claude desktop and mobile apps once it's added. It's the quickest to set up.</li>
+<li><strong>ChatGPT:</strong> has to be set up at chatgpt.com in a web browser, not in the ChatGPT app. Once it's added, you can use it in your chats (see <a href="#chatgpt">Connect to ChatGPT</a>).</li></ul>
+<p>You can connect both apps to the same account at the same time.</p>
+</article>
+
+<article id="claude"><h2>Connect to Claude</h2><div class="meta">Updated 2026-12-15</div>
+<p>You add Chatbot Builder AI to Claude as a <strong>custom connector</strong>, then sign in and approve access. It takes about two minutes.</p>
+<h3>Step 1: Add the custom connector</h3>
+<ol><li>Go to <a href="https://claude.ai" target="_blank">claude.ai</a> and sign in. If you're on a phone, use the browser for this step.</li>
+<li>Open Claude's connector settings. Depending on your version this is <strong>Settings &gt; Connectors</strong> or <strong>Customize &gt; Connectors</strong> (newer versions may list connectors under <strong>Plugins</strong>).</li>
+<li>Click the <strong>+</strong> button, then <strong>Add custom connector</strong>.</li>
+<li>Give it a name you'll recognize, such as <code>Chatbot Builder AI</code>, and paste the server URL in <strong>Server URL</strong>:<pre>https://app.chatgptbuilder.io/mcp/</pre></li>
+<li>Claude shows a notice that Anthropic hasn't verified this connector. That's normal for any custom connector that isn't in Claude's directory. Click <strong>Continue anyway</strong> (or <strong>Add</strong>) to go on.</li></ol>
+<h3>Step 2: Sign in and pick your business account</h3>
+<ol><li>Claude opens a Chatbot Builder AI window on <code>app.chatgptbuilder.io</code>. If you aren't signed in, sign in with your normal Chatbot Builder AI login.</li>
+<li>On <strong>Select a business account</strong>, choose the account you want Claude to use from the <strong>Business account</strong> menu. Each entry shows the account name and its account ID in brackets.</li>
+<li>Don't see the account? Click <strong>More accounts</strong> to see every account your login can access.</li>
+<li>Click <strong>Continue</strong>.</li></ol>
+<h3>Step 3: Review and allow access</h3>
+<p>The <strong>Authorize access</strong> screen shows exactly what you're approving. Check each line:</p>
+<ul><li><strong>Application:</strong> Claude.</li>
+<li><strong>Client identity domain:</strong> <code>claude.ai</code>.</li>
+<li><strong>Business account:</strong> the account name and ID you picked in Step 2.</li>
+<li><strong>Callback domain:</strong> <code>claude.ai</code> (the full address is <code>https://claude.ai/api/mcp/auth_callback</code>).</li>
+<li><strong>Access requested:</strong> read business data and make changes within your current account permissions. This access lasts until you disconnect it.</li></ul>
+<p>If everything matches, click <strong>Allow</strong>. If anything looks wrong, especially a domain other than <code>claude.ai</code>, click <strong>Deny</strong>.</p>
+<h3>Step 4: Confirm it worked</h3>
+<ol><li>You're sent back to Claude, and the connector now shows <strong>Added</strong>.</li>
+<li>Start a new chat and ask something simple, for example: <em>"How many contacts does my Chatbot Builder AI account have?"</em></li>
+<li>Claude loads the Chatbot Builder AI tools, looks it up, and answers with the real number.</li></ol>
+<div class="note">If Claude doesn't use the connector, make sure it's switched on for that chat in the tools menu (the <strong>+</strong> or tools button in the message box), then ask again.</div>
+</article>
+
+<article id="claude-permissions"><h2>Set Tool Permissions in Claude</h2><div class="meta">Updated 2026-12-15</div>
+<p>You decide whether Claude can use the Chatbot Builder AI tools on its own or has to ask you first. Open the connector in Claude's connector settings and go to the <strong>Permissions</strong> tab.</p>
+<h3>The two tool groups</h3>
+<ul><li><strong>Read-only tools</strong> look things up without changing anything: contact counts, reports, flows, conversations.</li>
+<li><strong>Write/delete tools</strong> change your account: creating flows and agents, editing contacts, moving pipeline cards, deleting things.</li></ul>
+<h3>The settings</h3>
+<ul><li><strong>Always allow:</strong> Claude uses the tools without asking.</li>
+<li><strong>Needs approval:</strong> Claude asks you before each use.</li>
+<li><strong>Always ask:</strong> Claude asks every time, even in Auto mode.</li></ul>
+<p>You can set a whole group at once, or expand a group with the arrow and set single tools, such as <strong>Check pipeline access</strong>.</p>
+<div class="note"><strong>Our recommendation to start:</strong> set Read-only tools to <strong>Always allow</strong> and Write/delete tools to <strong>Needs approval</strong>. You get fast answers, and you still see every change before it happens. Loosen it once you're comfortable.</div>
+<div class="warn">In Claude's <strong>Auto mode</strong>, an automated check blocks actions it flags as risky, but Claude may otherwise act without asking, even on tools set to <strong>Needs approval</strong>. If you want Claude to always stop and ask before a tool runs in Auto mode, set that tool to <strong>Always ask</strong>.</div>
+</article>
+
+<article id="chatgpt"><h2>Connect to ChatGPT</h2><div class="meta">Updated 2026-12-15</div>
+<p>ChatGPT adds Chatbot Builder AI as a <strong>custom MCP server</strong>, which then shows up as a plugin you can use in any chat.</p>
+<div class="warn"><strong>This has to be done on the web.</strong> Go to <a href="https://chatgpt.com" target="_blank">chatgpt.com</a> in a browser (Safari or Chrome works fine on a phone). The ChatGPT app doesn't have this option, so if your phone offers to <strong>Open in the ChatGPT app</strong>, ignore it and stay in the browser.</div>
+<h3>Step 1: Open Plugins</h3>
+<ol><li>Sign in at <a href="https://chatgpt.com" target="_blank">chatgpt.com</a>.</li>
+<li>Open the sidebar (the panel icon at the top left) and click <strong>Plugins</strong>. You can also get there from your profile menu: <strong>Settings &gt; Integrations &gt; Plugins</strong>.</li></ol>
+<h3>Step 2: Add the custom MCP server</h3>
+<ol><li>On the <strong>Plugins</strong> page, click the <strong>Add</strong> button at the top right.</li>
+<li>From the menu, choose <strong>Add custom MCP server</strong>. (Skip <em>Create plugin</em> and <em>Upload plugin archive</em>; those are for something else.)</li></ol>
+<h3>Step 3: Fill in the form</h3>
+<ul><li><strong>Icon (optional):</strong> PNG only, 256 x 256 px or larger, 10 KB max. You can use our logo: <a href="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png" target="_blank">download the Chatbot Builder AI icon</a> (256 x 256, 7 KB).</li>
+<li><strong>Name:</strong> something you'll recognize, such as <code>Chatbot Builder AI</code> or <code>CBB</code>. This is the name you'll use to pick it in chats.</li>
+<li><strong>Description (optional):</strong> for example <code>My Chatbot Builder AI account</code>.</li>
+<li><strong>Connection:</strong> leave it on <strong>Server URL</strong> (not Tunnel) and paste:<pre>https://app.chatgptbuilder.io/mcp/</pre></li>
+<li><strong>Authentication:</strong> choose <strong>OAuth</strong>.</li>
+<li><strong>Advanced OAuth settings:</strong> leave these alone. ChatGPT discovers our sign-in settings automatically.</li>
+<li>Read the warning (<em>Custom MCP servers introduce risk</em>), then tick <strong>I understand and want to continue</strong>.</li></ul>
+<p>Click the button at the bottom of the form to create it.</p>
+<h3>Step 4: Sign in and allow access</h3>
+<ol><li>A Chatbot Builder AI window opens on <code>app.chatgptbuilder.io</code>. Sign in if asked.</li>
+<li>On <strong>Select a business account</strong>, pick the account (use <strong>More accounts</strong> if it isn't listed) and click <strong>Continue</strong>.</li>
+<li>On <strong>Authorize access</strong>, check that the application is ChatGPT and the business account is the right one, then click <strong>Allow</strong>.</li></ol>
+<p>The new plugin now appears in your <strong>Plugins</strong> list under the name you gave it.</p>
+<h3>Step 5: Set its permissions</h3>
+<p>In <strong>Settings &gt; Integrations &gt; Plugins</strong>, each plugin shows when it asks for your approval. Tap the plugin to change it.</p>
+<ul><li><strong>Allow low-risk tools:</strong> ChatGPT runs lookups on its own and asks before anything that changes your account. This is the default and our recommendation to start.</li>
+<li><strong>Allow all tools:</strong> ChatGPT runs every tool, including changes, without asking. Only choose this once you trust how you're using it.</li></ul>
+<p>The <strong>Default permission</strong> setting at the top of the page controls what new plugins start with.</p>
+<h3>Step 6: Use it in a chat</h3>
+<ol><li>Start a new chat. In the message box, type <code>@</code> and pick your Chatbot Builder AI plugin, or tap <strong>Plugins</strong> above the message box and select it.</li>
+<li>Ask your question, for example: <em>"How many contacts does my account have?"</em></li>
+<li>When ChatGPT wants to change something in your account, it asks you to confirm. Check what it's about to do before you approve.</li></ol>
+<div class="note">Don't see <strong>Add custom MCP server</strong>? Custom MCP servers depend on your ChatGPT plan, and in Business, Enterprise and Edu workspaces an admin has to allow them first. OpenAI's guide <a href="https://developers.openai.com/api/docs/guides/custom-mcp-server" target="_blank">Add custom MCP server</a> has the latest details.</div>
+</article>
+
+<article id="multiple"><h2>Connect More Than One Account</h2><div class="meta">Updated 2026-12-15</div>
+<p>Each connection is tied to <strong>one</strong> business account. If you manage several accounts (for example your own account plus client accounts), add the connector once for each account.</p>
+<ol><li>Add another custom connector using the same server URL.</li>
+<li>Give it a different name so you can tell them apart, for example <code>CBB</code> and <code>CBB2</code>, or the client's name.</li>
+<li>When you reach <strong>Select a business account</strong>, pick the other account (use <strong>More accounts</strong> if it isn't listed).</li>
+<li>Allow access as usual.</li></ol>
+<p>Then you can mention both in one message and compare them. For example, in ChatGPT: <em>"@CBB and @CBB2, compare these accounts: total contacts, new contacts in the last 30 days, total and active flows, and AI agents."</em> You get a side-by-side table built from both accounts.</p>
+<div class="note">Give each connector a clear name. When several are connected, the AI uses the names to decide which account you mean.</div>
+</article>
+
+<article id="prompts"><h2>What You Can Ask</h2><div class="meta">Updated 2026-12-15</div>
+<p>Talk to it the way you'd brief a team member. Name the account if you've connected more than one, and be specific about what you want changed.</p>
+<h3>Questions and reports</h3>
+<ul><li>"How many contacts does my account have, and how many were added in the last 30 days?"</li>
+<li>"List my active flows and which ones haven't run this month."</li>
+<li>"Break my contacts down by tag and by channel."</li>
+<li>"Analyze last week's conversations and tell me the most common customer complaints."</li>
+<li>"Did we have a bulk import recently? Show me which days had unusual spikes in new contacts."</li></ul>
+<h3>Building</h3>
+<ul><li>"Build an AI customer support agent for a restaurant that answers questions about hours, menu and reservations."</li>
+<li>"Create and publish a lead qualification flow that asks for name, email, budget and timeline."</li>
+<li>"Build a sales CRM pipeline with the stages New Lead, Contacted, Proposal Sent, Won and Lost."</li>
+<li>"Set up a comment automation on Instagram that replies to the keyword PRICE with our pricing flow."</li></ul>
+<h3>Day-to-day work</h3>
+<ul><li>"Tag every contact who mentioned 'refund' this week with refund-request."</li>
+<li>"Switch the conversation with this contact from bot to human and assign it to me."</li>
+<li>"Show my appointments for tomorrow."</li></ul>
+<div class="note">For big changes, ask the AI to show you its plan first, for example: "Tell me what you're going to change before you do it." Then approve it.</div>
+</article>
+
+<article id="security"><h2>Security, Access and Disconnecting</h2><div class="meta">Updated 2026-12-15</div>
+<h3>What the AI can see and change</h3>
+<ul><li>The connector works <strong>inside your current account permissions</strong>. If your login can't see or change something in Chatbot Builder AI, the AI can't either.</li>
+<li>Numbers reflect what your login can access. For example, if some contacts are assigned to other team members and hidden from you, a contact count may come back lower than the true total.</li>
+<li>Access is limited to the business account you picked during sign-in.</li></ul>
+<h3>About the "unverified" warnings</h3>
+<p>Claude and ChatGPT show a warning for every custom connector that isn't in their official directory. It doesn't mean anything is wrong with the connector. As with any connector, check the domains on the <strong>Authorize access</strong> screen before you click <strong>Allow</strong>, and only connect accounts you manage.</p>
+<h3>How long access lasts</h3>
+<p>Access continues until you disconnect it. You don't need to sign in again each session.</p>
+<h3>How to disconnect</h3>
+<ul><li><strong>In Claude:</strong> open the connector in Claude's connector settings, click the <strong>...</strong> menu, and remove or disconnect it.</li>
+<li><strong>In ChatGPT:</strong> open the plugin in ChatGPT's plugin settings and disconnect or uninstall it.</li>
+<li><strong>In Chatbot Builder AI:</strong> you can also remove the connection from your profile in your Chatbot Builder AI account.</li></ul>
+<div class="note">Changed your password, lost a device, or removed a team member? Disconnect and reconnect any connectors they set up.</div>
+</article>
+
+<article id="troubleshooting"><h2>Troubleshooting</h2><div class="meta">Updated 2026-12-15</div>
+<h3>"Couldn't find an MCP server at this URL"</h3>
+<ul><li>Check the URL is exactly <code>https://app.chatgptbuilder.io/mcp/</code>, with <code>https://</code>, the slash at the end, and no spaces before or after.</li>
+<li>This message can also be temporary. Wait a moment and click <strong>Continue anyway</strong> or try adding it again.</li></ul>
+<h3>Sign-in or authorization fails</h3>
+<ul><li>Sign in to Chatbot Builder AI in the same browser first, then try again.</li>
+<li>Make sure you pick a business account your login actually has access to.</li>
+<li>If a pop-up was blocked, allow pop-ups for claude.ai or chatgpt.com and retry.</li></ul>
+<h3>The AI doesn't use the connector</h3>
+<ul><li>Start a new chat after adding the connector.</li>
+<li>In Claude, check the connector is switched on in that chat's tools menu. In ChatGPT, type <code>@</code> and select the plugin.</li>
+<li>Mention Chatbot Builder AI in your request, for example "In my Chatbot Builder AI account, ...".</li></ul>
+<h3>It's looking at the wrong account</h3>
+<p>Each connection is tied to the account you chose at sign-in. Disconnect it and connect again, then pick the right account on <strong>Select a business account</strong>. To work with several accounts, see <a href="#multiple">Connect More Than One Account</a>.</p>
+<h3>A tool says it needs approval, or nothing happens</h3>
+<p>Check the connector's permissions (see <a href="#claude-permissions">Set Tool Permissions in Claude</a>). In ChatGPT, look for a confirmation prompt in the chat and approve it.</p>
+<h3>Still stuck?</h3>
+<p>Contact our support team and include which app you're using (Claude or ChatGPT), the exact error message, and the business account ID you tried to connect.</p>
+</article>
+
+<p id="empty" class="hidden">No guides match your search.</p></main></div>
+<footer>Chatbot Builder AI Docs &middot; <a href="https://paymegpt.com/p/hrVB7t">All docs</a> &middot; <a href="https://chatbotbuilder.ai">chatbotbuilder.ai</a></footer>
+<script>
+var q=document.getElementById('q'),A=[].slice.call(document.querySelectorAll('main article')),E=document.getElementById('empty');
+q.oninput=function(){var v=q.value.trim().toLowerCase(),n=0;A.forEach(function(a){var h=!v||a.textContent.toLowerCase().indexOf(v)>-1;a.classList.toggle('hidden',!h);if(h)n++});E.classList.toggle('hidden',n>0)};
+if(innerWidth<=900)document.getElementById('nav').removeAttribute('open');
+</script><script>(function(){if(/paymegpt\.com$/.test(location.hostname))return;var m={hrVB7t:"",R2rpMi:"telegram",hgfkRhmr:"chatbot-builder-101",UbCdL6e:"platform-guides",WTgciC:"e-commerce",ZSCgDtC:"marketing",PQcsePY:"webchat",m7chJtySY:"facebook-messenger",pHFtdCs:"instagram",gvccvETD:"whatsapp","5KP5nq3X4":"voice-phone",PjRziAg:"sms",aGQwY4PPw:"email-tiktok",HBbyxmdq:"openai",PgUvQju:"google-sheets",B3q39UEK6:"zapier",VvwRz3:"make",ZWQqqfiH9:"pabbly","7DhCmB":"gemini",n2rRH49:"claude-ai",uS4dTz:"payments",k2UdURU:"white-label","9vRfTJqiBF":"white-label-portugues",TXpk8hbq:"white-label-facebook-tiktok",ePzVi2GGm:"trainings"};var b=location.pathname.indexOf("/chatbotbuilder-docs/")===0?"/chatbotbuilder-docs/":"/";document.querySelectorAll('a[href*="paymegpt.com/p/"]').forEach(function(a){var x=a.getAttribute("href").match(/paymegpt\.com\/p\/([A-Za-z0-9]+)\/?(#.*)?$/);if(x&&m.hasOwnProperty(x[1])){a.setAttribute("href",b+(m[x[1]]?m[x[1]]+"/":"")+(x[2]||""));a.removeAttribute("target");}});})();</script>
+<script>(function(){if(/paymegpt\.com$/.test(location.hostname))return;var o=document.getElementById("q");if(!o)return;var q=o.cloneNode(true);o.parentNode.replaceChild(q,o);q.placeholder="Search all guides";var S=["","telegram","chatbot-builder-101","platform-guides","e-commerce","marketing","webchat","facebook-messenger","instagram","whatsapp","voice-phone","sms","email-tiktok","openai","google-sheets","zapier","make","pabbly","gemini","claude-ai","payments","white-label","white-label-portugues","white-label-facebook-tiktok","trainings","mcp-connectors"];var B=location.pathname.indexOf("/chatbotbuilder-docs/")===0?"/chatbotbuilder-docs/":"/";var box=document.createElement("div");box.id="cbbsr";document.body.appendChild(box);var idx=null,loading=null,sel=-1;function esc(t){return t.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}function load(){if(loading)return loading;loading=Promise.all(S.filter(function(s){return s}).map(function(s){return fetch(B+s+"/").then(function(r){return r.text()}).then(function(h){var d=new DOMParser().parseFromString(h,"text/html"),h1=d.querySelector("h1"),pn=h1?h1.textContent.trim():s,out=[];d.querySelectorAll("article[id]").forEach(function(a){var t=a.querySelector("h2,h3"),tt=t?t.textContent.trim():"",c=a.cloneNode(true);c.querySelectorAll("h2,h3,.meta").forEach(function(n){n.remove()});var bd=c.textContent.replace(/\s+/g," ").trim();out.push({u:B+s+"/#"+a.id,t:tt,p:pn,b:bd,tl:tt.toLowerCase(),bl:bd.toLowerCase()})});return out}).catch(function(){return[]})})).then(function(r){idx=[].concat.apply([],r);return idx});return loading}function pos(){var r=q.getBoundingClientRect();box.style.top=(r.bottom+8)+"px"}function snip(e,w){var i=e.bl.indexOf(w[0]);if(i<0)i=0;var st=Math.max(0,i-60),s=(st?"... ":"")+e.b.substr(st,170)+"...";s=esc(s);w.forEach(function(x){if(x.length>1&&/^[a-z0-9]+$/.test(x))s=s.replace(new RegExp("("+x+")","ig"),"<mark>$1</mark>")});return s}function run(){var v=q.value.trim().toLowerCase();sel=-1;if(v.length<2){box.style.display="none";return}pos();box.style.display="block";if(!idx){box.innerHTML='<div class="em">Searching all guides...</div>';load().then(run);return}var w=v.split(/\s+/),res=[];idx.forEach(function(e){var sc=0;for(var k=0;k<w.length;k++){var x=w[k],it=e.tl.indexOf(x)>-1,ib=e.bl.indexOf(x)>-1;if(!it&&!ib)return;sc+=it?10:1}if(e.tl.indexOf(v)>-1)sc+=20;if(e.tl.indexOf(v)===0)sc+=10;res.push([sc,e])});res.sort(function(a,b){return b[0]-a[0]});if(!res.length){box.innerHTML='<div class="em">No guides match "'+esc(v)+'". Try a shorter word.</div>';return}box.innerHTML=res.slice(0,12).map(function(r){var e=r[1];return'<a href="'+e.u+'"><i>'+esc(e.p)+"</i><b>"+esc(e.t)+"</b><p>"+snip(e,w)+"</p></a>"}).join("")+(res.length>12?'<div class="em">'+res.length+" matches. Add another word to narrow it down.</div>":"")}q.addEventListener("input",run);q.addEventListener("focus",function(){load();if(q.value.trim().length>1)run()});q.addEventListener("keydown",function(e){var L=box.querySelectorAll("a");if(e.key==="Escape"){box.style.display="none";q.blur();return}if(!L.length)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();sel=(sel+(e.key==="ArrowDown"?1:-1)+L.length)%L.length;L.forEach(function(a,i){a.classList.toggle("on",i===sel)});L[sel].scrollIntoView({block:"nearest"})}if(e.key==="Enter"){e.preventDefault();location.href=L[sel<0?0:sel].href}});box.addEventListener("click",function(e){var a=e.target.closest("a");if(a){box.style.display="none";q.blur()}});document.addEventListener("click",function(e){if(e.target!==q&&!box.contains(e.target))box.style.display="none"});window.addEventListener("resize",function(){if(box.style.display==="block")pos()});window.addEventListener("scroll",function(){if(box.style.display==="block")pos()},{passive:true})})();</script></body></html>
