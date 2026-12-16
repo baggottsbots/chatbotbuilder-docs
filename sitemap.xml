@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://docs.chatbotbuilder.ai/white-label-facebook-tiktok/</loc>
+    <lastmod>2026-12-16T04:11:06.892Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://docs.chatbotbuilder.ai/white-label-portugues/</loc>
     <lastmod>2026-12-16T04:10:57.031Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -83,11 +88,6 @@
   <url>
     <loc>https://docs.chatbotbuilder.ai/trainings/</loc>
     <lastmod>2026-12-16T04:07:15.190Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/white-label-facebook-tiktok/</loc>
-    <lastmod>2026-12-16T04:07:14.843Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
