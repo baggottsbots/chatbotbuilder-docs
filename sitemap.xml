@@ -1,6 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://docs.chatbotbuilder.ai/mcp-connectors/</loc>
+    <lastmod>2026-12-16T04:37:58.869Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/white-label/</loc>
+    <lastmod>2026-12-16T04:37:51.646Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/openai/</loc>
+    <lastmod>2026-12-16T04:28:29.734Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://docs.chatbotbuilder.ai/</loc>
+    <lastmod>2026-12-16T04:17:39.109Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://docs.chatbotbuilder.ai/trainings/</loc>
     <lastmod>2026-12-16T04:11:18.944Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -16,11 +36,6 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://docs.chatbotbuilder.ai/white-label/</loc>
-    <lastmod>2026-12-16T04:10:48.745Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
     <loc>https://docs.chatbotbuilder.ai/make/</loc>
     <lastmod>2026-12-16T04:10:37.348Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -28,11 +43,6 @@
   <url>
     <loc>https://docs.chatbotbuilder.ai/google-sheets/</loc>
     <lastmod>2026-12-16T04:10:29.408Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/openai/</loc>
-    <lastmod>2026-12-16T04:10:21.323Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -88,16 +98,6 @@
   <url>
     <loc>https://docs.chatbotbuilder.ai/telegram/</loc>
     <lastmod>2026-12-16T04:07:49.259Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/</loc>
-    <lastmod>2026-12-16T04:03:48.760Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/mcp-connectors/</loc>
-    <lastmod>2026-12-16T04:03:35.081Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
