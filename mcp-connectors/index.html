@@ -310,6 +310,7 @@
 <a href="#claude-permissions">Set Tool Permissions in Claude</a>
 <a href="#chatgpt">Connect to ChatGPT</a>
 <a href="#multiple">Connect More Than One Account</a>
+<a href="#white-label">White Label: Use Your Own Domain</a>
 <a href="#prompts">What You Can Ask</a>
 <a href="#security">Security, Access and Disconnecting</a>
 <a href="#troubleshooting">Troubleshooting</a>
@@ -345,6 +346,7 @@
 <li>The connector's server URL:</li></ul>
 <pre>https://app.chatgptbuilder.io/mcp/</pre>
 <div class="note">Copy the URL exactly, including <code>https://</code> and the slash at the end. The connector runs on our <code>app.chatgptbuilder.io</code> domain, so that's the name you'll see on the sign-in and approval screens.</div>
+<div class="note"><strong>Running a White Label?</strong> Use your own dashboard domain in the same format, for example <code>https://app.youragency.com/mcp/</code>. See <a href="#white-label">White Label: Use Your Own Domain</a>.</div>
 <h3>Which app should I use?</h3>
 <ul><li><strong>Claude:</strong> works on the web at claude.ai and in the Claude desktop and mobile apps once it's added. It's the quickest to set up.</li>
 <li><strong>ChatGPT:</strong> has to be set up at chatgpt.com in a web browser, not in the ChatGPT app. Once it's added, you can use it in your chats (see <a href="#chatgpt">Connect to ChatGPT</a>).</li></ul>
@@ -436,6 +438,36 @@
 <li>Allow access as usual.</li></ol>
 <p>Then you can mention both in one message and compare them. For example, in ChatGPT: <em>"@CBB and @CBB2, compare these accounts: total contacts, new contacts in the last 30 days, total and active flows, and AI agents."</em> You get a side-by-side table built from both accounts.</p>
 <div class="note">Give each connector a clear name. When several are connected, the AI uses the names to decide which account you mean.</div>
+</article>
+
+<article id="white-label"><h2>White Label: Use Your Own Domain</h2><div class="meta">Updated 2026-12-15</div>
+<p>If you run a <a href="https://paymegpt.com/p/k2UdURU">White Label</a> version of Chatbot Builder AI, you and your clients connect through <strong>your own app domain</strong> instead of ours. The sign-in and approval screens then run on your domain, under your brand.</p>
+<h3>The URL format</h3>
+<p>Take the domain your White Label dashboard runs on, put <code>https://</code> in front and <code>/mcp/</code> at the end:</p>
+<pre>https://YOUR-APP-DOMAIN/mcp/</pre>
+<div class="tw"><table><tr><th>Platform</th><th>Server URL</th></tr>
+<tr><td>Chatbot Builder AI</td><td><code>https://app.chatgptbuilder.io/mcp/</code></td></tr>
+<tr><td>Your White Label (example)</td><td><code>https://app.youragency.com/mcp/</code></td></tr>
+<tr><td>Another example</td><td><code>https://dashboard.youragency.com/mcp/</code></td></tr></table></div>
+<div class="note">Use the exact subdomain your <strong>dashboard</strong> runs on, the address you and your clients use to log in. Not your marketing website, unless the dashboard runs there too. Keep the slash at the end.</div>
+<h3>Before you share it: check your domain</h3>
+<ol><li>Make sure your custom domain is set up in your White Label settings and loads over <code>https://</code> with a valid SSL certificate.</li>
+<li>Open this address in a browser, with your domain in place of the example:<pre>https://app.youragency.com/.well-known/oauth-authorization-server</pre></li>
+<li>You should see a page of settings text that starts with <code>"issuer"</code> and shows <strong>your</strong> domain. That means the connector is ready on your domain.</li>
+<li>If you see an error or "not found", your domain isn't ready for the connector yet. Check your custom domain setup, or contact our support team.</li></ol>
+<h3>Connect it</h3>
+<p>Follow the same steps as <a href="#claude">Connect to Claude</a> or <a href="#chatgpt">Connect to ChatGPT</a>, and paste your own URL in the server URL field. Then:</p>
+<ul><li>The sign-in, <strong>Select a business account</strong> and <strong>Authorize access</strong> screens open on your domain.</li>
+<li>Users sign in with their login on <strong>your</strong> platform and can only pick accounts they have access to there.</li>
+<li>On the Authorize access screen, the client and callback domains still show <code>claude.ai</code> for Claude, or ChatGPT's domain for ChatGPT. That's expected.</li></ul>
+<h3>Give your clients the setup details</h3>
+<ul><li>Name the connector after your brand (for example <code>YourAgency AI</code>) instead of Chatbot Builder AI.</li>
+<li>For ChatGPT, upload your own icon: a PNG, 256 x 256 px or larger, 10 KB max.</li>
+<li>You're welcome to copy the Claude and ChatGPT steps from this page into your own help docs. Just swap in your server URL and brand name.</li></ul>
+<h3>Troubleshooting on a White Label domain</h3>
+<ul><li><strong>"Couldn't find an MCP server at this URL":</strong> check you used the dashboard subdomain, included <code>/mcp/</code> at the end, and that the domain's SSL certificate is valid.</li>
+<li><strong>Sign-in shows the wrong brand or platform:</strong> the URL points at the wrong domain. Remove the connector and add it again with your White Label URL.</li>
+<li><strong>A client can't see their account:</strong> their login on your platform needs access to that business account. Check their team permissions.</li></ul>
 </article>
 
 <article id="prompts"><h2>What You Can Ask</h2><div class="meta">Updated 2026-12-15</div>
