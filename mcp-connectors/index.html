@@ -5,13 +5,13 @@
 
 <!-- SEO Meta Tags -->
 <title>MCP App Connectors | Chatbot Builder AI Docs</title>
-<meta name="description" content="Connect your Chatbot Builder AI account to Claude and ChatGPT with the MCP connector. Setup steps, permissions, multiple accounts, example prompts and troubleshooting." />
+<meta name="description" content="How to connect Chatbot Builder AI to ChatGPT or Claude using MCP. Server URL, setup steps, choosing business accounts, example prompts, White Label domains and troubleshooting." />
 <meta property="og:title" content="MCP App Connectors | Chatbot Builder AI Docs" />
-<meta property="og:description" content="Connect your Chatbot Builder AI account to Claude and ChatGPT with the MCP connector. Setup steps, permissions, multiple accounts, example prompts and troubleshooting." />
+<meta property="og:description" content="How to connect Chatbot Builder AI to ChatGPT or Claude using MCP. Server URL, setup steps, choosing business accounts, example prompts, White Label domains and troubleshooting." />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="MCP App Connectors | Chatbot Builder AI Docs" />
-<meta name="twitter:description" content="Connect your Chatbot Builder AI account to Claude and ChatGPT with the MCP connector. Setup steps, permissions, multiple accounts, example prompts and troubleshooting." />
+<meta name="twitter:description" content="How to connect Chatbot Builder AI to ChatGPT or Claude using MCP. Server URL, setup steps, choosing business accounts, example prompts, White Label domains and troubleshooting." />
 <!-- End SEO Meta Tags -->
 <script data-lp-token-hydrate>
 (function(){try{
@@ -302,23 +302,39 @@
 <link rel="stylesheet" href="styles.css">
 </head><body id="top">
 <header class="top"><div class="in"><a class="logo" href="https://paymegpt.com/p/hrVB7t"><img src="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png" alt="Chatbot Builder AI"><b>Chatbot Builder AI</b><span>Docs</span></a><input id="q" type="search" placeholder="Search these guides" aria-label="Search"></div></header>
-<section class="hero"><div class="in"><div class="crumb"><a href="https://paymegpt.com/p/hrVB7t">Docs</a> / MCP App Connectors</div><h1>MCP App Connectors</h1><p>Use your Chatbot Builder AI account from inside Claude and ChatGPT. Ask questions about your contacts, build flows and agents, and manage your account in plain English.</p></div></section>
-<div class="wrap"><aside><details id="nav" open><summary>On this page</summary><h4>On this page</h4>
+<section class="hero"><div class="in"><div class="crumb"><a href="https://paymegpt.com/p/hrVB7t">Docs</a> / MCP App Connectors</div><h1>MCP App Connectors</h1><p>Connect Chatbot Builder AI to ChatGPT or Claude using MCP. Ask questions about your business, build automation flows, review pipelines and manage your accounts in plain English.</p></div></section>
+<div class="wrap"><aside><details id="nav" open><summary>On this page</summary><h4>Start here</h4>
+<a href="#which">Which Guide Do I Need?</a>
 <a href="#overview">What the MCP Connector Does</a>
 <a href="#before">Before You Start</a>
-<a href="#claude">Connect to Claude</a>
-<a href="#claude-permissions">Set Tool Permissions in Claude</a>
-<a href="#chatgpt">Connect to ChatGPT</a>
-<a href="#multiple">Connect More Than One Account</a>
-<a href="#white-label">White Label: Use Your Own Domain</a>
+<h4>Connect</h4>
+<a href="#claude">Connect Claude</a>
+<a href="#chatgpt">Connect ChatGPT</a>
+<a href="#accounts">Choose Your Business Accounts</a>
+<a href="#test">Test Your Connection</a>
+<h4>Use it</h4>
 <a href="#prompts">What You Can Ask</a>
-<a href="#security">Security, Access and Disconnecting</a>
+<a href="#claude-permissions">Set Tool Permissions in Claude</a>
+<h4>Manage</h4>
+<a href="#manage">Add or Remove Accounts</a>
+<a href="#disconnect">Disconnect</a>
+<a href="#white-label">White Label: Use Your Own Domain</a>
+<a href="#security">Security and Access</a>
 <a href="#troubleshooting">Troubleshooting</a>
 <h4>More</h4><a href="https://paymegpt.com/p/hrVB7t">&larr; All docs</a><a href="https://paymegpt.com/p/HBbyxmdq">OpenAI</a><a href="https://paymegpt.com/p/n2rRH49">Claude AI</a><a href="https://paymegpt.com/p/hgfkRhmr">Chatbot Builder 101</a>
 </details></aside><main>
 
-<article id="overview"><h2>What the MCP Connector Does</h2><div class="meta">Updated 2026-12-15</div>
-<p>The Chatbot Builder AI MCP connector links your account to AI apps that support the Model Context Protocol (MCP), such as <strong>Claude</strong> and <strong>ChatGPT</strong>. Once it's connected, the AI can read your account data and take actions in it for you, instead of just explaining how.</p>
+<article id="which"><h2>Which Guide Do I Need?</h2><div class="meta">Updated 2026-12-17</div>
+<p>There are two different ways Chatbot Builder AI (CBB) works with ChatGPT and Claude. They sound alike, but they do opposite jobs:</p>
+<div class="tw"><table><tr><th>You want to</th><th>Use this guide</th><th>What you need</th></tr>
+<tr><td>Run your account from ChatGPT or Claude</td><td><strong>MCP connector</strong> (this page). You ask the AI app to look things up, build flows and review pipelines in your account.</td><td>Your Chatbot Builder AI login. No API key.</td></tr>
+<tr><td>Have Claude answer your customers</td><td><a href="https://paymegpt.com/p/n2rRH49">Claude AI integration</a>. Claude models power your AI Agents and flows.</td><td>A Claude Developer API key.</td></tr>
+<tr><td>Have OpenAI answer your customers</td><td><a href="https://paymegpt.com/p/HBbyxmdq">OpenAI integration</a>. OpenAI models power your AI Agents and flows.</td><td>An OpenAI API key.</td></tr></table></div>
+<div class="note"><strong>The short version:</strong> with MCP, the AI app works <em>inside your account</em> for you. With an API key, the AI model works <em>inside your bot</em> for your customers. They are separate, and you can use both at the same time.</div>
+</article>
+
+<article id="overview"><h2>What the MCP Connector Does</h2><div class="meta">Updated 2026-12-17</div>
+<p>The MCP connector links your account to AI apps that support the Model Context Protocol (MCP), such as <strong>Claude</strong> and <strong>ChatGPT</strong>. Once it's connected, the AI can read your account data and take actions in it for you, instead of just explaining how.</p>
 <p>For example, you can ask <em>"How many contacts does my Chatbot Builder AI account have?"</em> and get the real number from your account in a few seconds.</p>
 <h3>What it covers</h3>
 <p>The connector gives the AI more than 240 tools across your whole account:</p>
@@ -336,192 +352,194 @@
 <tr><td>E-commerce</td><td>Manage products and variants, and view orders</td></tr>
 <tr><td>Templates</td><td>Install templates and save account templates</td></tr>
 <tr><td>Administration</td><td>Manage permissions, teams and account settings</td></tr></table></div>
-<div class="note">The connector only does what your own login is allowed to do. It never gets more access than you have in Chatbot Builder AI.</div>
+<div class="note">The connector only does what your own login is allowed to do. Connecting through MCP never gives the AI more access than you have in Chatbot Builder AI. The tools you see depend on your account's features and your user role.</div>
 </article>
 
-<article id="before"><h2>Before You Start</h2><div class="meta">Updated 2026-12-15</div>
+<article id="before"><h2>Before You Start</h2><div class="meta">Updated 2026-12-17</div>
 <h3>What you need</h3>
-<ul><li>A Chatbot Builder AI login with access to the business account you want to connect.</li>
-<li>A Claude or ChatGPT plan that allows custom connectors. Custom MCP connectors are a paid feature in both apps, and some business or team workspaces need an admin to turn them on first.</li>
-<li>The connector's server URL:</li></ul>
-<pre>https://app.chatgptbuilder.io/mcp/</pre>
-<div class="note">Copy the URL exactly, including <code>https://</code> and the slash at the end. The connector runs on our <code>app.chatgptbuilder.io</code> domain, so that's the name you'll see on the sign-in and approval screens.</div>
-<div class="note"><strong>Running a White Label?</strong> Use your own dashboard domain in the same format, for example <code>https://app.youragency.com/mcp/</code>. See <a href="#white-label">White Label: Use Your Own Domain</a>.</div>
-<h3>Which app should I use?</h3>
-<ul><li><strong>Claude:</strong> works on the web at claude.ai and in the Claude desktop and mobile apps once it's added. It's the quickest to set up.</li>
-<li><strong>ChatGPT:</strong> has to be set up at chatgpt.com in a web browser, not in the ChatGPT app. Once it's added, you can use it in your chats (see <a href="#chatgpt">Connect to ChatGPT</a>).</li></ul>
-<p>You can connect both apps to the same account at the same time.</p>
+<ul><li>A Chatbot Builder AI login with access to the business accounts you want to connect.</li>
+<li>A Claude or ChatGPT plan that allows custom connectors. Some business and team workspaces need an admin to turn them on first.</li>
+<li>These connection details:</li></ul>
+<div class="tw"><table><tr><th>Setting</th><th>Value</th></tr>
+<tr><td>Name</td><td><code>Chatbot Builder AI</code></td></tr>
+<tr><td>MCP Server URL</td><td><code>https://app.chatgptbuilder.io/mcp</code></td></tr>
+<tr><td>Authentication</td><td>OAuth (you sign in with your CBB login, no API key)</td></tr></table></div>
+<div class="note">Copy the URL exactly, starting with <code>https://app.</code> and ending with <code>/mcp</code>. Don't add a language code, a page path or an account ID. This address is meant for AI apps, so it shows an error if you open it in a browser tab. That's normal.</div>
+<div class="note"><strong>On a White Label?</strong> Use your own dashboard domain with <code>/mcp</code> at the end, for example <code>https://app.youragency.com/mcp</code>. See <a href="#white-label">White Label: Use Your Own Domain</a>.</div>
+<h3>The setup at a glance</h3>
+<ol><li><strong>Add the connector</strong> in <a href="#claude">Claude</a> or <a href="#chatgpt">ChatGPT</a> using the URL above.</li>
+<li><strong>Sign in</strong> with your Chatbot Builder AI login.</li>
+<li><strong>Choose the business accounts</strong> the AI is allowed to use (<a href="#accounts">details</a>).</li>
+<li><strong>Test it</strong> with a read-only question (<a href="#test">details</a>).</li></ol>
+<p>You can connect both apps to the same account at the same time. Claude works on the web and in the desktop and mobile apps once it's added. ChatGPT has to be set up at chatgpt.com in a web browser.</p>
 </article>
 
-<article id="claude"><h2>Connect to Claude</h2><div class="meta">Updated 2026-12-15</div>
+<article id="claude"><h2>Connect Claude</h2><div class="meta">Updated 2026-12-17</div>
 <p>You add Chatbot Builder AI to Claude as a <strong>custom connector</strong>, then sign in and approve access. It takes about two minutes.</p>
 <h3>Step 1: Add the custom connector</h3>
 <ol><li>Go to <a href="https://claude.ai" target="_blank">claude.ai</a> and sign in. If you're on a phone, use the browser for this step.</li>
-<li>Open Claude's connector settings. Depending on your version this is <strong>Settings &gt; Connectors</strong> or <strong>Customize &gt; Connectors</strong> (newer versions may list connectors under <strong>Plugins</strong>).</li>
-<li>Click the <strong>+</strong> button, then <strong>Add custom connector</strong>.</li>
-<li>Give it a name you'll recognize, such as <code>Chatbot Builder AI</code>, and paste the server URL in <strong>Server URL</strong>:<pre>https://app.chatgptbuilder.io/mcp/</pre></li>
-<li>Claude shows a notice that Anthropic hasn't verified this connector. That's normal for any custom connector that isn't in Claude's directory. Click <strong>Continue anyway</strong> (or <strong>Add</strong>) to go on.</li></ol>
-<h3>Step 2: Sign in and pick your business account</h3>
-<ol><li>Claude opens a Chatbot Builder AI window on <code>app.chatgptbuilder.io</code>. If you aren't signed in, sign in with your normal Chatbot Builder AI login.</li>
-<li>On <strong>Select a business account</strong>, choose the account you want Claude to use from the <strong>Business account</strong> menu. Each entry shows the account name and its account ID in brackets.</li>
-<li>Don't see the account? Click <strong>More accounts</strong> to see every account your login can access.</li>
-<li>Click <strong>Continue</strong>.</li></ol>
-<h3>Step 3: Review and allow access</h3>
-<p>The <strong>Authorize access</strong> screen shows exactly what you're approving. Check each line:</p>
-<ul><li><strong>Application:</strong> Claude.</li>
-<li><strong>Client identity domain:</strong> <code>claude.ai</code>.</li>
-<li><strong>Business account:</strong> the account name and ID you picked in Step 2.</li>
-<li><strong>Callback domain:</strong> <code>claude.ai</code> (the full address is <code>https://claude.ai/api/mcp/auth_callback</code>).</li>
-<li><strong>Access requested:</strong> read business data and make changes within your current account permissions. This access lasts until you disconnect it.</li></ul>
-<p>If everything matches, click <strong>Allow</strong>. If anything looks wrong, especially a domain other than <code>claude.ai</code>, click <strong>Deny</strong>.</p>
-<h3>Step 4: Confirm it worked</h3>
-<ol><li>You're sent back to Claude, and the connector now shows <strong>Added</strong>.</li>
-<li>Start a new chat and ask something simple, for example: <em>"How many contacts does my Chatbot Builder AI account have?"</em></li>
-<li>Claude loads the Chatbot Builder AI tools, looks it up, and answers with the real number.</li></ol>
-<div class="note">If Claude doesn't use the connector, make sure it's switched on for that chat in the tools menu (the <strong>+</strong> or tools button in the message box), then ask again.</div>
+<li>Open <strong>Connectors</strong>. Depending on your version this is under <strong>Settings &gt; Connectors</strong> or <strong>Customize &gt; Connectors</strong>.</li>
+<li>Click <strong>Add custom connector</strong>.</li>
+<li>Name it <code>Chatbot Builder AI</code> and paste the server URL:<pre>https://app.chatgptbuilder.io/mcp</pre></li>
+<li>Claude shows a notice that Anthropic hasn't verified this connector. That's normal for any custom connector that isn't in Claude's directory. Click <strong>Add</strong> to go on. Sign-in uses OAuth and is set up automatically.</li></ol>
+<h3>Step 2: Sign in and choose your accounts</h3>
+<ol><li>Claude opens a Chatbot Builder AI window on <code>app.chatgptbuilder.io</code>. Sign in with your normal login if asked.</li>
+<li>Choose the business accounts you want Claude to use. See <a href="#accounts">Choose Your Business Accounts</a> for the two options.</li>
+<li>On the approval screen, check that the application is <strong>Claude</strong>, the domain is <code>claude.ai</code>, and the accounts are the ones you picked.</li>
+<li>Click <strong>Allow</strong>. If anything looks wrong, especially a domain other than <code>claude.ai</code>, click <strong>Deny</strong>.</li></ol>
+<h3>Step 3: Use it in a chat</h3>
+<ol><li>Start a new conversation.</li>
+<li>Turn on <strong>Chatbot Builder AI</strong> in the connectors menu (the <strong>+</strong> or tools button in the message box).</li>
+<li>Run the checks in <a href="#test">Test Your Connection</a>.</li></ol>
+<div class="note">On a managed Claude workspace (Team or Enterprise), an administrator may need to approve custom connectors before you can add one.</div>
 </article>
 
-<article id="claude-permissions"><h2>Set Tool Permissions in Claude</h2><div class="meta">Updated 2026-12-15</div>
-<p>You decide whether Claude can use the Chatbot Builder AI tools on its own or has to ask you first. Open the connector in Claude's connector settings and go to the <strong>Permissions</strong> tab.</p>
-<h3>The two tool groups</h3>
-<ul><li><strong>Read-only tools</strong> look things up without changing anything: contact counts, reports, flows, conversations.</li>
-<li><strong>Write/delete tools</strong> change your account: creating flows and agents, editing contacts, moving pipeline cards, deleting things.</li></ul>
-<h3>The settings</h3>
-<ul><li><strong>Always allow:</strong> Claude uses the tools without asking.</li>
-<li><strong>Needs approval:</strong> Claude asks you before each use.</li>
-<li><strong>Always ask:</strong> Claude asks every time, even in Auto mode.</li></ul>
-<p>You can set a whole group at once, or expand a group with the arrow and set single tools, such as <strong>Check pipeline access</strong>.</p>
-<div class="note"><strong>Our recommendation to start:</strong> set Read-only tools to <strong>Always allow</strong> and Write/delete tools to <strong>Needs approval</strong>. You get fast answers, and you still see every change before it happens. Loosen it once you're comfortable.</div>
-<div class="warn">In Claude's <strong>Auto mode</strong>, an automated check blocks actions it flags as risky, but Claude may otherwise act without asking, even on tools set to <strong>Needs approval</strong>. If you want Claude to always stop and ask before a tool runs in Auto mode, set that tool to <strong>Always ask</strong>.</div>
-</article>
-
-<article id="chatgpt"><h2>Connect to ChatGPT</h2><div class="meta">Updated 2026-12-15</div>
+<article id="chatgpt"><h2>Connect ChatGPT</h2><div class="meta">Updated 2026-12-17</div>
 <p>ChatGPT adds Chatbot Builder AI as a <strong>custom MCP server</strong>, which then shows up as a plugin you can use in any chat.</p>
-<div class="warn"><strong>This has to be done on the web.</strong> Go to <a href="https://chatgpt.com" target="_blank">chatgpt.com</a> in a browser (Safari or Chrome works fine on a phone). The ChatGPT app doesn't have this option, so if your phone offers to <strong>Open in the ChatGPT app</strong>, ignore it and stay in the browser.</div>
-<h3>Step 1: Open Plugins</h3>
+<div class="warn"><strong>This has to be done on the web.</strong> Go to <a href="https://chatgpt.com" target="_blank">chatgpt.com</a> in a browser (Safari or Chrome works fine on a phone). If your phone offers to <strong>Open in the ChatGPT app</strong>, ignore it and stay in the browser.</div>
+<h3>Step 1: Add the custom MCP server</h3>
 <ol><li>Sign in at <a href="https://chatgpt.com" target="_blank">chatgpt.com</a>.</li>
-<li>Open the sidebar (the panel icon at the top left) and click <strong>Plugins</strong>. You can also get there from your profile menu: <strong>Settings &gt; Integrations &gt; Plugins</strong>.</li></ol>
-<h3>Step 2: Add the custom MCP server</h3>
-<ol><li>On the <strong>Plugins</strong> page, click the <strong>Add</strong> button at the top right.</li>
-<li>From the menu, choose <strong>Add custom MCP server</strong>. (Skip <em>Create plugin</em> and <em>Upload plugin archive</em>; those are for something else.)</li></ol>
-<h3>Step 3: Fill in the form</h3>
-<ul><li><strong>Icon (optional):</strong> PNG only, 256 x 256 px or larger, 10 KB max. You can use our logo: <a href="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png" target="_blank">download the Chatbot Builder AI icon</a> (256 x 256, 7 KB).</li>
-<li><strong>Name:</strong> something you'll recognize, such as <code>Chatbot Builder AI</code> or <code>CBB</code>. This is the name you'll use to pick it in chats.</li>
-<li><strong>Description (optional):</strong> for example <code>My Chatbot Builder AI account</code>.</li>
-<li><strong>Connection:</strong> leave it on <strong>Server URL</strong> (not Tunnel) and paste:<pre>https://app.chatgptbuilder.io/mcp/</pre></li>
-<li><strong>Authentication:</strong> choose <strong>OAuth</strong>.</li>
-<li><strong>Advanced OAuth settings:</strong> leave these alone. ChatGPT discovers our sign-in settings automatically.</li>
-<li>Read the warning (<em>Custom MCP servers introduce risk</em>), then tick <strong>I understand and want to continue</strong>.</li></ul>
-<p>Click the button at the bottom of the form to create it.</p>
-<h3>Step 4: Sign in and allow access</h3>
+<li>Open the sidebar and click <strong>Plugins</strong>. You can also get there from your profile menu: <strong>Settings &gt; Integrations &gt; Plugins</strong>.</li>
+<li>Click <strong>Add</strong> at the top right, then choose <strong>Add custom MCP server</strong>. (Skip <em>Create plugin</em> and <em>Upload plugin archive</em>.)</li></ol>
+<h3>Step 2: Fill in the form</h3>
+<ul><li><strong>Name:</strong> <code>Chatbot Builder AI</code>. This is the name you'll pick in chats.</li>
+<li><strong>Connection:</strong> leave it on <strong>Server URL</strong> and paste:<pre>https://app.chatgptbuilder.io/mcp</pre></li>
+<li><strong>Authentication:</strong> choose <strong>OAuth</strong>. Leave the advanced OAuth settings alone; ChatGPT finds them automatically.</li>
+<li><strong>Icon (optional):</strong> PNG only, 256 x 256 px or larger, 10 KB max. You can <a href="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png" target="_blank">download the Chatbot Builder AI icon</a>.</li>
+<li>Read the warning about custom MCP servers, tick <strong>I understand and want to continue</strong>, and create the connection.</li></ul>
+<h3>Step 3: Sign in and choose your accounts</h3>
 <ol><li>A Chatbot Builder AI window opens on <code>app.chatgptbuilder.io</code>. Sign in if asked.</li>
-<li>On <strong>Select a business account</strong>, pick the account (use <strong>More accounts</strong> if it isn't listed) and click <strong>Continue</strong>.</li>
-<li>On <strong>Authorize access</strong>, check that the application is ChatGPT and the business account is the right one, then click <strong>Allow</strong>.</li></ol>
-<p>The new plugin now appears in your <strong>Plugins</strong> list under the name you gave it.</p>
-<h3>Step 5: Set its permissions</h3>
-<p>In <strong>Settings &gt; Integrations &gt; Plugins</strong>, each plugin shows when it asks for your approval. Tap the plugin to change it.</p>
+<li>Choose the business accounts you want ChatGPT to use. See <a href="#accounts">Choose Your Business Accounts</a>.</li>
+<li>Check that the application is ChatGPT and the accounts are right, then click <strong>Allow</strong>.</li>
+<li>Review the list of available tools and finish the installation.</li></ol>
+<h3>Step 4: Set its permissions</h3>
+<p>In <strong>Settings &gt; Integrations &gt; Plugins</strong>, open the plugin to choose when it asks for your approval.</p>
 <ul><li><strong>Allow low-risk tools:</strong> ChatGPT runs lookups on its own and asks before anything that changes your account. This is the default and our recommendation to start.</li>
 <li><strong>Allow all tools:</strong> ChatGPT runs every tool, including changes, without asking. Only choose this once you trust how you're using it.</li></ul>
-<p>The <strong>Default permission</strong> setting at the top of the page controls what new plugins start with.</p>
-<h3>Step 6: Use it in a chat</h3>
-<ol><li>Start a new chat. In the message box, type <code>@</code> and pick your Chatbot Builder AI plugin, or tap <strong>Plugins</strong> above the message box and select it.</li>
-<li>Ask your question, for example: <em>"How many contacts does my account have?"</em></li>
-<li>When ChatGPT wants to change something in your account, it asks you to confirm. Check what it's about to do before you approve.</li></ol>
-<div class="note">Don't see <strong>Add custom MCP server</strong>? Custom MCP servers depend on your ChatGPT plan, and in Business, Enterprise and Edu workspaces an admin has to allow them first. OpenAI's guide <a href="https://developers.openai.com/api/docs/guides/custom-mcp-server" target="_blank">Add custom MCP server</a> has the latest details.</div>
+<h3>Step 5: Use it in a chat</h3>
+<ol><li>Start a new conversation, type <code>@</code> and select <strong>Chatbot Builder AI</strong>.</li>
+<li>Run the checks in <a href="#test">Test Your Connection</a>.</li></ol>
+<div class="note">Don't see <strong>Add custom MCP server</strong>? Menu names and availability depend on your ChatGPT plan, and in Business, Enterprise and Edu workspaces an admin has to allow custom MCP servers first. OpenAI's guide <a href="https://developers.openai.com/api/docs/guides/custom-mcp-server" target="_blank">Add custom MCP server</a> has the latest details.</div>
 </article>
 
-<article id="multiple"><h2>Connect More Than One Account</h2><div class="meta">Updated 2026-12-15</div>
-<p>Each connection is tied to <strong>one</strong> business account. If you manage several accounts (for example your own account plus client accounts), add the connector once for each account.</p>
-<ol><li>Add another custom connector using the same server URL.</li>
-<li>Give it a different name so you can tell them apart, for example <code>CBB</code> and <code>CBB2</code>, or the client's name.</li>
-<li>When you reach <strong>Select a business account</strong>, pick the other account (use <strong>More accounts</strong> if it isn't listed).</li>
-<li>Allow access as usual.</li></ol>
-<p>Then you can mention both in one message and compare them. For example, in ChatGPT: <em>"@CBB and @CBB2, compare these accounts: total contacts, new contacts in the last 30 days, total and active flows, and AI agents."</em> You get a side-by-side table built from both accounts.</p>
-<div class="note">Give each connector a clear name. When several are connected, the AI uses the names to decide which account you mean.</div>
+<article id="accounts"><span id="multiple"></span><h2>Choose Your Business Accounts</h2><div class="meta">Updated 2026-12-17</div>
+<p>During sign-in you decide which business accounts the AI app may use. You have two options:</p>
+<div class="tw"><table><tr><th>Option</th><th>What it does</th><th>Best for</th></tr>
+<tr><td>Selected accounts only</td><td>You tick the accounts to connect. Nothing else is shared. You can add more later.</td><td>Most people, and anyone who manages client accounts.</td></tr>
+<tr><td>All current and future accounts</td><td>Connects every eligible account on your profile, including accounts you create or join later.</td><td>Owners who want the AI to work across everything without updating the list.</td></tr></table></div>
+<p>Review your selection and the requested permissions, then click <strong>Allow</strong>.</p>
+<ul><li><strong>Your permissions still apply.</strong> The AI works inside your existing role on each account. It can't see or change anything you can't.</li>
+<li><strong>ChatGPT and Claude are separate.</strong> Each app has its own connection, so you can authorize different accounts for each one.</li>
+<li><strong>Name the account in your prompts.</strong> When more than one account is connected, say the business name or account ID so the AI works in the right one.</li>
+<li><strong>You can change this any time.</strong> See <a href="#manage">Add or Remove Accounts</a>.</li></ul>
 </article>
 
-<article id="white-label"><h2>White Label: Use Your Own Domain</h2><div class="meta">Updated 2026-12-15</div>
-<p>If you run a <a href="https://paymegpt.com/p/k2UdURU">White Label</a> version of Chatbot Builder AI, you and your clients connect through <strong>your own app domain</strong> instead of ours. The sign-in and approval screens then run on your domain, under your brand.</p>
-<h3>The URL format</h3>
-<p>Take the domain your White Label dashboard runs on, put <code>https://</code> in front and <code>/mcp/</code> at the end:</p>
-<pre>https://YOUR-APP-DOMAIN/mcp/</pre>
-<div class="tw"><table><tr><th>Platform</th><th>Server URL</th></tr>
-<tr><td>Chatbot Builder AI</td><td><code>https://app.chatgptbuilder.io/mcp/</code></td></tr>
-<tr><td>Your White Label (example)</td><td><code>https://app.youragency.com/mcp/</code></td></tr>
-<tr><td>Another example</td><td><code>https://dashboard.youragency.com/mcp/</code></td></tr></table></div>
-<div class="note">Use the exact subdomain your <strong>dashboard</strong> runs on, the address you and your clients use to log in. Not your marketing website, unless the dashboard runs there too. Keep the slash at the end.</div>
-<h3>Before you share it: check your domain</h3>
-<ol><li>Make sure your custom domain is set up in your White Label settings and loads over <code>https://</code> with a valid SSL certificate.</li>
-<li>Open this address in a browser, with your domain in place of the example:<pre>https://app.youragency.com/.well-known/oauth-authorization-server</pre></li>
-<li>You should see a page of settings text that starts with <code>"issuer"</code> and shows <strong>your</strong> domain. That means the connector is ready on your domain.</li>
-<li>If you see an error or "not found", your domain isn't ready for the connector yet. Check your custom domain setup, or contact our support team.</li></ol>
-<h3>Connect it</h3>
-<p>Follow the same steps as <a href="#claude">Connect to Claude</a> or <a href="#chatgpt">Connect to ChatGPT</a>, and paste your own URL in the server URL field. Then:</p>
-<ul><li>The sign-in, <strong>Select a business account</strong> and <strong>Authorize access</strong> screens open on your domain.</li>
-<li>Users sign in with their login on <strong>your</strong> platform and can only pick accounts they have access to there.</li>
-<li>On the Authorize access screen, the client and callback domains still show <code>claude.ai</code> for Claude, or ChatGPT's domain for ChatGPT. That's expected.</li></ul>
-<h3>Give your clients the setup details</h3>
-<ul><li>Name the connector after your brand (for example <code>YourAgency AI</code>) instead of Chatbot Builder AI.</li>
-<li>For ChatGPT, upload your own icon: a PNG, 256 x 256 px or larger, 10 KB max.</li>
-<li>You're welcome to copy the Claude and ChatGPT steps from this page into your own help docs. Just swap in your server URL and brand name.</li></ul>
-<h3>Troubleshooting on a White Label domain</h3>
-<ul><li><strong>"Couldn't find an MCP server at this URL":</strong> check you used the dashboard subdomain, included <code>/mcp/</code> at the end, and that the domain's SSL certificate is valid.</li>
-<li><strong>Sign-in shows the wrong brand or platform:</strong> the URL points at the wrong domain. Remove the connector and add it again with your White Label URL.</li>
-<li><strong>A client can't see their account:</strong> their login on your platform needs access to that business account. Check their team permissions.</li></ul>
+<article id="test"><h2>Test Your Connection</h2><div class="meta">Updated 2026-12-17</div>
+<p>Start with read-only questions, so nothing in your account changes while you confirm it works.</p>
+<h3>Check 1: Are the right accounts connected?</h3>
+<pre>List all my connected Chatbot Builder AI business accounts, including their names and account IDs. Do not make any changes.</pre>
+<p>The accounts that come back should match the ones you authorized.</p>
+<h3>Check 2: Can it read your data?</h3>
+<pre>Show me the first five automation flows in my business account and identify which ones are active. Do not modify or publish anything.</pre>
+<p>If both answers look right, you're connected. If the AI doesn't use the connector, see <a href="#troubleshooting">Troubleshooting</a>.</p>
 </article>
 
-<article id="prompts"><h2>What You Can Ask</h2><div class="meta">Updated 2026-12-15</div>
+<article id="prompts"><h2>What You Can Ask</h2><div class="meta">Updated 2026-12-17</div>
 <p>Talk to it the way you'd brief a team member. Name the account if you've connected more than one, and be specific about what you want changed.</p>
+<h3>See what's available</h3>
+<pre>Show me all the tools available through my Chatbot Builder AI MCP connection and explain how I can use them to manage my business.</pre>
 <h3>Questions and reports</h3>
 <ul><li>"How many contacts does my account have, and how many were added in the last 30 days?"</li>
+<li>"Review my sales pipeline and summarize all open opportunities by stage. Include the number in each stage without modifying any records."</li>
 <li>"List my active flows and which ones haven't run this month."</li>
-<li>"Break my contacts down by tag and by channel."</li>
-<li>"Analyze last week's conversations and tell me the most common customer complaints."</li>
-<li>"Did we have a bulk import recently? Show me which days had unusual spikes in new contacts."</li></ul>
+<li>"Analyze last week's conversations and tell me the most common customer complaints."</li></ul>
 <h3>Building</h3>
+<pre>Create a draft automation flow called Welcome Flow. Add a welcome message with two buttons for Sales and Support. Connect each button to an appropriate response, validate the flow, and provide the editor link. Do not publish the flow or send any messages.</pre>
+<p>Open the editor link in Chatbot Builder AI to review the new flow before you publish it. More ideas:</p>
 <ul><li>"Build an AI customer support agent for a restaurant that answers questions about hours, menu and reservations."</li>
-<li>"Create and publish a lead qualification flow that asks for name, email, budget and timeline."</li>
 <li>"Build a sales CRM pipeline with the stages New Lead, Contacted, Proposal Sent, Won and Lost."</li>
 <li>"Set up a comment automation on Instagram that replies to the keyword PRICE with our pricing flow."</li></ul>
 <h3>Day-to-day work</h3>
 <ul><li>"Tag every contact who mentioned 'refund' this week with refund-request."</li>
 <li>"Switch the conversation with this contact from bot to human and assign it to me."</li>
 <li>"Show my appointments for tomorrow."</li></ul>
-<div class="note">For big changes, ask the AI to show you its plan first, for example: "Tell me what you're going to change before you do it." Then approve it.</div>
+<div class="note"><strong>Three habits that prevent mistakes:</strong> ask for a <em>draft</em> first, add "do not publish or send anything" until you've reviewed it, and for big changes ask "tell me what you're going to change before you do it."</div>
 </article>
 
-<article id="security"><h2>Security, Access and Disconnecting</h2><div class="meta">Updated 2026-12-15</div>
-<h3>What the AI can see and change</h3>
-<ul><li>The connector works <strong>inside your current account permissions</strong>. If your login can't see or change something in Chatbot Builder AI, the AI can't either.</li>
-<li>Numbers reflect what your login can access. For example, if some contacts are assigned to other team members and hidden from you, a contact count may come back lower than the true total.</li>
-<li>Access is limited to the business account you picked during sign-in.</li></ul>
-<h3>About the "unverified" warnings</h3>
-<p>Claude and ChatGPT show a warning for every custom connector that isn't in their official directory. It doesn't mean anything is wrong with the connector. As with any connector, check the domains on the <strong>Authorize access</strong> screen before you click <strong>Allow</strong>, and only connect accounts you manage.</p>
-<h3>How long access lasts</h3>
-<p>Access continues until you disconnect it. You don't need to sign in again each session.</p>
-<h3>How to disconnect</h3>
-<ul><li><strong>In Claude:</strong> open the connector in Claude's connector settings, click the <strong>...</strong> menu, and remove or disconnect it.</li>
-<li><strong>In ChatGPT:</strong> open the plugin in ChatGPT's plugin settings and disconnect or uninstall it.</li>
-<li><strong>In Chatbot Builder AI:</strong> you can also remove the connection from your profile in your Chatbot Builder AI account.</li></ul>
-<div class="note">Changed your password, lost a device, or removed a team member? Disconnect and reconnect any connectors they set up.</div>
+<article id="claude-permissions"><h2>Set Tool Permissions in Claude</h2><div class="meta">Updated 2026-12-17</div>
+<p>You decide whether Claude can use the Chatbot Builder AI tools on its own or has to ask you first. Open the connector in Claude's connector settings and go to <strong>Permissions</strong>. (For ChatGPT, see Step 4 of <a href="#chatgpt">Connect ChatGPT</a>.)</p>
+<div class="tw"><table><tr><th>Tool group</th><th>What it covers</th><th>Suggested setting</th></tr>
+<tr><td>Read-only tools</td><td>Look things up without changing anything: contact counts, reports, flows, conversations.</td><td>Always allow</td></tr>
+<tr><td>Write/delete tools</td><td>Change your account: creating flows and agents, editing contacts, moving pipeline cards, deleting things.</td><td>Needs approval</td></tr></table></div>
+<ul><li><strong>Always allow:</strong> Claude uses the tools without asking.</li>
+<li><strong>Needs approval:</strong> Claude asks you before each use.</li>
+<li><strong>Always ask:</strong> Claude asks every time, even in Auto mode.</li></ul>
+<p>You can set a whole group at once, or expand a group and set single tools.</p>
+<div class="warn">In Claude's <strong>Auto mode</strong>, Claude may act without asking, even on tools set to <strong>Needs approval</strong>. If you want Claude to always stop and ask before a tool runs, set that tool to <strong>Always ask</strong>.</div>
 </article>
 
-<article id="troubleshooting"><h2>Troubleshooting</h2><div class="meta">Updated 2026-12-15</div>
-<h3>"Couldn't find an MCP server at this URL"</h3>
-<ul><li>Check the URL is exactly <code>https://app.chatgptbuilder.io/mcp/</code>, with <code>https://</code>, the slash at the end, and no spaces before or after.</li>
-<li>This message can also be temporary. Wait a moment and click <strong>Continue anyway</strong> or try adding it again.</li></ul>
-<h3>Sign-in or authorization fails</h3>
-<ul><li>Sign in to Chatbot Builder AI in the same browser first, then try again.</li>
-<li>Make sure you pick a business account your login actually has access to.</li>
-<li>If a pop-up was blocked, allow pop-ups for claude.ai or chatgpt.com and retry.</li></ul>
-<h3>The AI doesn't use the connector</h3>
-<ul><li>Start a new chat after adding the connector.</li>
-<li>In Claude, check the connector is switched on in that chat's tools menu. In ChatGPT, type <code>@</code> and select the plugin.</li>
-<li>Mention Chatbot Builder AI in your request, for example "In my Chatbot Builder AI account, ...".</li></ul>
-<h3>It's looking at the wrong account</h3>
-<p>Each connection is tied to the account you chose at sign-in. Disconnect it and connect again, then pick the right account on <strong>Select a business account</strong>. To work with several accounts, see <a href="#multiple">Connect More Than One Account</a>.</p>
-<h3>A tool says it needs approval, or nothing happens</h3>
-<p>Check the connector's permissions (see <a href="#claude-permissions">Set Tool Permissions in Claude</a>). In ChatGPT, look for a confirmation prompt in the chat and approve it.</p>
+<article id="manage"><h2>Add or Remove Accounts</h2><div class="meta">Updated 2026-12-17</div>
+<p>You can change which business accounts are authorized without creating a new connection.</p>
+<ol><li>Sign in to Chatbot Builder AI.</li>
+<li>Go to <strong>Profile &gt; MCP</strong>.</li>
+<li>Find your ChatGPT or Claude connection.</li>
+<li>Click <strong>Manage accounts</strong>.</li>
+<li>Add or remove business accounts.</li>
+<li>Click <strong>Save</strong>.</li></ol>
+<div class="note">Changes apply to future requests. Removing an account doesn't erase information the AI already pulled into an earlier conversation.</div>
+</article>
+
+<article id="disconnect"><h2>Disconnect</h2><div class="meta">Updated 2026-12-17</div>
+<p>You can revoke access to your accounts at any time.</p>
+<ol><li>Go to <strong>Profile &gt; MCP</strong> in Chatbot Builder AI.</li>
+<li>Find the connection you want to remove.</li>
+<li>Click <strong>Disconnect</strong> and confirm.</li></ol>
+<p>To revoke every MCP connection at once, click <strong>Disconnect All</strong>.</p>
+<div class="warn">Switching the connector off inside one chat, or removing it in ChatGPT or Claude, doesn't necessarily revoke its authorization. To be sure access is gone, disconnect it in <strong>Profile &gt; MCP</strong>.</div>
+<div class="note">Lost a device or removed a team member? Disconnect any connections they set up.</div>
+</article>
+
+<article id="white-label"><h2>White Label: Use Your Own Domain</h2><div class="meta">Updated 2026-12-17</div>
+<p>If you run a <a href="https://paymegpt.com/p/k2UdURU">White Label</a> version of Chatbot Builder AI, you and your clients connect through <strong>your own dashboard domain</strong> instead of ours. The sign-in and approval screens then run on your domain, under your brand.</p>
+<h3>The URL format</h3>
+<p>Take the domain your dashboard runs on and add <code>/mcp</code> to the end:</p>
+<div class="tw"><table><tr><th>Your dashboard login page</th><th>Your MCP Server URL</th></tr>
+<tr><td><code>https://app.chatgptbuilder.io/en/login</code></td><td><code>https://app.chatgptbuilder.io/mcp</code></td></tr>
+<tr><td><code>https://app.youragency.com/en/login</code></td><td><code>https://app.youragency.com/mcp</code></td></tr>
+<tr><td><code>https://dashboard.youragency.com/en/login</code></td><td><code>https://dashboard.youragency.com/mcp</code></td></tr></table></div>
+<ul><li>Use the exact subdomain your <strong>dashboard</strong> runs on, the address you and your clients log in at. Not your marketing website.</li>
+<li>Leave out language codes (<code>/en</code>), page paths (<code>/login</code>) and account IDs.</li>
+<li>Each dashboard domain needs its own MCP connection.</li></ul>
+<h3>Before you share it: check your domain</h3>
+<ol><li>Make sure your custom domain loads over <code>https://</code> with a valid SSL certificate.</li>
+<li>Open this address in a browser, with your domain in place of the example:<pre>https://app.youragency.com/.well-known/oauth-authorization-server</pre></li>
+<li>You should see settings text that starts with <code>"issuer"</code> and shows <strong>your</strong> domain. That means the connector is ready.</li>
+<li>If you see an error or "not found", check your custom domain setup or contact our support team.</li></ol>
+<h3>Connect it and share it with clients</h3>
+<p>Follow the same steps as <a href="#claude">Connect Claude</a> or <a href="#chatgpt">Connect ChatGPT</a>, with your own URL in the server URL field.</p>
+<ul><li>Users sign in with their login on <strong>your</strong> platform and can only pick accounts they have access to there.</li>
+<li>Name the connector after your brand (for example <code>YourAgency AI</code>), and for ChatGPT upload your own icon.</li>
+<li>You're welcome to copy the steps on this page into your own help docs. Just swap in your server URL and brand name.</li></ul>
+</article>
+
+<article id="security"><h2>Security and Access</h2><div class="meta">Updated 2026-12-17</div>
+<ul><li><strong>Same permissions as you.</strong> If your login can't see or change something in Chatbot Builder AI, the AI can't either. A contact count may come back lower than the account total if some contacts are hidden from your role.</li>
+<li><strong>Only the accounts you authorized.</strong> Everything else on your profile stays out of reach.</li>
+<li><strong>Access lasts until you disconnect.</strong> You don't sign in again each session. See <a href="#disconnect">Disconnect</a>.</li>
+<li><strong>"Unverified" warnings are normal.</strong> Claude and ChatGPT show one for every custom connector that isn't in their official directory. Check the domains on the approval screen before you click <strong>Allow</strong>, and only connect accounts you manage.</li></ul>
+</article>
+
+<article id="troubleshooting"><h2>Troubleshooting</h2><div class="meta">Updated 2026-12-17</div>
+<div class="tw"><table><tr><th>Problem</th><th>What to do</th></tr>
+<tr><td>The MCP URL shows an error in my browser</td><td>That's expected. The address is built for AI apps. Paste it into the connector setup in ChatGPT or Claude instead of opening it in a tab.</td></tr>
+<tr><td>"Couldn't find an MCP server at this URL"</td><td>Check the URL is exactly <code>https://app.chatgptbuilder.io/mcp</code> with no spaces, extra path or account ID. This can also be temporary, so wait a moment and try again.</td></tr>
+<tr><td>Sign-in or authorization fails</td><td>Sign in to Chatbot Builder AI in the same browser first, then retry. If a pop-up was blocked, allow pop-ups for claude.ai or chatgpt.com.</td></tr>
+<tr><td>Chatbot Builder AI isn't available in my conversation</td><td>Start a new chat. In Claude, switch the connector on in the connectors menu. In ChatGPT, type <code>@</code> and select it. Confirm it's installed and enabled in the workspace you're using.</td></tr>
+<tr><td>One of my business accounts is missing</td><td>Go to <strong>Profile &gt; MCP &gt; Manage accounts</strong> and check that account is authorized for this app.</td></tr>
+<tr><td>It's working in the wrong account</td><td>Name the business or account ID in your prompt.</td></tr>
+<tr><td>An action is unavailable or denied</td><td>Check that the account's plan includes that feature and that your user role has permission for it.</td></tr>
+<tr><td>A tool is waiting for approval, or nothing happens</td><td>Look for a confirmation prompt in the chat and approve it, or adjust the <a href="#claude-permissions">tool permissions</a>.</td></tr>
+<tr><td>A request timed out</td><td>Check your Chatbot Builder AI dashboard <em>before</em> you repeat the request. The action may have finished, and repeating it can create duplicate records or flows.</td></tr></table></div>
 <h3>Still stuck?</h3>
 <p>Contact our support team and include which app you're using (Claude or ChatGPT), the exact error message, and the business account ID you tried to connect.</p>
 </article>
