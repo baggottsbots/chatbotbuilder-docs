@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://docs.chatbotbuilder.ai/claude-ai/</loc>
+    <lastmod>2026-12-17T17:14:40.347Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://docs.chatbotbuilder.ai/mcp-connectors/</loc>
     <lastmod>2026-12-17T17:14:31.318Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -8,11 +13,6 @@
   <url>
     <loc>https://docs.chatbotbuilder.ai/openai/</loc>
     <lastmod>2026-12-17T17:13:33.382Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://docs.chatbotbuilder.ai/claude-ai/</loc>
-    <lastmod>2026-12-17T17:09:38.377Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
