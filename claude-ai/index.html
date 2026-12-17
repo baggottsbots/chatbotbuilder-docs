@@ -4,15 +4,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="icon" href="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png">
 
 <!-- SEO Meta Tags -->
-<title>Claude | Chatbot Builder AI Docs</title>
-<meta name="description" content="Connect Claude to Chatbot Builder AI to answer customers automatically." />
-<meta property="og:title" content="Claude | Chatbot Builder AI Docs" />
-<meta property="og:description" content="Connect Claude to Chatbot Builder AI to answer customers automatically." />
+<title>Claude AI | Chatbot Builder AI Docs</title>
+<meta name="description" content="How to connect Claude AI to Chatbot Builder AI: create a Claude Developer API key, connect it, set AI Auto Reply, test with an AI Agent and fix common issues." />
+<meta property="og:title" content="Claude AI | Chatbot Builder AI Docs" />
+<meta property="og:description" content="How to connect Claude AI to Chatbot Builder AI: create a Claude Developer API key, connect it, set AI Auto Reply, test with an AI Agent and fix common issues." />
 <meta property="og:image" content="https://paymegpt.com/objects/quick-uploads/2/7680ca2ac4cd2ddb.jpg" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Claude | Chatbot Builder AI Docs" />
-<meta name="twitter:description" content="Connect Claude to Chatbot Builder AI to answer customers automatically." />
+<meta name="twitter:title" content="Claude AI | Chatbot Builder AI Docs" />
+<meta name="twitter:description" content="How to connect Claude AI to Chatbot Builder AI: create a Claude Developer API key, connect it, set AI Auto Reply, test with an AI Agent and fix common issues." />
 <meta name="twitter:image" content="https://paymegpt.com/objects/quick-uploads/2/7680ca2ac4cd2ddb.jpg" />
 <!-- End SEO Meta Tags -->
 <script data-lp-token-hydrate>
@@ -304,27 +304,84 @@
 <link rel="stylesheet" href="styles.css">
 </head><body>
 <header class="top"><div class="in"><a class="logo" href="https://paymegpt.com/p/hrVB7t"><img src="https://paymegpt.com/objects/quick-uploads/2/350b133eaf807b4e.png" alt="Chatbot Builder AI"><b>Chatbot Builder AI</b><span>Docs</span></a><a class="back" href="https://paymegpt.com/p/hrVB7t">&larr; All docs</a></div></header>
-<section class="hero"><div class="in"><div class="crumb"><a href="https://paymegpt.com/p/hrVB7t">Docs</a> / Integrations</div><h1>Claude</h1><p>Use Anthropic's Claude models to answer your customers around the clock.</p></div></section>
+<section class="hero"><div class="in"><div class="crumb"><a href="https://paymegpt.com/p/hrVB7t">Docs</a> / Integrations</div><h1>Claude AI</h1><p>Use Anthropic's Claude models to power your AI Agents and answer your customers around the clock.</p></div></section>
 <main>
-<article id="claude"><h2>Improve Customer Service with Claude</h2><div class="meta">Updated 2024-03-18</div>
-<p>Train Claude on your business and your bot answers customer questions instantly, 24/7, without adding support staff. The key is a clear, well-written business information prompt (see <a href="https://paymegpt.com/p/HBbyxmdq#prompt-engineering">Prompt Engineering</a>).</p>
-<h3>Connect Claude</h3>
-<ol><li>Get a Claude API key from the <a href="https://console.anthropic.com/settings/keys" target="_blank">Anthropic Console</a>.</li>
-<li>Go to <strong>Settings &gt; Integrations &gt; Claude</strong>.</li>
-<li>Click <strong>Connect</strong> and paste your key.</li>
-<li>Add your business information prompt and save.</li></ol>
-<h3>What happens next</h3>
-<ul><li>Once connected, Claude replies automatically to messages your flows and keywords don't handle.</li>
-<li>A built-in function hands the conversation to a human when someone asks for one.</li>
-<li>To have Claude run flows or collect details, use <a href="https://paymegpt.com/p/HBbyxmdq#functions">Functions</a>.</li></ul>
-<h3>Which responder answers first</h3>
-<p>If you connect several AI tools, messages are handled in this order: <strong>1.</strong> Keywords (automated responses), <strong>2.</strong> OpenAI, <strong>3.</strong> Claude, <strong>4.</strong> Google Gemini.</p>
-<h3>Turn off automatic replies</h3>
-<p>To use Claude only inside flow actions, go to <strong>Settings &gt; Integrations &gt; Claude</strong> and turn off <strong>Automate Responses</strong>.</p>
+<article id="claude"><h2>Connect Claude AI to Chatbot Builder AI</h2><div class="meta">Updated 2026-12-17</div>
+<p>Connect Claude to Chatbot Builder AI (CBB) and Anthropic's Claude models power your AI Agents: answering customers around the clock, automating conversations and writing personalized replies inside your flows. You need a <strong>Developer API key</strong> from the Claude Console. Setup takes about two minutes.</p>
+<p class="toc"><strong>On this page:</strong><br><a href="#api-key">1. Create an API key</a><a href="#connect">2. Connect it</a><a href="#auto-reply">3. Set AI Auto Reply</a><a href="#test">4. Test with an AI Agent</a><a href="#troubleshooting">Troubleshooting</a><a href="#mcp">Using MCP instead?</a></p>
+<h3>Is this the right guide?</h3>
+<div class="tw"><table><tr><th>You want to</th><th>Use this guide</th><th>What you need</th></tr><tr><td>Have Claude answer your customers</td><td><strong>Claude AI integration</strong> (this page). Claude models power your AI Agents and flows.</td><td>A Claude Developer API key.</td></tr><tr><td>Have OpenAI answer your customers</td><td><a href="https://paymegpt.com/p/HBbyxmdq">OpenAI integration</a>. OpenAI models power your AI Agents and flows.</td><td>An OpenAI API key.</td></tr><tr><td>Run your account from ChatGPT or Claude</td><td><a href="https://paymegpt.com/p/eJKttLt">MCP connector</a>. You ask the AI app to look things up, build flows and review pipelines in your account.</td><td>Your Chatbot Builder AI login. No API key.</td></tr></table></div>
+<div class="note"><strong>The short version:</strong> an API key puts Claude <em>inside your bot</em> to talk to your customers. MCP puts Claude <em>inside your account</em> to work for you. They are separate, and you can use both.</div>
+</article>
+
+<article id="api-key"><h2>Step 1: Create a Claude Developer API Key</h2><div class="meta">Updated 2026-12-17</div>
+<ol><li>Sign in to the <a href="https://console.anthropic.com/settings/keys" target="_blank">Claude Console</a>.</li>
+<li>Go to <strong>API Keys</strong>.</li>
+<li>Click <strong>Create Key</strong>.</li>
+<li>Give the key a name you'll recognize, such as <code>Chatbot Builder AI</code>.</li>
+<li>Pick the workspace and expiration settings, if you're offered them.</li>
+<li>Create the key and copy it.</li></ol>
+<div class="note">Use a standard <strong>Developer API key</strong>, not an Admin API key. Claude API usage is billed by Anthropic, separately from a Claude chat subscription, so make sure your API account has usage credits.</div>
+<div class="warn">Keep your API key private. Never paste it into public conversations, screenshots or customer-facing messages.</div>
+</article>
+
+<article id="connect"><h2>Step 2: Connect Claude to Chatbot Builder AI</h2><div class="meta">Updated 2026-12-17</div>
+<ol><li>Log in to your Chatbot Builder AI dashboard.</li>
+<li>Go to <strong>Settings &gt; Integrations</strong>.</li>
+<li>Find <strong>Claude AI</strong> and expand it.</li>
+<li>Click <strong>Connect</strong>.</li>
+<li>Paste your key into the <strong>API Key</strong> field.</li>
+<li>Click <strong>Continue</strong>.</li></ol>
+<p>When it's connected, the integration shows a <strong>Disconnect</strong> option.</p>
+<ul><li><strong>Shortcut:</strong> you can also connect from <strong>AI Center</strong> by choosing <strong>Claude</strong> under <strong>Connect Your AI Provider</strong>.</li>
+<li><strong>Once per business account:</strong> you only connect your key one time for each business account.</li></ul>
+</article>
+
+<article id="auto-reply"><h2>Step 3: Set AI Auto Reply</h2><div class="meta">Updated 2026-12-17</div>
+<p>Go to <strong>Settings &gt; Integrations &gt; Claude AI</strong> and set <strong>AI Auto Reply</strong>:</p>
+<div class="tw"><table><tr><th>Setting</th><th>What happens</th><th>Use it when</th></tr>
+<tr><td>Enabled</td><td>Your default AI Agent uses Claude to answer incoming customer messages automatically.</td><td>You want the AI to handle conversations on its own.</td></tr>
+<tr><td>Disabled</td><td>Claude stays connected and works inside your automation flows, but doesn't reply to incoming messages by itself.</td><td>You only want AI in specific flow steps.</td></tr></table></div>
+<div class="warn"><strong>Check this right after you connect.</strong> New connections may have AI Auto Reply turned on by default. If your business is already receiving customer messages, review this setting immediately, or set things up in a test account first.</div>
+<p>Each connected AI provider has its own AI Auto Reply setting.</p>
+<h3>Who answers a message first</h3>
+<ol><li>Your automation flows, keyword triggers and other rules handle the message if one matches.</li>
+<li>Otherwise your AI Agent answers, using the first provider in its model settings.</li>
+<li>If that provider is unavailable, other enabled providers can step in as fallbacks.</li></ol>
+<p>To let Claude run flows or collect details during a conversation, see <a href="https://paymegpt.com/p/HBbyxmdq#functions">Functions</a>. For writing a strong prompt, see <a href="https://paymegpt.com/p/HBbyxmdq#prompt-engineering">Prompt Engineering</a>.</p>
+</article>
+
+<article id="test"><h2>Step 4: Test Claude with an AI Agent</h2><div class="meta">Updated 2026-12-17</div>
+<ol><li>Go to <strong>AI Center &gt; AI Agents</strong>.</li>
+<li>Open your default AI Agent, or create a new one.</li>
+<li>Review the agent's system prompt. This is what tells the AI about your business.</li>
+<li>Open the model settings with the sliders icon.</li>
+<li>Select the Claude model you want.</li>
+<li>If more than one AI provider is connected, move Claude to the first position.</li>
+<li>Click <strong>Save</strong>.</li>
+<li>Open the agent's three-dot menu and click <strong>Test Now</strong>.</li></ol>
+<p>Send a test message about your business, such as:</p>
+<pre>What are your business hours, and are you open on Sundays?</pre>
+<p>Check that the answer follows your system prompt and business information.</p>
+<div class="note"><strong>Testing with several providers connected?</strong> Other enabled providers can act as fallbacks when Claude is unavailable, so a reply may not come from Claude. To test Claude on its own, temporarily turn off automatic replies for the other providers in a test account, then switch them back when you're done.</div>
+</article>
+
+<article id="troubleshooting"><h2>Troubleshooting</h2><div class="meta">Updated 2026-12-17</div>
+<div class="tw"><table><tr><th>Problem</th><th>What to do</th></tr>
+<tr><td>The Continue button is unavailable</td><td>Make sure you copied the complete API key, with no extra spaces before or after it.</td></tr>
+<tr><td>Claude is connected but isn't responding</td><td>Confirm your API key is active, your Anthropic API account has usage credits, and the model you selected is available in your workspace.</td></tr>
+<tr><td>Another AI provider is responding instead of Claude</td><td>Check the provider order in your AI Agent's model settings and confirm Claude's <strong>AI Auto Reply</strong> is enabled.</td></tr>
+<tr><td>Claude isn't responding to certain messages</td><td>An automation flow, keyword trigger or other rule is probably handling those messages first.</td></tr></table></div>
+</article>
+
+<article id="mcp"><h2>Looking to Connect Claude Using MCP Instead?</h2><div class="meta">Updated 2026-12-17</div>
+<p>This page is about using AI models <em>inside</em> Chatbot Builder AI. If you want to work the other way around, managing your accounts, building automation flows, reviewing sales pipelines and asking about your business data directly from Claude, connect with our MCP server. No API key needed.</p>
+<pre>https://app.chatgptbuilder.io/mcp</pre>
+<p>Full steps: <a href="https://paymegpt.com/p/eJKttLt">MCP App Connectors</a>.</p>
 </article>
 </main>
 <footer>Chatbot Builder AI Docs &middot; <a href="https://paymegpt.com/p/hrVB7t">All docs</a> &middot; <a href="https://chatbotbuilder.ai">chatbotbuilder.ai</a></footer>
-<script>(function(){if(/paymegpt\.com$/.test(location.hostname))return;var m={hrVB7t:"",R2rpMi:"telegram",hgfkRhmr:"chatbot-builder-101",UbCdL6e:"platform-guides",WTgciC:"e-commerce",ZSCgDtC:"marketing",PQcsePY:"webchat",m7chJtySY:"facebook-messenger",pHFtdCs:"instagram",gvccvETD:"whatsapp","5KP5nq3X4":"voice-phone",PjRziAg:"sms",aGQwY4PPw:"email-tiktok",HBbyxmdq:"openai",PgUvQju:"google-sheets",B3q39UEK6:"zapier",VvwRz3:"make",ZWQqqfiH9:"pabbly","7DhCmB":"gemini",n2rRH49:"claude-ai",uS4dTz:"payments",k2UdURU:"white-label","9vRfTJqiBF":"white-label-portugues",TXpk8hbq:"white-label-facebook-tiktok",ePzVi2GGm:"trainings"};var b=location.pathname.indexOf("/chatbotbuilder-docs/")===0?"/chatbotbuilder-docs/":"/";document.querySelectorAll('a[href*="paymegpt.com/p/"]').forEach(function(a){var x=a.getAttribute("href").match(/paymegpt\.com\/p\/([A-Za-z0-9]+)\/?(#.*)?$/);if(x&&m.hasOwnProperty(x[1])){a.setAttribute("href",b+(m[x[1]]?m[x[1]]+"/":"")+(x[2]||""));a.removeAttribute("target");}});})();</script>
+<script>(function(){if(/paymegpt\.com$/.test(location.hostname))return;var m={hrVB7t:"",R2rpMi:"telegram",hgfkRhmr:"chatbot-builder-101",UbCdL6e:"platform-guides",WTgciC:"e-commerce",ZSCgDtC:"marketing",PQcsePY:"webchat",m7chJtySY:"facebook-messenger",pHFtdCs:"instagram",gvccvETD:"whatsapp","5KP5nq3X4":"voice-phone",PjRziAg:"sms",aGQwY4PPw:"email-tiktok",HBbyxmdq:"openai",PgUvQju:"google-sheets",B3q39UEK6:"zapier",VvwRz3:"make",ZWQqqfiH9:"pabbly","7DhCmB":"gemini",n2rRH49:"claude-ai",uS4dTz:"payments",k2UdURU:"white-label","9vRfTJqiBF":"white-label-portugues",TXpk8hbq:"white-label-facebook-tiktok",ePzVi2GGm:"trainings",eJKttLt:"mcp-connectors"};var b=location.pathname.indexOf("/chatbotbuilder-docs/")===0?"/chatbotbuilder-docs/":"/";document.querySelectorAll('a[href*="paymegpt.com/p/"]').forEach(function(a){var x=a.getAttribute("href").match(/paymegpt\.com\/p\/([A-Za-z0-9]+)\/?(#.*)?$/);if(x&&m.hasOwnProperty(x[1])){a.setAttribute("href",b+(m[x[1]]?m[x[1]]+"/":"")+(x[2]||""));a.removeAttribute("target");}});})();</script>
 
-<script>(function(){if(/paymegpt\.com$/.test(location.hostname))return;var o=document.getElementById("q");if(!o)return;var q=o.cloneNode(true);o.parentNode.replaceChild(q,o);q.placeholder="Search all guides";var S=["","telegram","chatbot-builder-101","platform-guides","e-commerce","marketing","webchat","facebook-messenger","instagram","whatsapp","voice-phone","sms","email-tiktok","openai","google-sheets","zapier","make","pabbly","gemini","claude-ai","payments","white-label","white-label-portugues","white-label-facebook-tiktok","trainings"];var B=location.pathname.indexOf("/chatbotbuilder-docs/")===0?"/chatbotbuilder-docs/":"/";var box=document.createElement("div");box.id="cbbsr";document.body.appendChild(box);var idx=null,loading=null,sel=-1;function esc(t){return t.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}function load(){if(loading)return loading;loading=Promise.all(S.filter(function(s){return s}).map(function(s){return fetch(B+s+"/").then(function(r){return r.text()}).then(function(h){var d=new DOMParser().parseFromString(h,"text/html"),h1=d.querySelector("h1"),pn=h1?h1.textContent.trim():s,out=[];d.querySelectorAll("article[id]").forEach(function(a){var t=a.querySelector("h2,h3"),tt=t?t.textContent.trim():"",c=a.cloneNode(true);c.querySelectorAll("h2,h3,.meta").forEach(function(n){n.remove()});var bd=c.textContent.replace(/\s+/g," ").trim();out.push({u:B+s+"/#"+a.id,t:tt,p:pn,b:bd,tl:tt.toLowerCase(),bl:bd.toLowerCase()})});return out}).catch(function(){return[]})})).then(function(r){idx=[].concat.apply([],r);return idx});return loading}function pos(){var r=q.getBoundingClientRect();box.style.top=(r.bottom+8)+"px"}function snip(e,w){var i=e.bl.indexOf(w[0]);if(i<0)i=0;var st=Math.max(0,i-60),s=(st?"... ":"")+e.b.substr(st,170)+"...";s=esc(s);w.forEach(function(x){if(x.length>1&&/^[a-z0-9]+$/.test(x))s=s.replace(new RegExp("("+x+")","ig"),"<mark>$1</mark>")});return s}function run(){var v=q.value.trim().toLowerCase();sel=-1;if(v.length<2){box.style.display="none";return}pos();box.style.display="block";if(!idx){box.innerHTML='<div class="em">Searching all guides...</div>';load().then(run);return}var w=v.split(/\s+/),res=[];idx.forEach(function(e){var sc=0;for(var k=0;k<w.length;k++){var x=w[k],it=e.tl.indexOf(x)>-1,ib=e.bl.indexOf(x)>-1;if(!it&&!ib)return;sc+=it?10:1}if(e.tl.indexOf(v)>-1)sc+=20;if(e.tl.indexOf(v)===0)sc+=10;res.push([sc,e])});res.sort(function(a,b){return b[0]-a[0]});if(!res.length){box.innerHTML='<div class="em">No guides match "'+esc(v)+'". Try a shorter word.</div>';return}box.innerHTML=res.slice(0,12).map(function(r){var e=r[1];return'<a href="'+e.u+'"><i>'+esc(e.p)+"</i><b>"+esc(e.t)+"</b><p>"+snip(e,w)+"</p></a>"}).join("")+(res.length>12?'<div class="em">'+res.length+" matches. Add another word to narrow it down.</div>":"")}q.addEventListener("input",run);q.addEventListener("focus",function(){load();if(q.value.trim().length>1)run()});q.addEventListener("keydown",function(e){var L=box.querySelectorAll("a");if(e.key==="Escape"){box.style.display="none";q.blur();return}if(!L.length)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();sel=(sel+(e.key==="ArrowDown"?1:-1)+L.length)%L.length;L.forEach(function(a,i){a.classList.toggle("on",i===sel)});L[sel].scrollIntoView({block:"nearest"})}if(e.key==="Enter"){e.preventDefault();location.href=L[sel<0?0:sel].href}});box.addEventListener("click",function(e){var a=e.target.closest("a");if(a){box.style.display="none";q.blur()}});document.addEventListener("click",function(e){if(e.target!==q&&!box.contains(e.target))box.style.display="none"});window.addEventListener("resize",function(){if(box.style.display==="block")pos()});window.addEventListener("scroll",function(){if(box.style.display==="block")pos()},{passive:true})})();</script>
+<script>(function(){if(/paymegpt\.com$/.test(location.hostname))return;var o=document.getElementById("q");if(!o)return;var q=o.cloneNode(true);o.parentNode.replaceChild(q,o);q.placeholder="Search all guides";var S=["","telegram","chatbot-builder-101","platform-guides","e-commerce","marketing","webchat","facebook-messenger","instagram","whatsapp","voice-phone","sms","email-tiktok","openai","google-sheets","zapier","make","pabbly","gemini","claude-ai","payments","white-label","white-label-portugues","white-label-facebook-tiktok","trainings","mcp-connectors"];var B=location.pathname.indexOf("/chatbotbuilder-docs/")===0?"/chatbotbuilder-docs/":"/";var box=document.createElement("div");box.id="cbbsr";document.body.appendChild(box);var idx=null,loading=null,sel=-1;function esc(t){return t.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}function load(){if(loading)return loading;loading=Promise.all(S.filter(function(s){return s}).map(function(s){return fetch(B+s+"/").then(function(r){return r.text()}).then(function(h){var d=new DOMParser().parseFromString(h,"text/html"),h1=d.querySelector("h1"),pn=h1?h1.textContent.trim():s,out=[];d.querySelectorAll("article[id]").forEach(function(a){var t=a.querySelector("h2,h3"),tt=t?t.textContent.trim():"",c=a.cloneNode(true);c.querySelectorAll("h2,h3,.meta").forEach(function(n){n.remove()});var bd=c.textContent.replace(/\s+/g," ").trim();out.push({u:B+s+"/#"+a.id,t:tt,p:pn,b:bd,tl:tt.toLowerCase(),bl:bd.toLowerCase()})});return out}).catch(function(){return[]})})).then(function(r){idx=[].concat.apply([],r);return idx});return loading}function pos(){var r=q.getBoundingClientRect();box.style.top=(r.bottom+8)+"px"}function snip(e,w){var i=e.bl.indexOf(w[0]);if(i<0)i=0;var st=Math.max(0,i-60),s=(st?"... ":"")+e.b.substr(st,170)+"...";s=esc(s);w.forEach(function(x){if(x.length>1&&/^[a-z0-9]+$/.test(x))s=s.replace(new RegExp("("+x+")","ig"),"<mark>$1</mark>")});return s}function run(){var v=q.value.trim().toLowerCase();sel=-1;if(v.length<2){box.style.display="none";return}pos();box.style.display="block";if(!idx){box.innerHTML='<div class="em">Searching all guides...</div>';load().then(run);return}var w=v.split(/\s+/),res=[];idx.forEach(function(e){var sc=0;for(var k=0;k<w.length;k++){var x=w[k],it=e.tl.indexOf(x)>-1,ib=e.bl.indexOf(x)>-1;if(!it&&!ib)return;sc+=it?10:1}if(e.tl.indexOf(v)>-1)sc+=20;if(e.tl.indexOf(v)===0)sc+=10;res.push([sc,e])});res.sort(function(a,b){return b[0]-a[0]});if(!res.length){box.innerHTML='<div class="em">No guides match "'+esc(v)+'". Try a shorter word.</div>';return}box.innerHTML=res.slice(0,12).map(function(r){var e=r[1];return'<a href="'+e.u+'"><i>'+esc(e.p)+"</i><b>"+esc(e.t)+"</b><p>"+snip(e,w)+"</p></a>"}).join("")+(res.length>12?'<div class="em">'+res.length+" matches. Add another word to narrow it down.</div>":"")}q.addEventListener("input",run);q.addEventListener("focus",function(){load();if(q.value.trim().length>1)run()});q.addEventListener("keydown",function(e){var L=box.querySelectorAll("a");if(e.key==="Escape"){box.style.display="none";q.blur();return}if(!L.length)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();sel=(sel+(e.key==="ArrowDown"?1:-1)+L.length)%L.length;L.forEach(function(a,i){a.classList.toggle("on",i===sel)});L[sel].scrollIntoView({block:"nearest"})}if(e.key==="Enter"){e.preventDefault();location.href=L[sel<0?0:sel].href}});box.addEventListener("click",function(e){var a=e.target.closest("a");if(a){box.style.display="none";q.blur()}});document.addEventListener("click",function(e){if(e.target!==q&&!box.contains(e.target))box.style.display="none"});window.addEventListener("resize",function(){if(box.style.display==="block")pos()});window.addEventListener("scroll",function(){if(box.style.display==="block")pos()},{passive:true})})();</script>
 </body></html>
